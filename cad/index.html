@@ -242,6 +242,38 @@
       border: 1px solid var(--border);
       color: #cbd5e1;
     }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .feature-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 820px) {
+      .feature-cards { grid-template-columns: 1fr; }
+    }
+    .feature-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .feature-card h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: #f8fafc;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
 
     /* Main Workbench */
     .workbench {
@@ -249,7 +281,8 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      margin-bottom: 22px;
+      margin: 24px 0 22px;
+      scroll-margin-top: 76px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
@@ -530,6 +563,41 @@
       <span class="pill">⚡ Instant STEP → STL / OBJ / GLB</span>
       <span class="pill">⚖️ 12 Metals &amp; 3D Print Plastics</span>
       <span class="pill">📏 mm &amp; Inches + CNC Stock Size</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#viewer" class="btn primary">Launch 3D CAD Viewer ↓</a>
+      <a href="#formats" class="btn">Supported Formats</a>
+    </div>
+  </section>
+
+  <section class="content-section" aria-label="Local WebAssembly CAD Architecture">
+    <h2>Private, NDA-Safe STEP &amp; IGES Inspection Directly in Your Browser</h2>
+    <p>
+      Most online STEP viewers and file converters force you to upload proprietary assemblies to a remote server, create an account, or wait in a queue before downloading a coarse mesh. <strong>CADPartLab</strong> runs the OpenCASCADE geometry kernel compiled to WebAssembly (<code>occt-import-js</code>) alongside Three.js WebGL directly inside your browser tab—meaning your CAD files never leave your computer.
+    </p>
+    <p>
+      Whether you are a mechanical engineer reviewing a vendor quote, a CNC machinist sizing billet stock under NDA, or a hardware founder estimating 3D-printed filament mass, you can inspect B-Rep solids, verify dimensions, and export production meshes in seconds.
+    </p>
+  </section>
+
+  <section class="content-section" aria-label="Core CAD Analysis Capabilities">
+    <h2>What the Online CAD Part Analyzer Calculates</h2>
+    <p>
+      Drop any <code>.step</code>, <code>.stp</code>, <code>.iges</code>, <code>.igs</code>, <code>.stl</code>, or <code>.obj</code> model into the workbench below to extract engineering geometry metrics and convert formats client-side:
+    </p>
+    <div class="feature-cards">
+      <div class="feature-card">
+        <h3>📏 Bounding Box &amp; CNC Billet Stock</h3>
+        <p>Instant X, Y, and Z part envelope in both millimeters and inches, plus recommended CNC raw stock dimensions with a +3 mm per-axis facing allowance.</p>
+      </div>
+      <div class="feature-card">
+        <h3>⚖️ Part Weight &amp; Material Cost</h3>
+        <p>Computes exact closed-mesh volume (cm³ &amp; in³) and surface area, then estimates mass and raw material cost across 12 engineering metals and polymers.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🔄 High-Detail STEP Conversion</h3>
+        <p>Choose Standard or High-Detail tessellation density and export watertight Binary <code>.STL</code>, Wavefront <code>.OBJ</code>, or <code>.GLB</code> with zero server latency.</p>
+      </div>
     </div>
   </section>
 
