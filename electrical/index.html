@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TCCEJ6DCM1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TCCEJ6DCM1');
+    (function() {
+      let activeSeconds = 0;
+      const interval = 10;
+      setInterval(() => {
+        if (!document.hidden) {
+          activeSeconds += interval;
+          if (typeof gtag === 'function') {
+            gtag('event', 'true_dwell_time', {
+              'event_category': 'Engagement',
+              'event_label': activeSeconds + 's_active',
+              'value': activeSeconds
+            });
+          }
+        }
+      }, interval * 1000);
+    })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Free NEC Electrical Panel Load Calculator — EV Charger &amp; 200 Amp Upgrade Analyzer</title>
+  <meta name="description" content="Free NEC Article 220 residential electrical load calculator. Check if your 100A or 200A panel can handle an EV charger, heat pump, or electric dryer. Instant pass/fail result with upgrade cost estimate — 100% browser, no signup." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://carithm.vercel.app/electrical" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://carithm.vercel.app/electrical" />
+  <meta property="og:title" content="Free NEC Electrical Panel Load Calculator — EV Charger & 200 Amp Upgrade Analyzer" />
+  <meta property="og:description" content="NEC Article 220 residential load calculator. Check panel capacity for EV chargers, heat pumps, and major appliances. Free, instant, no signup." />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free NEC Electrical Panel Load Calculator — EV Charger & 200 Amp Upgrade Analyzer" />
+  <meta name="twitter:description" content="Check if your electrical panel can handle a Level 2 EV charger or heat pump. NEC 220 load calc with pass/fail and upgrade cost estimate." />
+
+  <!-- Google AdSense Global Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227538935323998" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free NEC Electrical Panel Load Calculator & EV Charger Upgrade Analyzer",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Web",
+    "url": "https://carithm.vercel.app/electrical",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free browser-based NEC Article 220 residential electrical panel load calculator. Determines if your 100A, 150A, or 200A service can support an EV charger, heat pump, electric range, dryer, and other major appliances. Outputs pass/fail, utilization percentage, and estimated upgrade cost.",
+    "featureList": [
+      "NEC Article 220.82 Optional Method residential load calculation",
+      "NEC Article 625 EV charger continuous load sizing (125% rule)",
+      "Pass/fail indicator for 100A, 150A, and 200A electrical panels",
+      "Smart recommendation: load-management device vs. panel upgrade",
+      "Estimated electrician cost for panel upgrades",
+      "Printable permit-ready load summary"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need a 200 amp panel upgrade to install a Level 2 EV charger?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on your existing electrical load. A 48-amp Tesla Wall Connector requires a 60A breaker (NEC 625 continuous-load 125% rule). If your current 100A or 150A panel is already near capacity with central AC, an electric range, and a dryer, you will likely need a 200A upgrade ($2,500–$5,000+). However, if your load is moderate, a smart load-management device ($400–$1,200) can avoid the upgrade entirely."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does NEC Article 220 calculate residential electrical load?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "NEC 220.82 (Optional Method) starts with 3 VA per square foot of living area plus 1,500 VA per small-appliance and laundry circuit. The first 10,000 VA of general load is counted at 100%, and all remaining general load at 40%. Heating and cooling loads (whichever is larger) are added at 100%, and EV chargers are added at 125% of their rated amperage as continuous loads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a 200 amp panel upgrade cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A full 200-amp electrical panel upgrade typically costs between $2,500 and $5,000 for a residential home, including the new panel, breakers, meter socket, utility coordination, permit, and licensed electrician labor. Costs vary by region, panel location, and whether the utility requires a service entrance upgrade."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the NEC 125% rule for EV chargers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "NEC Article 625 classifies EV charging equipment as a continuous load (operating for 3+ hours). The branch circuit breaker must be rated at 125% of the charger's maximum current draw. For example, a 40-amp charger requires a 50A breaker, and a 48-amp charger requires a 60A breaker."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a load-management device avoid a panel upgrade?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Smart load-management devices (like DCC-9, Span Panel, or NeoCharge splitters) monitor real-time current on your main breaker and throttle the EV charger when other heavy loads are running. They cost $400–$1,200 installed and are approved under NEC 625.42 as an alternative to upgrading your entire electrical service."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many amps does central air conditioning use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Central AC electrical load depends on tonnage: a 2-ton unit draws about 3,500 VA (roughly 15A at 240V), a 3-ton unit about 5,250 VA (22A), a 4-ton unit about 7,000 VA (29A), and a 5-ton unit about 8,750 VA (36A). These are added at 100% in NEC load calculations since heating and cooling are not demand-factored."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this calculator accurate for a permit application?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This calculator uses the NEC 220.82 Optional Method, which is accepted by most jurisdictions for residential permit applications. However, your local authority having jurisdiction (AHJ) may require the Standard Method (NEC 220.40–220.54) or have additional local amendments. Always verify with your local building department."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface2: #162033;
+      --border: #23314d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --good: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 20px; }
+
+    header.topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 30;
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 12px 20px; max-width: 1260px; margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: #f8fafc; letter-spacing: -0.02em; }
+    .brand-badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .nav-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: #f8fafc; text-decoration: none; }
+    @media (max-width: 720px) { .nav-links { display: none; } }
+
+    .hero { padding: 28px 0 18px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #fbbf24; margin-bottom: 8px; }
+    h1 { margin: 0 0 10px; font-size: clamp(24px, 3.2vw, 36px); line-height: 1.18; font-weight: 800; color: #f8fafc; letter-spacing: -0.02em; }
+    .hero-sub { margin: 0 0 16px; color: var(--muted); max-width: 860px; font-size: 15px; }
+    .trust-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: #cbd5e1; }
+
+    /* Calculator Workbench */
+    .workbench {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; margin: 24px 0 22px; scroll-margin-top: 76px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .calc-grid { display: grid; grid-template-columns: 1fr 380px; gap: 20px; }
+    @media (max-width: 960px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .input-section { display: flex; flex-direction: column; gap: 18px; }
+    .input-group { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .input-group h3 { margin: 0 0 12px; font-size: 14px; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+    .field-row.full { grid-template-columns: 1fr; }
+
+    label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input[type="number"], select {
+      width: 100%; background: var(--bg); color: #f8fafc; border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 14px; font-weight: 600; outline: none;
+      font-family: inherit;
+    }
+    input[type="number"]:focus, select:focus { border-color: var(--accent); }
+    input[type="number"]::placeholder { color: #475569; }
+
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(35,49,77,0.5); }
+    .toggle-row:last-child { border-bottom: none; }
+    .toggle-label { font-size: 13px; color: #cbd5e1; }
+    .toggle-label small { display: block; font-size: 11px; color: #64748b; font-weight: 400; }
+    .toggle-va { font-size: 12px; color: #64748b; min-width: 70px; text-align: right; margin-right: 10px; }
+
+    /* Toggle Switch */
+    .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #334155; border-radius: 24px; transition: 0.2s; }
+    .slider:before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #94a3b8; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider:before { transform: translateX(20px); background: #fff; }
+
+    /* Results Panel */
+    .results-panel {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .results-panel h2 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; color: #fbbf24; }
+
+    .gauge-wrap { text-align: center; padding: 10px 0; }
+    .gauge-pct { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; }
+    .gauge-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .gauge-bar { width: 100%; height: 12px; background: #1e293b; border-radius: 6px; margin-top: 10px; overflow: hidden; }
+    .gauge-fill { height: 100%; border-radius: 6px; transition: width 0.4s, background 0.4s; }
+
+    .verdict { text-align: center; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 15px; }
+    .verdict.pass { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); color: #34d399; }
+    .verdict.marginal { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); color: #fbbf24; }
+    .verdict.fail { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); color: #f87171; }
+
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .metric { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .metric.full { grid-column: 1 / -1; }
+    .metric .lbl { font-size: 11px; color: var(--muted); }
+    .metric .val { font-size: 15px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+    .metric .sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+    .rec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .rec-card h4 { margin: 0 0 6px; font-size: 13px; color: #fbbf24; }
+    .rec-card p { margin: 0; font-size: 13px; color: #cbd5e1; }
+
+    .btn { background: var(--surface2); color: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.15s; font-family: inherit; }
+    .btn:hover { background: #1e2d47; border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #000; }
+    .btn.primary:hover { background: var(--accent-hover); }
+
+    /* Ad Container */
+    .ad-container { margin: 22px 0; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; text-align: center; min-height: 115px; }
+    .ad-label { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 6px; }
+
+    /* Content Sections */
+    .content-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .content-section h2 { margin: 0 0 12px; font-size: 22px; font-weight: 700; color: #f8fafc; }
+    .content-section h3 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; color: #fbbf24; }
+    .content-section p { margin: 0 0 12px; color: #cbd5e1; font-size: 14.5px; }
+    .content-section ul, .content-section ol { color: #cbd5e1; font-size: 14.5px; padding-left: 20px; }
+    .content-section li { margin-bottom: 6px; }
+
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: #fbbf24; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface2); }
+    td { color: #cbd5e1; }
+    .tag-good { color: #34d399; font-weight: 700; }
+
+    footer { border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--muted); font-size: 13px; text-align: center; }
+
+    @media print {
+      header.topbar, .ad-container, .nav-links, .trust-pills, footer, .btn { display: none !important; }
+      body { background: #fff; color: #111; }
+      .workbench, .input-group, .results-panel, .metric, .verdict, .rec-card { background: #fff; border-color: #ccc; color: #111; }
+      .metric .val, .gauge-pct { color: #111; }
+      .metric .lbl, .gauge-label { color: #555; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span>⚡ PanelCalc</span>
+      <span class="brand-badge">NEC 220 Compliant</span>
+    </div>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#calculator">Load Calculator</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#ev-charger-guide">EV Charger Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">NEC Article 220.82 · 100% Browser · No Signup</div>
+    <h1>Free NEC Electrical Panel Load Calculator — Do You Need a 200 Amp Upgrade for an EV Charger?</h1>
+    <p class="hero-sub">
+      Add your home's <strong>square footage, appliances, AC tonnage, and EV charger</strong> below. This calculator uses the <strong>NEC 220.82 Optional Method</strong> and <strong>NEC 625 continuous-load rule (125%)</strong> to tell you instantly if your existing 100A, 150A, or 200A panel has enough capacity — or if you need an upgrade or a load-management device.
+    </p>
+    <div class="trust-pills">
+      <span class="pill">🔌 NEC 220.82 Optional Method</span>
+      <span class="pill">🚗 NEC 625 EV Charger Sizing</span>
+      <span class="pill">💰 Upgrade vs Load-Splitter Cost</span>
+      <span class="pill">🖨️ Printable Permit Summary</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Why You Need an Electrical Panel Load Calculation Before Adding an EV Charger or Heat Pump</h2>
+    <p>
+      Installing a <strong>Level 2 EV charger</strong> (30–60A), upgrading from a gas furnace to a <strong>heat pump</strong>, or adding an <strong>electric range or tankless water heater</strong> can push an older 100A or 150A panel past its safe capacity. An overloaded panel trips the main breaker, damages wiring, or — worst case — creates a fire hazard.
+    </p>
+    <p>
+      A <strong>NEC Article 220 load calculation</strong> is the standard method electricians and building inspectors use to determine whether your service entrance can handle the added demand. This calculator runs that exact computation in your browser so you can make an informed decision <em>before</em> calling an electrician.
+    </p>
+  </section>
+
+  <!-- CALCULATOR WORKBENCH -->
+  <section class="workbench" id="calculator" aria-label="NEC Electrical Panel Load Calculator">
+    <div class="calc-grid">
+      <!-- LEFT: Inputs -->
+      <div class="input-section">
+
+        <div class="input-group">
+          <h3>🏠 Home &amp; Panel</h3>
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="sqft">Living Area (sq ft)</label>
+              <input type="number" id="sqft" value="2000" min="200" max="20000" step="50" />
+            </div>
+            <div>
+              <label class="field-label" for="panelSize">Current Panel Size (Amps)</label>
+              <select id="panelSize">
+                <option value="100">100A (Older Homes)</option>
+                <option value="125">125A</option>
+                <option value="150">150A</option>
+                <option value="200" selected>200A (Modern Standard)</option>
+                <option value="320">320A (Large Home)</option>
+                <option value="400">400A</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="smallAppCircuits">Small Appliance Circuits</label>
+              <select id="smallAppCircuits">
+                <option value="2">2 (NEC Minimum)</option>
+                <option value="3" selected>3 (Typical)</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="laundryCircuits">Laundry Circuits</label>
+              <select id="laundryCircuits">
+                <option value="1" selected>1 (Standard)</option>
+                <option value="2">2</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h3>🔥 Heating &amp; Cooling</h3>
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="heatingType">Heating Type</label>
+              <select id="heatingType">
+                <option value="0">Gas / Oil Furnace (no electric load)</option>
+                <option value="5000">Electric Furnace — Small (5 kW)</option>
+                <option value="10000">Electric Furnace — Medium (10 kW)</option>
+                <option value="15000">Electric Furnace — Large (15 kW)</option>
+                <option value="20000">Electric Furnace — XL (20 kW)</option>
+                <option value="7500">Heat Pump with 5 kW backup strip</option>
+                <option value="12000">Heat Pump with 10 kW backup strip</option>
+                <option value="4000">Mini-Split Heat Pump (single zone)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="acTons">Central AC (Tons)</label>
+              <select id="acTons">
+                <option value="0">None / Gas Only</option>
+                <option value="1.5">1.5 Ton (2,625 VA)</option>
+                <option value="2">2 Ton (3,500 VA)</option>
+                <option value="2.5">2.5 Ton (4,375 VA)</option>
+                <option value="3" selected>3 Ton (5,250 VA)</option>
+                <option value="3.5">3.5 Ton (6,125 VA)</option>
+                <option value="4">4 Ton (7,000 VA)</option>
+                <option value="5">5 Ton (8,750 VA)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h3>🏗️ Major Appliances</h3>
+          <div id="applianceToggles"></div>
+        </div>
+
+        <div class="input-group">
+          <h3>🚗 EV Charger</h3>
+          <div class="field-row full">
+            <div>
+              <label class="field-label" for="evCharger">EV Charger Amperage</label>
+              <select id="evCharger">
+                <option value="0">None</option>
+                <option value="16">Level 2 — 16A (3.8 kW / Slow)</option>
+                <option value="24">Level 2 — 24A (5.8 kW / Moderate)</option>
+                <option value="32">Level 2 — 32A (7.7 kW / Standard)</option>
+                <option value="40" selected>Level 2 — 40A (9.6 kW / Fast)</option>
+                <option value="48">Level 2 — 48A (11.5 kW / Tesla Wall Connector)</option>
+                <option value="60">Level 2 — 60A (14.4 kW / Commercial)</option>
+                <option value="80">Level 2 — 80A (19.2 kW / Dual Charger)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="results-panel">
+        <h2>Panel Load Analysis</h2>
+
+        <div class="gauge-wrap">
+          <div class="gauge-pct" id="gaugePct">—</div>
+          <div class="gauge-label">Panel Utilization</div>
+          <div class="gauge-bar"><div class="gauge-fill" id="gaugeFill" style="width:0%"></div></div>
+        </div>
+
+        <div class="verdict" id="verdict">Configure your loads above</div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="lbl">Total Calculated Load</div>
+            <div class="val" id="mTotalVA">—</div>
+          </div>
+          <div class="metric">
+            <div class="lbl">Load in Amps (240V)</div>
+            <div class="val" id="mTotalAmps">—</div>
+          </div>
+          <div class="metric">
+            <div class="lbl">Panel Rating</div>
+            <div class="val" id="mPanelRating">—</div>
+          </div>
+          <div class="metric">
+            <div class="lbl">Available Headroom</div>
+            <div class="val" id="mHeadroom">—</div>
+          </div>
+          <div class="metric full">
+            <div class="lbl">NEC 625 EV Breaker Required</div>
+            <div class="val" id="mEvBreaker">—</div>
+          </div>
+        </div>
+
+        <h2>Recommendation</h2>
+        <div class="rec-card" id="recCard">
+          <h4 id="recTitle">—</h4>
+          <p id="recBody">Configure your loads to see a recommendation.</p>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="lbl">Panel Upgrade Cost Est.</div>
+            <div class="val" id="mUpgradeCost">—</div>
+          </div>
+          <div class="metric">
+            <div class="lbl">Load Mgmt Device Cost</div>
+            <div class="val" id="mSplitterCost">—</div>
+          </div>
+        </div>
+
+        <button class="btn primary" id="btnPrint" type="button" style="width:100%;margin-top:6px;">🖨️ Print Permit Summary</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ad Slot 1 -->
+  <div class="ad-container">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5227538935323998"
+         data-ad-slot="6469714155"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <section class="content-section" id="how-it-works">
+    <h2>How the NEC 220.82 Optional Method Load Calculation Works</h2>
+    <p>The <strong>NEC 220.82 Optional Method</strong> is the faster, simpler approach that most electricians and inspectors accept for existing single-family dwellings. It works in four steps:</p>
+    <h3>Step 1: General Load</h3>
+    <p>Multiply your home's conditioned living area by <strong>3 VA per sq ft</strong>. Add <strong>1,500 VA</strong> for each small-appliance circuit (NEC requires a minimum of 2) and each laundry circuit. Sum all fixed appliance nameplate ratings (water heater, dishwasher, disposal, etc.).</p>
+    <h3>Step 2: Demand Factor</h3>
+    <p>The first <strong>10,000 VA</strong> of general load counts at <strong>100%</strong>. Everything above 10,000 VA is reduced to <strong>40%</strong>. This reflects the statistical improbability of every load running simultaneously at peak.</p>
+    <h3>Step 3: Heating &amp; Cooling</h3>
+    <p>Add the <strong>larger</strong> of your heating or cooling load at <strong>100%</strong> (you don't add both because they don't run at the same time).</p>
+    <h3>Step 4: EV Charger (NEC 625)</h3>
+    <p>EV chargers are classified as continuous loads (3+ hours). The branch circuit must be rated at <strong>125%</strong> of the charger's maximum amperage. This load is added directly to the demand total without any additional demand factor.</p>
+    <p>Finally, divide Total VA by <strong>240V</strong> to get the required service amperage. If the result exceeds 80% of your panel rating, you need either a panel upgrade or a load-management solution.</p>
+  </section>
+
+  <section class="content-section" id="ev-charger-guide">
+    <h2>EV Charger Amperage Guide — Breaker &amp; Panel Requirements</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Charger Amps</th>
+            <th>Power (kW)</th>
+            <th>NEC 125% Breaker</th>
+            <th>Miles/Hour Charge</th>
+            <th>Typical Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>16A</strong></td><td>3.8 kW</td><td>20A</td><td>~12 mi/hr</td><td>Plug-in hybrids, overnight slow charge</td></tr>
+          <tr><td><strong>24A</strong></td><td>5.8 kW</td><td>30A</td><td>~18 mi/hr</td><td>Smaller EVs, budget chargers</td></tr>
+          <tr><td><strong>32A</strong></td><td>7.7 kW</td><td>40A</td><td>~25 mi/hr</td><td>Most popular home charger (ChargePoint, Grizzl-E)</td></tr>
+          <tr><td><strong>40A</strong></td><td>9.6 kW</td><td>50A</td><td>~30 mi/hr</td><td>Fast home charging (JuiceBox, Emporia)</td></tr>
+          <tr><td><strong>48A</strong></td><td>11.5 kW</td><td>60A</td><td>~37 mi/hr</td><td>Tesla Wall Connector, Wallbox Pulsar Plus</td></tr>
+          <tr><td><strong>60A</strong></td><td>14.4 kW</td><td>75A</td><td>~44 mi/hr</td><td>Commercial / fleet / dual-vehicle</td></tr>
+          <tr><td><strong>80A</strong></td><td>19.2 kW</td><td>100A</td><td>~58 mi/hr</td><td>Tesla dual charger, commercial installations</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Panel Upgrade vs. Load-Management Device: Which Saves Money?</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Cost Range</th>
+            <th>When to Choose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>200A Panel Upgrade</strong></td>
+            <td>$2,500 – $5,000+</td>
+            <td>Load exceeds 80% of panel; planning multiple future additions (heat pump + EV + hot tub); panel is outdated (Federal Pacific, Zinsco)</td>
+          </tr>
+          <tr>
+            <td><strong>Smart Load-Management Device</strong></td>
+            <td>$400 – $1,200</td>
+            <td>Load is 5–20% over; only adding one new 240V circuit; panel is in good condition; faster install (no utility coordination)</td>
+          </tr>
+          <tr>
+            <td><strong>Circuit Sharing / Dryer Buddy Splitter</strong></td>
+            <td>$150 – $400</td>
+            <td>Sharing an existing 240V dryer outlet with an EV charger (NeoCharge, Dryer Buddy); lightweight use case</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Ad Slot 2 -->
+  <div class="ad-container">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5227538935323998"
+         data-ad-slot="6469714155"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <section class="content-section" id="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Do I need a 200 amp panel upgrade to install a Level 2 EV charger?</h3>
+    <p>It depends on your existing load. A 48A Tesla Wall Connector requires a 60A breaker (NEC 625 continuous-load 125% rule). If your 100A panel is already near capacity with central AC, an electric range, and dryer, you'll likely need an upgrade ($2,500–$5,000+). If your load is moderate, a smart load-management device ($400–$1,200) can avoid the upgrade.</p>
+
+    <h3>How does NEC Article 220 calculate residential electrical load?</h3>
+    <p>NEC 220.82 (Optional Method) starts with 3 VA per sq ft plus 1,500 VA per small-appliance and laundry circuit. The first 10,000 VA counts at 100%, everything above at 40%. Heating/cooling (larger of the two) is added at 100%, and EV chargers at 125%.</p>
+
+    <h3>How much does a 200 amp panel upgrade cost?</h3>
+    <p>Typically $2,500–$5,000 for a residential home, including the new panel, breakers, meter socket, utility coordination, permit, and licensed electrician labor. Costs vary by region and whether the utility requires a service entrance upgrade.</p>
+
+    <h3>What is the NEC 125% rule for EV chargers?</h3>
+    <p>NEC Article 625 classifies EV charging as a continuous load (3+ hours). The breaker must be rated at 125% of the charger's max draw. A 40A charger needs a 50A breaker; a 48A charger needs a 60A breaker.</p>
+
+    <h3>Can a load-management device avoid a panel upgrade?</h3>
+    <p>Yes. Smart devices (DCC-9, Span Panel, NeoCharge splitters) monitor real-time current and throttle the EV charger when heavy loads run. They cost $400–$1,200 and are approved under NEC 625.42.</p>
+
+    <h3>How many amps does central air conditioning use?</h3>
+    <p>It depends on tonnage: 2-ton ≈ 15A (3,500 VA), 3-ton ≈ 22A (5,250 VA), 4-ton ≈ 29A (7,000 VA), 5-ton ≈ 36A (8,750 VA) at 240V.</p>
+
+    <h3>Is this calculator accurate for a permit application?</h3>
+    <p>This uses NEC 220.82, which most jurisdictions accept for residential permits. Your local AHJ may require the Standard Method (NEC 220.40–220.54) or have local amendments. Always verify with your building department.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 PanelCalc · NEC Article 220 Residential Electrical Load Calculator. Not a substitute for a licensed electrician.
+  </div>
+</footer>
+
+<script>
+const APPLIANCES = [
+  { name: 'Electric Range / Oven', va: 12000, on: true, hint: '8–12 kW typical' },
+  { name: 'Electric Clothes Dryer', va: 5000, on: true, hint: '5 kW / 240V typical' },
+  { name: 'Electric Water Heater (Tank)', va: 4500, on: true, hint: '4.5 kW standard' },
+  { name: 'Tankless Water Heater', va: 18000, on: false, hint: '18–36 kW (use largest unit)' },
+  { name: 'Dishwasher', va: 1400, on: true, hint: '1.2–1.5 kW' },
+  { name: 'Garbage Disposal', va: 1000, on: true, hint: '½–1 HP' },
+  { name: 'Microwave', va: 1500, on: true, hint: '1.2–1.5 kW' },
+  { name: 'Electric Oven (Wall, 2nd)', va: 6000, on: false, hint: 'Double oven or separate unit' },
+  { name: 'Hot Tub / Spa', va: 9000, on: false, hint: '30–50A / 240V' },
+  { name: 'Pool Pump', va: 2400, on: false, hint: '1–2 HP / 240V' },
+  { name: 'Well Pump', va: 1500, on: false, hint: '½–1.5 HP' },
+  { name: 'Electric Sauna', va: 6000, on: false, hint: '4.5–9 kW' },
+  { name: 'Welder / Shop Equipment', va: 7500, on: false, hint: '30A / 240V circuit' },
+  { name: 'Induction Cooktop (separate)', va: 7400, on: false, hint: '30A / 240V' },
+];
+
+const toggleContainer = document.getElementById('applianceToggles');
+APPLIANCES.forEach((app, i) => {
+  const row = document.createElement('div');
+  row.className = 'toggle-row';
+  row.innerHTML = `
+    <div class="toggle-label"><strong>${app.name}</strong><small>${app.hint}</small></div>
+    <span class="toggle-va">${(app.va / 1000).toFixed(1)} kW</span>
+    <label class="switch"><input type="checkbox" data-idx="${i}" ${app.on ? 'checked' : ''}><span class="slider"></span></label>
+  `;
+  toggleContainer.appendChild(row);
+});
+
+function recalc() {
+  const sqft = Math.max(200, +document.getElementById('sqft').value || 2000);
+  const panelAmps = +document.getElementById('panelSize').value;
+  const smallApp = +document.getElementById('smallAppCircuits').value;
+  const laundry = +document.getElementById('laundryCircuits').value;
+  const heatingVA = +document.getElementById('heatingType').value;
+  const acTons = +document.getElementById('acTons').value;
+  const evAmps = +document.getElementById('evCharger').value;
+
+  // Appliance sum
+  let applianceVA = 0;
+  document.querySelectorAll('#applianceToggles input[type="checkbox"]').forEach(cb => {
+    if (cb.checked) applianceVA += APPLIANCES[+cb.dataset.idx].va;
+  });
+
+  // Step 1: General Load
+  const sqftVA = sqft * 3;
+  const circuitVA = (smallApp + laundry) * 1500;
+  const generalLoad = sqftVA + circuitVA + applianceVA;
+
+  // Step 2: Demand Factor (NEC 220.82)
+  let demandLoad;
+  if (generalLoad <= 10000) {
+    demandLoad = generalLoad;
+  } else {
+    demandLoad = 10000 + (generalLoad - 10000) * 0.40;
+  }
+
+  // Step 3: Heating vs Cooling (larger at 100%)
+  const acVA = acTons * 1750; // ~1750 VA per ton
+  const hvacLoad = Math.max(heatingVA, acVA);
+  demandLoad += hvacLoad;
+
+  // Step 4: EV Charger (NEC 625 — 125% continuous)
+  const evVA = evAmps * 240;
+  const evDemand = evVA * 1.25;
+  demandLoad += evDemand;
+
+  const totalAmps = demandLoad / 240;
+  const panelVA = panelAmps * 240;
+  const utilPct = (totalAmps / panelAmps) * 100;
+  const headroomAmps = panelAmps - totalAmps;
+
+  // EV breaker
+  const evBreakerAmps = evAmps > 0 ? Math.ceil(evAmps * 1.25 / 10) * 10 : 0;
+
+  // Update UI
+  document.getElementById('gaugePct').textContent = utilPct.toFixed(0) + '%';
+  document.getElementById('gaugePct').style.color = utilPct <= 70 ? '#34d399' : utilPct <= 85 ? '#fbbf24' : '#f87171';
+
+  const fill = document.getElementById('gaugeFill');
+  fill.style.width = Math.min(100, utilPct).toFixed(0) + '%';
+  fill.style.background = utilPct <= 70 ? '#10b981' : utilPct <= 85 ? '#f59e0b' : '#ef4444';
+
+  document.getElementById('mTotalVA').textContent = Math.round(demandLoad).toLocaleString() + ' VA';
+  document.getElementById('mTotalAmps').textContent = totalAmps.toFixed(1) + 'A';
+  document.getElementById('mPanelRating').textContent = panelAmps + 'A (' + panelVA.toLocaleString() + ' VA)';
+  document.getElementById('mHeadroom').textContent = headroomAmps >= 0
+    ? '+' + headroomAmps.toFixed(1) + 'A available'
+    : headroomAmps.toFixed(1) + 'A OVER capacity';
+  document.getElementById('mHeadroom').style.color = headroomAmps >= 0 ? '#34d399' : '#f87171';
+
+  document.getElementById('mEvBreaker').textContent = evAmps > 0
+    ? evBreakerAmps + 'A breaker for ' + evAmps + 'A charger (' + (evVA/1000).toFixed(1) + ' kW × 125%)'
+    : 'No EV charger selected';
+
+  // Verdict
+  const verdict = document.getElementById('verdict');
+  if (utilPct <= 70) {
+    verdict.className = 'verdict pass';
+    verdict.textContent = '✅ PASS — Your ' + panelAmps + 'A panel has plenty of capacity';
+  } else if (utilPct <= 85) {
+    verdict.className = 'verdict marginal';
+    verdict.textContent = '⚠️ MARGINAL — Your ' + panelAmps + 'A panel is near capacity (' + utilPct.toFixed(0) + '%)';
+  } else {
+    verdict.className = 'verdict fail';
+    verdict.textContent = '❌ OVER CAPACITY — Your ' + panelAmps + 'A panel cannot safely handle this load';
+  }
+
+  // Recommendation
+  const recTitle = document.getElementById('recTitle');
+  const recBody = document.getElementById('recBody');
+  const nextPanel = panelAmps <= 100 ? 200 : panelAmps <= 150 ? 200 : panelAmps <= 200 ? 320 : 400;
+
+  if (utilPct <= 70) {
+    recTitle.textContent = '✅ No Upgrade Needed';
+    recBody.textContent = 'Your panel has sufficient headroom (' + headroomAmps.toFixed(0) + 'A spare). You can safely add the selected loads. Have a licensed electrician install the new circuits and pull permits.';
+  } else if (utilPct <= 85) {
+    recTitle.textContent = '⚡ Consider a Smart Load-Management Device';
+    recBody.textContent = 'Your panel is at ' + utilPct.toFixed(0) + '% utilization. A smart load-management device (DCC-9, Span Panel, or NeoCharge splitter, $400–$1,200 installed) can dynamically throttle the EV charger when heavy loads are running, avoiding a costly panel upgrade.';
+  } else if (utilPct <= 110) {
+    recTitle.textContent = '🔧 Load Management or Panel Upgrade Required';
+    recBody.textContent = 'At ' + utilPct.toFixed(0) + '% utilization, you are ' + Math.abs(headroomAmps).toFixed(0) + 'A over your ' + panelAmps + 'A panel. A load-management device may still work if the overage is small. Otherwise, upgrade to a ' + nextPanel + 'A panel ($2,500–$5,000+). Get quotes from 2–3 licensed electricians.';
+  } else {
+    recTitle.textContent = '🚨 Panel Upgrade Required';
+    recBody.textContent = 'At ' + utilPct.toFixed(0) + '% utilization (' + Math.abs(headroomAmps).toFixed(0) + 'A over), load management alone will not suffice. Upgrade to a ' + nextPanel + 'A panel ($2,500–$5,000+). This requires utility coordination, a new meter socket, and permits.';
+  }
+
+  // Cost estimates
+  const upgradeLow = panelAmps <= 100 ? 2500 : panelAmps <= 150 ? 2000 : 3500;
+  const upgradeHigh = panelAmps <= 100 ? 5000 : panelAmps <= 150 ? 4000 : 6000;
+  document.getElementById('mUpgradeCost').textContent = '$' + upgradeLow.toLocaleString() + ' – $' + upgradeHigh.toLocaleString();
+  document.getElementById('mSplitterCost').textContent = evAmps > 0 ? '$400 – $1,200' : 'N/A (no EV)';
+}
+
+// Bind all inputs to recalc
+document.querySelectorAll('input, select').forEach(el => {
+  el.addEventListener('change', recalc);
+  el.addEventListener('input', recalc);
+});
+
+// Print
+document.getElementById('btnPrint').addEventListener('click', () => {
+  window.print();
+});
+
+// Initial calc
+recalc();
+</script>
+
+</body>
+</html>
