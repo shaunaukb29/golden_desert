@@ -50,8 +50,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Free AI Car Sound Diagnosis App | Engine Noise Identifier</title>
-<meta name="description" content="The ultimate AI tool that recognizes car sounds. Wondering what sound your car is making? Upload a recording for a free engine scan AI check and instant audio diagnosis. No download.">
+<title>Free AI Car Sound Diagnosis — Instant Engine &amp; Car Noise Analyzer | Carithm</title>
+<meta name="description" content="Free AI car sound diagnosis tool. Upload or record audio directly in your browser, enter OBD2 codes if available, and detect engine, brake, or suspension faults in seconds. No signup or fee.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://carithm.vercel.app/">
 
@@ -84,7 +84,7 @@
  "inLanguage":"en-US",
  "author":{ "@type":"Organization", "name":"Carithm" },
  "publisher":{ "@type":"Organization", "name":"Carithm" },
- "dateModified":"2026-07-19"
+ "dateModified":"2026-11-30"
 }
 </script>
 <script type="application/ld+json">
@@ -395,6 +395,196 @@ li { margin-bottom: 6px; }
 }
 .crosslink-btn:hover { opacity: 0.88; }
 
+/* Quick Symptom Chips */
+.symptom-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 24px;
+}
+.symptom-chip {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all .2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.symptom-chip:hover {
+  background: var(--accent-dim);
+  border-color: rgba(47,129,247,0.4);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.symptom-chip .icon {
+  font-size: 14px;
+}
+
+/* 3-Step Simple Flow */
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+.flow-step-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+  position: relative;
+}
+.flow-num {
+  width: 28px;
+  height: 28px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(47,129,247,0.3);
+  color: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.flow-step-card h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--text);
+}
+.flow-step-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* 6-Category Matrix */
+.category-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+.category-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+}
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.category-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.category-badge {
+  font-size: 11px;
+  color: var(--muted2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--surface2);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.category-item {
+  font-size: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+}
+
+/* Example Diagnosis Result Cards */
+.example-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+.example-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.example-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.example-quote {
+  font-size: 13.5px;
+  color: var(--text);
+  font-style: italic;
+  margin-bottom: 14px;
+  border-left: 2px solid var(--border2);
+  padding-left: 10px;
+}
+.example-report {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 12px;
+  font-size: 12px;
+  margin-top: auto;
+}
+.example-report .cause {
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.example-report .verdict {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.verdict-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+.verdict-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+.verdict-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+.example-report .action {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .flow-steps, .example-results, .category-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+
 .related-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -486,21 +676,53 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 <section>
   <div class="eyebrow">Carithm Audio Intelligence</div>
 
-  <h1>Free AI Car Sound Diagnosis App: Analyze Engine & Mechanic Noises</h1>
+  <h1>Free AI Car Sound Diagnosis: Detect Engine &amp; Mechanic Noises in Seconds</h1>
 
   <p>
-Wondering "<strong>what sound is my car making</strong>?" Upload a recording and Carithm's <strong>AI car noise diagnosis</strong> tool analyzes it instantly — identifying likely fault areas across your engine, brakes, suspension, and transmission before you visit a mechanic. This free <strong>engine noise analysis app</strong> performs a full <strong>car noise diagnosis from recording</strong>, so you get a real answer instead of forum guesswork.
-</p>
-
-  <p>
-    Rather than forcing a diagnosis from limited information, the system evaluates recording quality, measures uncertainty, and explains when additional inspection is recommended.
+    Hear a strange rattle, knock, or squeal? Carithm is a free <strong>AI car noise diagnosis</strong> tool. Upload or record audio directly in your browser, enter OBD2 codes if you have them, and get an instant acoustic diagnosis before visiting a repair shop. Skip the $80–$150 diagnostic fee and know exactly what to ask your mechanic.
   </p>
 
+  <!-- Quick Symptom Selector -->
+  <div class="symptom-strip" aria-label="Common car noise symptoms">
+    <a href="#try" class="symptom-chip"><span class="icon">🔊</span> Grinding when braking</a>
+    <a href="#try" class="symptom-chip"><span class="icon">🔊</span> Engine ticking at idle</a>
+    <a href="#try" class="symptom-chip"><span class="icon">🔊</span> Deep engine knock</a>
+    <a href="#try" class="symptom-chip"><span class="icon">🔊</span> Hum at highway speed</a>
+    <a href="#try" class="symptom-chip"><span class="icon">🔊</span> Clunk over bumps</a>
+    <a href="#try" class="symptom-chip"><span class="icon">🔊</span> Squeal on startup / belt</a>
+    <a href="#try" class="symptom-chip"><span class="icon">🔊</span> Clicking when turning</a>
+    <a href="#try" class="symptom-chip"><span class="icon">🔊</span> Transmission whine</a>
+  </div>
+
   <div class="trust-strip">
-    <div><div class="trust-num">No App</div><div class="trust-lbl">Needed</div></div>
-    <div><div class="trust-num">Free</div><div class="trust-lbl">No Signup</div></div>
-    <div><div class="trust-num">~5s</div><div class="trust-lbl">Analysis Time</div></div>
-    <div><div class="trust-num">Phone</div><div class="trust-lbl">Compatible</div></div>
+    <div><div class="trust-num">100% Free</div><div class="trust-lbl">No Credits / Paywall</div></div>
+    <div><div class="trust-num">Audio + OBD2</div><div class="trust-lbl">Combined Check</div></div>
+    <div><div class="trust-num">~5s</div><div class="trust-lbl">Instant Analysis</div></div>
+    <div><div class="trust-num">No App</div><div class="trust-lbl">Works In Browser</div></div>
+  </div>
+</section>
+
+<!-- 3 Steps Simple Workflow -->
+<section style="margin-top: 36px;">
+  <h2>3 Simple Steps — Under 60 Seconds</h2>
+  <p>From an unidentified noise to a clear diagnostic assessment — no guesswork required.</p>
+  
+  <div class="flow-steps">
+    <div class="flow-step-card">
+      <div class="flow-num">1</div>
+      <h4>Record or Upload</h4>
+      <p>Hold your phone near the noise source (engine bay, wheel well, or cabin) and capture a 5–20 second audio clip. No app download needed.</p>
+    </div>
+    <div class="flow-step-card">
+      <div class="flow-num">2</div>
+      <h4>Add OBD2 Codes (Optional)</h4>
+      <p>Have a Check Engine Light? Type in diagnostic trouble codes (e.g. P0300, P0420) alongside your audio to correlate acoustic and ECU faults.</p>
+    </div>
+    <div class="flow-step-card">
+      <div class="flow-num">3</div>
+      <h4>Get Instant Results</h4>
+      <p>Receive confidence-scored fault predictions, severity warnings, and mechanical verification tips before approving shop quotes.</p>
+    </div>
   </div>
 </section>
 
@@ -512,21 +734,132 @@ Wondering "<strong>what sound is my car making</strong>?" Upload a recording and
 </section>
 
 <section>
-  <h2>Engine Sound Diagnostic AI & Car Noise Identifier</h2>
-  <p>As an engine noise analysis app, Carithm is trained to recognize a wide range of mechanical fault signatures. This audio diagnosis app screens recordings for:</p>
-  <ul>
-    <li>Engine knocking and detonation</li>
-    <li>Engine ticking and valve train noise</li>
-    <li>Belt squeal and pulley noise</li>
-    <li>Wheel bearing humming</li>
-    <li>Brake squealing and grinding</li>
-    <li>Suspension rattles and clunks</li>
-    <li>Transmission whining</li>
-    <li>Exhaust rattles and leaks</li>
-    <li>AC compressor noise</li>
-    <li>General mechanical anomaly detection</li>
-    <li>Preventive maintenance screening</li>
-  </ul>
+  <h2>What We Diagnose — 6 Mechanical Categories</h2>
+  <p>Whether your car grinds, squeals, clicks, knocks, rattles, or whines, Carithm screens your audio across 50+ abnormal failure signatures:</p>
+
+  <div class="category-matrix">
+    <div class="category-card">
+      <div class="category-header">
+        <div class="category-title">🛑 Brakes &amp; Rotors</div>
+        <span class="category-badge">Brake System</span>
+      </div>
+      <ul class="category-list">
+        <li class="category-item">Grinding on deceleration</li>
+        <li class="category-item">High-pitched squealing</li>
+        <li class="category-item">Worn wear indicators</li>
+        <li class="category-item">Scraping backing plate</li>
+        <li class="category-item">Pulsing pedal vibration</li>
+      </ul>
+    </div>
+
+    <div class="category-card">
+      <div class="category-header">
+        <div class="category-title">⚙️ Engine &amp; Valvetrain</div>
+        <span class="category-badge">Powertrain</span>
+      </div>
+      <ul class="category-list">
+        <li class="category-item">Lifter &amp; valve tick</li>
+        <li class="category-item">Rod knock / detonation</li>
+        <li class="category-item">Cold start rattle</li>
+        <li class="category-item">Rough idle flutter</li>
+        <li class="category-item">Piston slap</li>
+      </ul>
+    </div>
+
+    <div class="category-card">
+      <div class="category-header">
+        <div class="category-title">🛞 Suspension &amp; Steering</div>
+        <span class="category-badge">Chassis</span>
+      </div>
+      <ul class="category-list">
+        <li class="category-item">Clunk over bumps</li>
+        <li class="category-item">Wheel bearing hum</li>
+        <li class="category-item">Control arm creak</li>
+        <li class="category-item">Strut mount rattle</li>
+        <li class="category-item">Sway bar link play</li>
+      </ul>
+    </div>
+
+    <div class="category-card">
+      <div class="category-header">
+        <div class="category-title">🔩 Drivetrain &amp; Axles</div>
+        <span class="category-badge">Transmission</span>
+      </div>
+      <ul class="category-list">
+        <li class="category-item">Clicking when turning (CV)</li>
+        <li class="category-item">Transmission whine</li>
+        <li class="category-item">Differential roar</li>
+        <li class="category-item">Driveshaft vibration</li>
+        <li class="category-item">Torque converter shudder</li>
+      </ul>
+    </div>
+
+    <div class="category-card">
+      <div class="category-header">
+        <div class="category-title">💨 Exhaust System</div>
+        <span class="category-badge">Emissions</span>
+      </div>
+      <ul class="category-list">
+        <li class="category-item">Loose heat shield rattle</li>
+        <li class="category-item">Exhaust manifold leak hiss</li>
+        <li class="category-item">Sudden loud roaring</li>
+        <li class="category-item">Popping &amp; backfire</li>
+        <li class="category-item">Broken hanger vibration</li>
+      </ul>
+    </div>
+
+    <div class="category-card">
+      <div class="category-header">
+        <div class="category-title">❄️ Belts, AC &amp; Accessories</div>
+        <span class="category-badge">Accessories</span>
+      </div>
+      <ul class="category-list">
+        <li class="category-item">Serpentine belt squeal</li>
+        <li class="category-item">AC compressor clutch grind</li>
+        <li class="category-item">Alternator pulley whine</li>
+        <li class="category-item">Power steering squeal</li>
+        <li class="category-item">Blower motor rattle</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Example Results Section -->
+<section style="margin-top: 36px;">
+  <h2>Example Diagnoses — What Your Report Looks Like</h2>
+  <p>Here is what real drivers record or describe, and how Carithm assesses fault origin, severity, and urgency:</p>
+
+  <div class="example-results">
+    <div class="example-card">
+      <div class="example-tag">Brake System Example</div>
+      <div class="example-quote">"Harsh grinding noise when applying the brake at low speeds, coming from the front driver side."</div>
+      <div class="example-report">
+        <div class="cause">Front Brake Pads Worn to Metal</div>
+        <span class="verdict verdict-red">Critical — Do Not Drive Far</span>
+        <div class="action">Friction material depleted; rotor damage imminent. Estimated pad replacement: $150–$300 before rotor scoring worsens.</div>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-tag">Drivetrain Example</div>
+      <div class="example-quote">"Repetitive clicking sound when making sharp 90-degree turns into parking spaces."</div>
+      <div class="example-report">
+        <div class="cause">Worn Outer CV Joint (Constant Velocity)</div>
+        <span class="verdict verdict-amber">Moderate — Schedule Inspection</span>
+        <div class="action">Torn boot or lack of grease caused joint wear. Safe for short trips, but joint will eventually seize if ignored.</div>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-tag">Suspension Example</div>
+      <div class="example-quote">"Drone and humming that grows louder as vehicle speed increases above 50 mph."</div>
+      <div class="example-report">
+        <div class="cause">Failing Wheel Hub Bearing</div>
+        <span class="verdict verdict-amber">Prompt Repair Needed</span>
+        <div class="action">Bearing race surface pitted. Avoid highway road trips until replaced to prevent uneven tire wear or hub overheating.</div>
+      </div>
+    </div>
+  </div>
 </section>
 
 
