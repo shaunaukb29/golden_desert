@@ -78,6 +78,14 @@
       "destination": "/about/index.html"
     },
     {
+      "source": "/cad",
+      "destination": "/cad/index.html"
+    },
+    {
+      "source": "/electrical",
+      "destination": "/electrical/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/404.html"
     }
