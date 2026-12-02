@@ -1,52 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TCCEJ6DCM1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-TCCEJ6DCM1');
-
-  // 1. Existing Dwell Time Tracker
-  (function() {
-    let activeSeconds = 0;
-    const interval = 10;
-    setInterval(() => {
-      if (!document.hidden) {
-        activeSeconds += interval;
-        if (typeof gtag === 'function') {
-          gtag('event', 'true_dwell_time', {
-            'event_category': 'Engagement',
-            'event_label': activeSeconds + 's_active',
-            'value': activeSeconds
-          });
-        }
-      }
-    }, interval * 1000);
-  })();
-
-  // 2. NEW: Iframe PostMessage Listener
-  window.addEventListener('message', function(event) {
-    if (event.origin !== 'https://heimi34505-3aue9zwjqykkgwxjwnemcy.streamlit.app') return;
-
-    const data = event.data;
-
-    if (data && data.type === 'streamlit_analytics') {
-      if (typeof gtag === 'function') {
-        gtag('event', data.eventName, {
-          'event_category': data.eventCategory || 'Carithm Tool',
-          'event_label': data.eventLabel || '',
-          'value': data.eventValue || 0
-        });
-      }
-    }
-  });
-</script>
+<head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="canonical" href="https://carithm.vercel.app/about" />
-<meta name="robots" content="index,follow" />
 <title>About Carithm — Independent AI Car Diagnostics, Built in the UAE</title>
 <meta name="description" content="Meet Shaunauk Basu, the 19-year-old founder of Carithm. Independent, AI-powered car diagnostics, built in the UAE and free for every driver." />
 <meta property="og:title" content="About Carithm — Independent AI Car Diagnostics" />
@@ -278,9 +234,9 @@ p { color: var(--muted-foreground); font-size: 15px; line-height: 1.8; }
     <a href="https://carithm.vercel.app/" aria-label="Carithm home"><span class="brand">carithm<span class="brand-dot">.</span><span class="brand-ai">AI</span></span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="https://carithm.vercel.app/">Home</a>
-      <a href="https://carithm.vercel.app/audio">Damage Scanner</a>
-      <a href="https://carithm.vercel.app/app">Cost Calculator</a>
-      <a href="https://carithm.vercel.app/about">Research</a>
+      <a href="https://carithm.vercel.app/vision">Damage Scanner</a>
+      <a href="https://carithm.vercel.app/cost-calculator">Cost Calculator</a>
+      <a href="https://carithm.vercel.app/research">Research</a>
       <a class="nav-active" href="#about" aria-current="page">About</a>
     </nav>
     <div class="header-actions">
@@ -296,13 +252,13 @@ p { color: var(--muted-foreground); font-size: 15px; line-height: 1.8; }
       <a href="https://carithm.vercel.app/">Home
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
-      <a href="https://carithm.vercel.app/audio">Damage Scanner
+      <a href="https://carithm.vercel.app/vision">Damage Scanner
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
-      <a href="https://carithm.vercel.app/app">Cost Calculator
+      <a href="https://carithm.vercel.app/cost-calculator">Cost Calculator
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
-      <a href="https://carithm.vercel.app/about">Research
+      <a href="https://carithm.vercel.app/research">Research
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
       </a>
       <a href="#about" id="mobileAboutLink">About
@@ -313,7 +269,7 @@ p { color: var(--muted-foreground); font-size: 15px; line-height: 1.8; }
 
   <main id="about">
     <section class="about-hero" aria-labelledby="hero-title">
-      <img class="hero-photo" src="/about/gwagon.jpg" alt="Mercedes-Benz G-Class against an illuminated city skyline at night" fetchpriority="high" />
+      <img class="hero-photo" src="https://id-preview--cb24d35b-e660-4df7-a02c-a03692ae377f.lovable.app/__l5e/assets-v1/3dbc370c-4522-4ede-936d-12d9ea9139dd/gwagon.jpg" alt="Mercedes-Benz G-Class against an illuminated city skyline at night" fetchpriority="high" />
       <div class="hero-shade"></div>
       <div class="hero-inner page-width">
         <div class="eyebrow hero-eyebrow"><span class="small-rule"></span> THE STORY BEHIND CARITHM</div>
@@ -367,7 +323,7 @@ p { color: var(--muted-foreground); font-size: 15px; line-height: 1.8; }
     <section id="founder" class="founder-section page-width section-space">
       <div class="founder-visual">
         <div class="founder-photo-frame">
-          <img src="/about/me.jpg" alt="Shaunauk Basu, founder of Carithm" loading="lazy" />
+          <img src="https://id-preview--cb24d35b-e660-4df7-a02c-a03692ae377f.lovable.app/__l5e/assets-v1/3a57f604-53f1-4b6b-ad00-1a08dd417342/founder.jpg" alt="Shaunauk Basu, founder of Carithm" loading="lazy" />
           <div class="portrait-label"><span>THE FOUNDER</span><span>01 — CARITHM</span></div>
         </div>
         <div class="photo-caption"><span>Shaunauk Basu</span><span>KOLKATA → UAE</span></div>
@@ -424,12 +380,12 @@ p { color: var(--muted-foreground); font-size: 15px; line-height: 1.8; }
           <h3>AI Sound Diagnoser</h3><p>Understand what your car is telling you.</p>
           <svg class="tool-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
         </a>
-        <a class="tool-item" href="https://carithm.vercel.app/audio">
+        <a class="tool-item" href="https://carithm.vercel.app/vision">
           <svg class="tool-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
           <h3>AI Damage Scanner</h3><p>A clearer picture of visible damage.</p>
           <svg class="tool-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
         </a>
-        <a class="tool-item" href="https://carithm.vercel.app/app">
+        <a class="tool-item" href="https://carithm.vercel.app/cost-calculator">
           <svg class="tool-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
           <h3>Repair Cost Calculator</h3><p>Go into your next repair informed.</p>
           <svg class="tool-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
@@ -458,15 +414,15 @@ p { color: var(--muted-foreground); font-size: 15px; line-height: 1.8; }
       <div class="footer-column">
         <h3>PRODUCTS</h3>
         <a href="https://carithm.vercel.app/">AI Sound Diagnoser</a>
-        <a href="https://carithm.vercel.app/audio">AI Damage Scanner</a>
-        <a href="https://carithm.vercel.app/app">Repair Cost Calculator</a>
-        <a href="https://carithm.vercel.app/">UAE Car Valuation</a>
+        <a href="https://carithm.vercel.app/vision">AI Damage Scanner</a>
+        <a href="https://carithm.vercel.app/cost-calculator">Repair Cost Calculator</a>
+        <a href="https://carithm.vercel.app/predictive">UAE Car Valuation</a>
       </div>
       <div class="footer-column">
         <h3>RESOURCES</h3>
-        <a href="https://carithm.vercel.app/about">Research &amp; Methodology</a>
-        <a href="https://carithm.vercel.app/">Journal</a>
-        <a href="https://carithm.vercel.app/audio">Supported Vehicles</a>
+        <a href="https://carithm.vercel.app/research">Research &amp; Methodology</a>
+        <a href="https://carithm.vercel.app/blog/">Journal</a>
+        <a href="https://carithm.vercel.app/audio/all-models">Supported Vehicles</a>
       </div>
       <div class="footer-column">
         <h3>CONNECT</h3>
