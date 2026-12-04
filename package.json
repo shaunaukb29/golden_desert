@@ -1,8 +1,0 @@
-{
-  "name": "carithm-seo-engine",
-  "version": "1.0.0",
-  "description": "Carithm web app",
-  "scripts": {
-    "build": "echo 'Static build ready'"
-  }
-}

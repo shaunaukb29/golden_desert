@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Aggressive SEO/scraper bots
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+Sitemap: https://carithm.vercel.app/sitemap.xml

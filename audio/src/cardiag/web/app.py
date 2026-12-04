@@ -24,10 +24,10 @@ from cardiag import clean
 
 app = FastAPI(
     title="Audio Intelligence",
-    description="AI-powered mechanical sound analysis by Golden Desert."
+    description="AI-powered mechanical sound analysis by Carithm."
 )
 
-_STATIC = Path(__file__).parent / "static"
+_STATIC = Path(__file__).resolve().parents[4] / "public"
 
 MAX_BYTES = 50 * 1024 * 1024          # 50 MB upload cap (a sound clip is tiny)
 _OK_SUFFIX = {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac", ".webm", ".mp4"}
@@ -46,11 +46,11 @@ def _classifier():
 
 @app.get("/")
 def root():
-    return FileResponse(_STATIC / "app.html")
+    return FileResponse(_STATIC / "audio" / "index.html")
 
 @app.get("/app/audio")
 def app_page() -> FileResponse:
-    return FileResponse(_STATIC / "app.html")
+    return FileResponse(_STATIC / "audio" / "index.html")
 
 
 @app.get("/favicon.svg")
@@ -96,9 +96,10 @@ def _check_origin(request) -> None:
     origin = request.headers.get("origin")
     if not origin:
         return
+    from urllib.parse import urlsplit
     host = request.headers.get("host", "")
-    netloc = origin.split("://", 1)[-1]
-    if netloc != host and not any(h in netloc for h in ("localhost", "127.0.0.1")):
+    parts = urlsplit(origin)
+    if parts.netloc != host and parts.hostname not in ("localhost", "127.0.0.1"):
         raise HTTPException(status_code=403, detail="cross-origin request refused")
 
 
