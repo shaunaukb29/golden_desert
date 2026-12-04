@@ -1,10 +1,15 @@
-# Allow all search engines to crawl the main site and discover 404s
+# Allow all search engines to crawl the main site
 User-agent: *
 Allow: /
 
-# Prevent query string parameter duplication
+# Block sensitive or unnecessary paths
+Disallow: /api/
+Disallow: /admin/
+Disallow: /test/
+
+# Block URLs with tracking parameters to prevent duplicate content
 Disallow: /*?utm_*
 Disallow: /*?ref_*
 
 # Sitemap location
-Sitemap: https://carithm.vercel.app/sitemap_index.xml
+Sitemap: https://carithm.vercel.app/sitemap_v4.xml
