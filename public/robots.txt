@@ -17,4 +17,4 @@ Disallow: /
 User-agent: DotBot
 Disallow: /
 
-Sitemap: https://carithm.vercel.app/sitemap.xml
+Sitemap: https://carithm.vercel.app/sitemap_index.xml
