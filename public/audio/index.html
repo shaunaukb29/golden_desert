@@ -26,21 +26,18 @@
     }, interval * 1000);
   })();
 
-  // 2. NEW: Iframe PostMessage Listener
-  window.addEventListener('message', function(event) {
-    if (event.origin !== 'https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app') return;
-
-    const data = event.data;
-
-    if (data && data.type === 'streamlit_analytics') {
-      if (typeof gtag === 'function') {
-        gtag('event', data.eventName, {
-          'event_category': data.eventCategory || 'Carithm Tool',
-          'event_label': data.eventLabel || '',
-          'value': data.eventValue || 0
-        });
-      }
-    }
+  // Iframe PostMessage Listener: forwards Streamlit app events to GA4
+  window.addEventListener('message', function (event) {
+    if (!(event.origin === 'https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app')) return;
+    var data = event.data;
+    if (!data || data.type !== 'streamlit_analytics' || !data.eventName) return;
+    if (typeof gtag !== 'function') return;
+    gtag('event', String(data.eventName).replace(/[^A-Za-z0-9_]/g, '_').slice(0, 40), {
+      'event_category': String(data.eventCategory || 'Carithm Tool').slice(0, 100),
+      'event_label': String(data.eventLabel || '').slice(0, 100),
+      'value': Number(data.eventValue) || 0,
+      'engagement_time_msec': 100
+    });
   });
 </script>
 

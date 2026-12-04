@@ -25,6 +25,21 @@
       }
     }, interval * 1000);
   })();
+
+  // Iframe PostMessage Listener: forwards Streamlit app events to GA4
+  window.addEventListener('message', function (event) {
+    var o = event.origin;
+    if (!(o === 'https://share.streamlit.io' || (o.indexOf('https://') === 0 && o.slice(-14) === '.streamlit.app' && o.indexOf('/', 8) === -1))) return;
+    var data = event.data;
+    if (!data || data.type !== 'streamlit_analytics' || !data.eventName) return;
+    if (typeof gtag !== 'function') return;
+    gtag('event', String(data.eventName).replace(/[^A-Za-z0-9_]/g, '_').slice(0, 40), {
+      'event_category': String(data.eventCategory || 'Carithm Tool').slice(0, 100),
+      'event_label': String(data.eventLabel || '').slice(0, 100),
+      'value': Number(data.eventValue) || 0,
+      'engagement_time_msec': 100
+    });
+  });
 </script>
 <!-- Auto Ads Script Retained -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227538935323998" crossorigin="anonymous"></script>
