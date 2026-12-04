@@ -82,7 +82,7 @@
  "description":"Free AI car sound diagnostic app. Record or upload a car noise and get instant AI diagnosis for engine, brake, suspension, transmission, exhaust, and other mechanical faults.",
  "url":"https://carithm.vercel.app/audio",
  "inLanguage":"en-US",
- "author":{ "@type":"Organization", "name":"Carithm", "url":"https://carithm.vercel.app/research" },
+ "author":{ "@type":"Organization", "name":"Carithm", "url":"https://carithm.vercel.app/about" },
  "publisher":{ "@type":"Organization", "name":"Carithm" },
  "reviewedBy":{ "@type":"Organization", "name":"Carithm Automotive Data Team" },
  "datePublished":"2026-03-11",
@@ -524,8 +524,6 @@ main > section:first-of-type::before {
   .streamlit-embed { min-height: 560px; }
   main { padding: 40px 24px 32px; } /* Increase side padding for narrower text on mobile */
 }
-  .streamlit-embed { min-height: 560px; }
-}
 
 .crosslink-banner {
   background: linear-gradient(135deg, rgba(47,129,247,0.08), rgba(47,129,247,0.03));
@@ -586,7 +584,7 @@ main > section:first-of-type::before {
   }
   .streamlit-embed { min-height: 560px; }
   main { padding: 40px 24px 32px; } /* Increase side padding for narrower text on mobile */
-} }
+}
 
 footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24px; margin-top: 60px; background: var(--surface); }
 .footer-inner { max-width: 760px; margin: 0 auto; }
@@ -605,8 +603,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
     border-right: none;
   }
   .streamlit-embed { min-height: 560px; }
-  main { padding: 40px 24px 32px; } /* Increase side padding for narrower text on mobile */
-}
+  main { padding: 40px 24px 32px; }
   .nav a:not(.cta-btn):not(.about-link) { display: none; }
   .nav .cta-btn { padding: 0.65rem 1.1rem; min-height: 44px; display: flex; align-items: center; }
   .trust-strip { grid-template-columns: 1fr 1fr; }
@@ -627,12 +624,10 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <a href="https://carithm.vercel.app/" class="nav-logo">Carithm<span>AI</span></a>
   <nav class="nav" aria-label="Main navigation">
     <a href="https://carithm.vercel.app/">Home</a>
-    <a href="https://carithm.vercel.app/toyota">Toyota</a>
-    <a href="https://carithm.vercel.app/bmw">BMW</a>
-    <a href="https://carithm.vercel.app/mercedes">Mercedes</a>
-    <a href="https://carithm.vercel.app/research">Research</a>
     <a href="https://carithm.vercel.app/audio" class="active" aria-current="page">Audio Diagnosis</a>
-    <a href="https://carithm.vercel.app/about" class="about-link">About us</a>
+    <a href="https://carithm.vercel.app/app">Diagnostic App</a>
+    <a href="https://carithm.vercel.app/vision">Damage Detector</a>
+    <a href="https://carithm.vercel.app/about" class="about-link">About &amp; Contact</a>
     <a href="#try" class="cta-btn">Try It Free</a>
   </nav>
 </header>
@@ -669,7 +664,7 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
     <div class="byline-avatar" aria-hidden="true">CA</div>
     <div class="byline-text">
       <span class="byline-name">Reviewed by the Carithm Automotive Data Team</span>
-      <span class="byline-meta">Fault-pattern data cross-checked against ASE-style repair categories · Last updated <time datetime="2026-08-12">August 12, 2026</time> · <a href="https://carithm.vercel.app/research">See our methodology</a></span>
+      <span class="byline-meta">Fault-pattern data cross-checked against ASE-style repair categories · Last updated <time datetime="2026-08-12">August 12, 2026</time> · <a href="https://carithm.vercel.app/about">See our methodology</a></span>
     </div>
   </div>
 </section>
@@ -785,7 +780,7 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
     Not all noises mean immediate danger. Brake pads, front and rear, have different wear rates based on your drivetrain (AWD, FWD, RWD) and vehicle type (SUV vs. sedan), which drastically affect brake biases. Our diagnostic AI helps determine if the squeal or clunk you hear is a component reaching the end of its designed life health, or if it is a sudden mechanical failure requiring immediate attention.
   </p>
   <p>
-    Fault categories on this page — belt squeal, bearing hum, brake grind, exhaust rattle, and the rest — are organized against the same general repair taxonomy shops use when logging a diagnosis, and every answer above is checked by our team before publishing rather than generated and posted unreviewed. See our <a href="https://carithm.vercel.app/research">data & methodology page</a> for how fault categories are defined and how confidence scores are calculated.
+    Fault categories on this page — belt squeal, bearing hum, brake grind, exhaust rattle, and the rest — are organized against the same general repair taxonomy shops use when logging a diagnosis, and every answer above is checked by our team before publishing rather than generated and posted unreviewed. See our <a href="https://carithm.vercel.app/about">data & methodology page</a> for how fault categories are defined and how confidence scores are calculated.
   </p>
 </section>
 
@@ -833,42 +828,21 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
   <h2 style="margin-top: 8px;">Understand the repair before you pay for it</h2>
   <p>If the sound diagnosis points to a specific issue, use these to understand costs and intervals for your exact car.</p>
   <div class="related-grid">
-    <a class="related-card" href="https://carithm.vercel.app/toyota">
-      <div class="rc-label">Brand Guide</div>
-      <div class="rc-title">Toyota Repair Cost Guide</div>
+    <a class="related-card" href="https://carithm.vercel.app/">
+      <div class="rc-label">Home</div>
+      <div class="rc-title">AI Car Sound Diagnosis</div>
     </a>
-    <a class="related-card" href="https://carithm.vercel.app/bmw">
-      <div class="rc-label">Brand Guide</div>
-      <div class="rc-title">BMW Repair Cost Guide</div>
+    <a class="related-card" href="https://carithm.vercel.app/app">
+      <div class="rc-label">Browser App</div>
+      <div class="rc-title">Engine Sound Diagnostic App</div>
     </a>
-    <a class="related-card" href="https://carithm.vercel.app/mercedes">
-      <div class="rc-label">Brand Guide</div>
-      <div class="rc-title">Mercedes Maintenance Guide</div>
+    <a class="related-card" href="https://carithm.vercel.app/vision">
+      <div class="rc-label">Visual AI</div>
+      <div class="rc-title">AI Car Damage Detection App</div>
     </a>
-    <a class="related-card" href="https://carithm.vercel.app/repairs/engine.html">
-      <div class="rc-label">Repair Type</div>
-      <div class="rc-title">Engine Repair Cost Guide</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/repairs/brakes.html">
-      <div class="rc-label">Repair Type</div>
-      <div class="rc-title">Brake Repair Cost Guide</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/research">
-      <div class="rc-label">Research</div>
-      <div class="rc-title">Car Maintenance Data & Methodology</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/audio/ac">
-      <div class="rc-label">A/C & HVAC</div>
-      <div class="rc-title">Air Conditioning & HVAC</div>
-    </a>
-   <a class="related-card" href="https://carithm.vercel.app/audio/washer">
-      <div class="rc-label">Washing Machine (LG, SAMSUNG, BOSCH, SIEMENS)</div>
-      <div class="rc-title">Washing Machine</div>
-    </a>
-   
-   <a class="related-card" href="https://carithm.vercel.app/sound-meter">
-      <div class="rc-label">Sound Meter</div>
-      <div class="rc-title">Sound Level Measurement</div>
+    <a class="related-card" href="https://carithm.vercel.app/about">
+      <div class="rc-label">Company</div>
+      <div class="rc-title">About Carithm &amp; Contact</div>
     </a>
   </div>
 </section>
@@ -878,15 +852,12 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-links">
-      <a href="https://carithm.vercel.app/">Carithm Home — Repair Quote Checker</a>
+      <a href="https://carithm.vercel.app/">Carithm Home</a>
       <a href="https://carithm.vercel.app/audio">AI Car Sound Analyzer</a>
-      <a href="https://carithm.vercel.app/toyota">Toyota Repair Cost Guide</a>
-      <a href="https://carithm.vercel.app/bmw">BMW Repair Cost Guide</a>
-      <a href="https://carithm.vercel.app/mercedes">Mercedes Maintenance Guide</a>
-      <a href="https://carithm.vercel.app/research">Research & Methodology</a>
-      <a href="https://carithm.vercel.app/audio/ac">AI Air Conditioning Sound Analyzer</a>
-      <a href="https://carithm.vercel.app/audio/washer">AI Washing Machine Sound Analyzer</a>
-      <a href="https://carithm.vercel.app/sound-meter">Sound Level Measurement</a>
+      <a href="https://carithm.vercel.app/app">Engine Sound Diagnostic App</a>
+      <a href="https://carithm.vercel.app/vision">AI Car Damage Detector</a>
+      <a href="https://carithm.vercel.app/about">About &amp; Contact</a>
+      <a href="https://carithm.vercel.app/privacy">Privacy Policy</a>
     </div>
     <div class="footer-bottom">
       © 2026 Carithm. AI Engine Sound Analyzer — decision-support tool. Not a substitute for physical inspection.

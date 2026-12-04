@@ -82,6 +82,10 @@
       "destination": "/about/index.html"
     },
     {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/404.html"
     }
