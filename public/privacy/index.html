@@ -11,7 +11,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | Carithm AI</title>
-<meta name="description" content="Carithm Privacy Policy covering audio/image diagnostics, Google Analytics, Google AdSense cookies, and how to contact us.">
+<meta name="description" content="Carithm Privacy Policy: we only process your audio recording in real time, never store your files without explicit opt-in permission, and serve strictly as a consultation tool.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://carithm.vercel.app/privacy">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -44,7 +44,11 @@ main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
 h1 { font-size: clamp(1.8rem, 4vw, 2.3rem); margin: 0 0 10px; letter-spacing: -0.02em; }
 h2 { font-size: 1.2rem; margin: 32px 0 8px; color: var(--text); }
 p, li { color: var(--muted); font-size: 14.5px; }
+ul { padding-left: 20px; }
+li { margin-bottom: 6px; }
+strong { color: var(--text); font-weight: 600; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 20px 24px; margin-top: 20px; }
+.highlight-card { background: var(--surface); border: 1px solid rgba(47,129,247,0.3); border-radius: var(--r); padding: 18px 22px; margin: 20px 0 28px; }
 footer.site-footer { border-top: 1px solid var(--border); padding: 32px 24px; background: var(--surface); }
 .footer-inner { max-width: 760px; margin: 0 auto; font-size: 12.5px; color: var(--muted2); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; }
@@ -68,24 +72,46 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 32px 24px; ba
 </header>
 <main>
   <h1>Privacy Policy</h1>
-  <p>Last updated: December 4, 2026</p>
-  <p>Carithm (<a href="https://carithm.vercel.app/">carithm.vercel.app</a>) provides free AI-assisted automotive sound and visual diagnostic tools. This policy explains what limited data is processed when you use our website.</p>
+  <p>Last updated: December 6, 2026</p>
+  <p>Carithm (<a href="https://carithm.vercel.app/">carithm.vercel.app</a>) is built with privacy first. We do not ask for personal details, vehicle registration info, or user accounts—we only process the audio you choose to analyze.</p>
 
-  <h2>1. Audio &amp; Image Uploads</h2>
-  <p>Audio clips, optional OBD2 codes, and vehicle damage photos submitted through our diagnostic tools are processed solely to generate your diagnostic output. We do not sell uploaded files or personal data to third parties.</p>
+  <div class="highlight-card">
+    <p style="margin:0 0 8px;"><strong>Our Core Privacy Guarantees:</strong></p>
+    <ul style="margin:0;">
+      <li><strong>Audio Only:</strong> We only accept the audio file or live microphone recording you submit—nothing else.</li>
+      <li><strong>Zero Storage by Default:</strong> Your audio files and recordings are <strong>never saved, logged, or stored</strong> on our servers unless you explicitly opt in.</li>
+      <li><strong>Strict Opt-In for AI Training:</strong> We never use your audio for model training without asking first. If you do not see an explicit permission prompt in the tool, we are not collecting audio for training.</li>
+      <li><strong>No Personal Info or Accounts:</strong> No sign-ups, emails, names, VINs, or license plates are required or collected.</li>
+      <li><strong>Never Sold or Shared:</strong> Your audio is never sold or shared with third-party data brokers.</li>
+    </ul>
+  </div>
 
-  <h2>2. Analytics (Google Analytics)</h2>
-  <p>We use Google Analytics (<code>G-TCCEJ6DCM1</code>) to understand aggregate page traffic, performance, and feature usage. Google Analytics may set cookies or collect anonymized browser/device telemetry.</p>
+  <h2>1. Audio Files &amp; Recordings (Zero Data Retention)</h2>
+  <p>When you upload an audio file or record a sound in our analyzer, that audio is transmitted over an encrypted HTTPS connection solely to run the diagnostic analysis and return your results in real time. Once your result is generated, the audio is immediately discarded in memory—we maintain no database or archive of user recordings.</p>
+  <p>If you use the live microphone feature, browser microphone access is only active while you explicitly record and stops immediately when you end the recording.</p>
 
-  <h2>3. Advertising &amp; Cookies (Google AdSense)</h2>
-  <p>Carithm uses Google AdSense (<code>ca-pub-5227538935323998</code>) to keep our diagnostic tools free. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</p>
+  <h2>2. Optional AI Training &amp; Explicit Opt-In</h2>
+  <p>During active research or model improvement phases, we may ask if you would like to contribute your audio recording to help improve Carithm’s diagnostic accuracy. Participation is <strong>100% optional</strong> and requires your explicit permission before any audio is retained.</p>
+  <p><strong>How you can tell:</strong> If you do not see a clear permission checkbox or prompt asking to share your audio for training when using the tool, we are not in a training collection phase—meaning your audio is processed in memory and immediately deleted as described above.</p>
 
-  <h2>4. Third-Party Embeds &amp; Links</h2>
-  <p>Our interactive diagnostic tools run via embedded web applications and link to official external resources (such as NHTSA recall lookups). External services operate under their own privacy policies.</p>
+  <h2>3. Analytics (Google Analytics)</h2>
+  <p>We use Google Analytics (<code>G-TCCEJ6DCM1</code>) solely to understand aggregate, anonymous website traffic and page performance (such as which guides are most helpful). Google Analytics does not have access to your audio files or diagnostic results.</p>
 
-  <h2>5. Contact Us</h2>
+  <h2>4. Advertising &amp; Cookies (Google AdSense)</h2>
+  <p>Carithm uses Google AdSense (<code>ca-pub-5227538935323998</code>) to keep our diagnostic tools and guides completely free. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. You can manage or opt out of personalized advertising at any time via <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ad Settings</a>.</p>
+
+  <h2>5. Children's Privacy</h2>
+  <p>Carithm is intended for vehicle owners, enthusiasts, and mechanics and is not directed at children under 13. Because we do not collect personal accounts or user profiles, we do not knowingly collect personal information from minors.</p>
+
+  <h2>6. Consultation Only — Not the Final Decision-Maker</h2>
+  <p><strong>Carithm is not the final decision-maker.</strong> Our tools and guides are provided strictly for preliminary consultation and informational reference to help you understand potential vehicle issues. AI-assisted outputs are not a certified mechanical inspection or final repair verdict—always consult a qualified technician or mechanic before making repair, safety, or purchasing decisions.</p>
+
+  <h2>7. External Links</h2>
+  <p>Our diagnostic guides and tools may link to official external resources (such as NHTSA recall lookups). External websites operate independently under their own privacy policies.</p>
+
+  <h2>8. Contact Us</h2>
   <div class="card">
-    <p style="margin:0;">Questions about privacy, data requests, or dealership/workshop integrations? Email <a href="mailto:carithmai29@gmail.com">carithmai29@gmail.com</a> or visit our <a href="https://carithm.vercel.app/about">About &amp; Contact</a> page.</p>
+    <p style="margin:0;">Questions about privacy or dealership/workshop integrations? Email <a href="mailto:carithmai29@gmail.com">carithmai29@gmail.com</a> or visit our <a href="https://carithm.vercel.app/about">About &amp; Contact</a> page.</p>
   </div>
 </main>
 <footer class="site-footer">
@@ -98,7 +124,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 32px 24px; ba
       <a href="https://carithm.vercel.app/about">About &amp; Contact</a>
       <a href="https://carithm.vercel.app/privacy">Privacy Policy</a>
     </div>
-    <div>© 2026 Carithm. Decision-support tool — not a substitute for physical mechanical inspection.</div>
+    <div>© 2026 Carithm. For consultation and informational reference only — Carithm is not the final decision-maker and does not replace a qualified physical mechanical inspection.</div>
   </div>
 </footer>
 </body>
