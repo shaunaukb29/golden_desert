@@ -26,18 +26,21 @@
     }, interval * 1000);
   })();
 
-  // Iframe PostMessage Listener: forwards Streamlit app events to GA4
-  window.addEventListener('message', function (event) {
-    if (!(event.origin === 'https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app')) return;
-    var data = event.data;
-    if (!data || data.type !== 'streamlit_analytics' || !data.eventName) return;
-    if (typeof gtag !== 'function') return;
-    gtag('event', String(data.eventName).replace(/[^A-Za-z0-9_]/g, '_').slice(0, 40), {
-      'event_category': String(data.eventCategory || 'Carithm Tool').slice(0, 100),
-      'event_label': String(data.eventLabel || '').slice(0, 100),
-      'value': Number(data.eventValue) || 0,
-      'engagement_time_msec': 100
-    });
+  // 2. NEW: Iframe PostMessage Listener
+  window.addEventListener('message', function(event) {
+    if (event.origin !== 'https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app/') return;
+
+    const data = event.data;
+
+    if (data && data.type === 'streamlit_analytics') {
+      if (typeof gtag === 'function') {
+        gtag('event', data.eventName, {
+          'event_category': data.eventCategory || 'Carithm Tool',
+          'event_label': data.eventLabel || '',
+          'value': data.eventValue || 0
+        });
+      }
+    }
   });
 </script>
 
@@ -45,7 +48,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227538935323998" crossorigin="anonymous"></script>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=0.88">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Free AI Car Diagnoser — Car Sound Diagnosis App Free | Car Noise Identifier Online</title>
 <meta name="description" content="Free engine sound diagnostic AI app & car noise identifier online. Upload your recording to check engine sound. Works on all brands as a universal audio diagnosis app (Stellantis, Ford, Toyota). No download.">
@@ -56,13 +59,13 @@
 <meta property="og:title" content="Free AI Car Diagnoser — Car Sound Diagnosis App Free | Car Noise Identifier Online">
 <meta property="og:description" content="Identify car noises instantly with this free car sound diagnosis app. Upload a recording and our AI car noise identifier diagnoses engine, brake, and suspension faults — no download needed.">
 <meta property="og:url" content="https://carithm.vercel.app/audio">
-<meta property="og:image" content="https://carithm.vercel.app/car.jpg">
+<meta property="og:image" content="https://carithm.vercel.app/car-noise-ai-diagnoser-social.png">
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free AI Car Diagnoser — Car Sound Diagnosis App Free | Car Noise Identifier">
 <meta name="twitter:description" content="Use this free car noise identifier online to diagnose car problems by sound. Our car sound diagnosis app identifies engine, brake, and transmission faults in seconds.">
-<meta name="twitter:image" content="https://carithm.vercel.app/car.jpg">
+<meta name="twitter:image" content="https://carithm.vercel.app/car-noise-ai-diagnoser-social.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app/">
@@ -79,11 +82,11 @@
  "description":"Free AI car sound diagnostic app. Record or upload a car noise and get instant AI diagnosis for engine, brake, suspension, transmission, exhaust, and other mechanical faults.",
  "url":"https://carithm.vercel.app/audio",
  "inLanguage":"en-US",
- "author":{ "@type":"Organization", "name":"Carithm", "url":"https://carithm.vercel.app/about" },
+ "author":{ "@type":"Organization", "name":"Carithm", "url":"https://carithm.vercel.app/" },
  "publisher":{ "@type":"Organization", "name":"Carithm" },
  "reviewedBy":{ "@type":"Organization", "name":"Carithm Automotive Data Team" },
  "datePublished":"2026-03-11",
- "dateModified":"2026-08-12"
+ "dateModified":"2026-11-23"
 }
 </script>
 <script type="application/ld+json">
@@ -102,6 +105,11 @@
  "@context":"https://schema.org",
  "@type":"FAQPage",
  "mainEntity":[
+  {"@type":"Question","name":"What is this sound my car is making?","acceptedAnswer":{"@type":"Answer","text":"If you are wondering what sound your car is making, record 5 to 10 seconds of the noise and upload it to Carithm. The AI analyzes acoustic frequency patterns to identify whether it is an engine knock, belt squeal, exhaust rattle, wheel bearing hum, or transmission whine, and provides a ranked diagnosis."}},
+  {"@type":"Question","name":"What is this sound in my car?","acceptedAnswer":{"@type":"Answer","text":"If you're asking 'what is this sound in my car?' — record 5–10 seconds of the noise from inside or outside the car, upload the clip, and Carithm returns a ranked list of likely causes with urgency levels. Common results include worn brake pads, loose heat shields, failing serpentine belts, low oil valve tick, or failing wheel bearings."}},
+  {"@type":"Question","name":"How do I know what is this car noise?","acceptedAnswer":{"@type":"Answer","text":"If you are wondering 'what is this car noise?', the best way to find out without immediately going to a mechanic is to use a car noise identifier online. By recording the sound and uploading it, our AI separates background noise from mechanical frequencies to give you a ranked list of likely causes."}},
+  {"@type":"Question","name":"Is Carithm free without downloading an app or signing up?","acceptedAnswer":{"@type":"Answer","text":"Yes. Carithm is 100% free with no sign-up, no account creation, and no app store download required. It operates entirely within your web browser on iPhone (iOS), Android, tablet, or desktop."}},
+  {"@type":"Question","name":"Is there a Stellantis audio diagnosis app?","acceptedAnswer":{"@type":"Answer","text":"Stellantis has an internal audio diagnosis system used by dealership service technicians, but it is not available to the public. Carithm provides a free, universal browser-based alternative that diagnoses sounds across all Stellantis vehicles (Jeep, Ram, Dodge, Chrysler, Fiat) and all other major brands."}},
   {"@type":"Question","name":"Can AI diagnose engine problems?","acceptedAnswer":{"@type":"Answer","text":"AI can recognize abnormal acoustic patterns associated with common mechanical faults — including engine knock, bearing noise, and belt squeal — and estimate likely inspection areas. It should be used as decision support alongside professional inspection, not as a replacement."}},
   {"@type":"Question","name":"Could this noise be a recall issue?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. A handful of recurring noise complaints — certain belt squeals, timing chain rattles, and power steering whines — turn out to be open manufacturer recalls rather than wear and tear. US drivers can cross-check their VIN on the NHTSA recall lookup (nhtsa.gov/recalls) alongside their Carithm result before paying for diagnosis at a shop."}},
   {"@type":"Question","name":"Is this free?","acceptedAnswer":{"@type":"Answer","text":"Yes — Carithm's AI Car Sound Analyzer is free with no signup required. Upload any unusual car noise recording and get an instant AI analysis identifying likely fault areas."}},
@@ -152,7 +160,7 @@
  "@type":"Organization",
  "name":"Carithm",
  "url":"https://carithm.vercel.app/",
- "logo":"https://carithm.vercel.app/android-chrome-512x512.png"
+ "logo":"https://carithm.vercel.app/car-noise-ai-diagnoser-social.png"
 }
 </script>
 
@@ -171,59 +179,11 @@
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is there a Shazam for car noises?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, many users describe Carithm as a Shazam for car noises or a Shazam for car engine sounds. Instead of identifying a song, you upload an audio clip of your vehicle, and the AI compares it to known mechanical fault signatures to tell you exactly what the issue might be."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I know what is this car noise?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "If you are wondering 'what is this car noise?', the best way to find out without immediately going to a mechanic is to use a car noise identifier online. By recording the sound and uploading it, our AI can separate background noise from mechanical frequencies to give you a ranked list of likely causes."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is this sound in my car?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "If you're asking 'what is this sound in my car?' — that's exactly what Carithm is built for. Record 5–10 seconds of the noise from inside or outside the car, upload the clip, and the AI will return a ranked list of likely causes with urgency levels. Common results include worn brake pads, a loose heat shield, a failing serpentine belt, low oil causing a valve tick, or a wheel bearing starting to fail."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is Carithm the same as MyAutoSound or EngineEar AI?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No — Carithm, MyAutoSound, and EngineEar AI are separate tools. Carithm is a free, browser-based engine sound diagnostic AI app that runs on any device with no download or signup required. Unlike some alternatives, it doesn't require an OBD2 dongle and works purely from an audio recording, making it the most accessible option for a quick car noise diagnosis from recording."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a Stellantis audio diagnosis app?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Stellantis has an internal audio diagnosis tool used by dealership technicians, but it isn't publicly available. Carithm is the closest free consumer alternative — it accepts any audio recording from any vehicle make and model, including Stellantis brands like Jeep, Ram, Dodge, Chrysler, Fiat, and Alfa Romeo, and returns a diagnosis within seconds."
-      }
-    }
-  ]
-}
-</script>
+
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#09090b">
 <meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
@@ -318,7 +278,9 @@ main { max-width: 760px; margin: 0 auto; padding: 48px 24px 40px; }
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   overflow: hidden;
-  min-height: 100px;
+  min-height: 280px;
+  contain: layout paint;
+  content-visibility: auto;
 }
 .ad-container .ad-label {
   font-size: 10px;
@@ -510,18 +472,6 @@ main > section:first-of-type::before {
 .iframe-fallback a.crosslink-btn { display: inline-block; }
 
 @media (max-width: 900px) { .streamlit-embed-wrap { --streamlit-height: min(1000px, 85vh); } }
-@media (max-width: 620px) {
-  .streamlit-embed-wrap { 
-    --streamlit-height: min(850px, 80vh); 
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
-  }
-  .streamlit-embed { min-height: 560px; }
-  main { padding: 40px 24px 32px; } /* Increase side padding for narrower text on mobile */
-}
 
 .crosslink-banner {
   background: linear-gradient(135deg, rgba(47,129,247,0.08), rgba(47,129,247,0.03));
@@ -571,18 +521,6 @@ main > section:first-of-type::before {
 .related-card:nth-child(5):hover { border-color: var(--green); box-shadow: 0 8px 20px -12px rgba(34,197,94,0.5); }
 .related-card .rc-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted2); margin-bottom: 4px; }
 .related-card .rc-title { font-size: 13px; font-weight: 600; color: var(--text); }
-@media (max-width: 620px) {
-  .streamlit-embed-wrap { 
-    --streamlit-height: min(850px, 80vh); 
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
-  }
-  .streamlit-embed { min-height: 560px; }
-  main { padding: 40px 24px 32px; } /* Increase side padding for narrower text on mobile */
-}
 
 footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24px; margin-top: 60px; background: var(--surface); }
 .footer-inner { max-width: 760px; margin: 0 auto; }
@@ -601,11 +539,10 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
     border-right: none;
   }
   .streamlit-embed { min-height: 560px; }
-  main { padding: 40px 24px 32px; }
+  main { padding: 32px 16px 32px; }
   .nav a:not(.cta-btn):not(.about-link) { display: none; }
   .nav .cta-btn { padding: 0.65rem 1.1rem; min-height: 44px; display: flex; align-items: center; }
   .trust-strip { grid-template-columns: 1fr 1fr; }
-  main { padding: 32px 16px 32px; }
   h1 { line-height: 1.18; }
   h2 { margin-top: 34px; }
   .card { padding: 20px; }
@@ -614,6 +551,9 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   .footer-links a { padding: 4px 0; display: inline-block; }
 }
 </style>
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app">
+  <link rel="preconnect" href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app" crossorigin>
 </head>
 
 <body>
@@ -623,9 +563,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <nav class="nav" aria-label="Main navigation">
     <a href="https://carithm.vercel.app/">Home</a>
     <a href="https://carithm.vercel.app/audio" class="active" aria-current="page">Audio Diagnosis</a>
-    <a href="https://carithm.vercel.app/app">Diagnostic App</a>
-    <a href="https://carithm.vercel.app/vision">Damage Detector</a>
-    <a href="https://carithm.vercel.app/about" class="about-link">About &amp; Contact</a>
+    <a href="https://carithm.vercel.app/about" class="about-link">About us</a>
     <a href="#try" class="cta-btn">Try It Free</a>
   </nav>
 </header>
@@ -662,7 +600,7 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
     <div class="byline-avatar" aria-hidden="true">CA</div>
     <div class="byline-text">
       <span class="byline-name">Reviewed by the Carithm Automotive Data Team</span>
-      <span class="byline-meta">Fault-pattern data cross-checked against ASE-style repair categories · Last updated <time datetime="2026-08-12">August 12, 2026</time> · <a href="https://carithm.vercel.app/about">See our methodology</a></span>
+      <span class="byline-meta">Fault-pattern data cross-checked against ASE-style repair categories · Last updated <time datetime="2026-08-12">August 12, 2026</time> ·</span>
     </div>
   </div>
 </section>
@@ -716,10 +654,22 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
 </p>
 
   <div class="streamlit-embed-wrap" id="streamlitEmbedWrap">
+    <div class="streamlit-facade" id="streamlitFacade" style="position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg, #18181b 0%, #111113 100%); border-radius: var(--r-sm); padding: 32px 20px; text-align: center;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(47,129,247,0.12); border: 1px solid rgba(47,129,247,0.4); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--accent);">
+        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg>
+      </div>
+      <h3 style="font-size: 1.2rem; font-weight: 700; color: #fff; margin: 0 0 6px; letter-spacing: -0.01em;">Carithm AI Car Sound Analyzer</h3>
+      <p style="color: var(--muted); font-size: 0.9rem; max-width: 440px; margin: 0 0 18px; line-height: 1.45;">Upload or record audio directly in browser for instant AI acoustic diagnosis.</p>
+      <button id="activateStreamlitBtn" type="button" style="background: var(--accent); color: #000; font-weight: 700; font-size: 0.95rem; padding: 12px 26px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(47,129,247,0.35); touch-action: manipulation;">
+        <span>Launch Audio Diagnoser</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <div style="margin-top: 12px; font-size: 11px; color: var(--muted2);">Universal coverage &bull; 100% Free in Browser &bull; No App Install</div>
+    </div>
     <iframe
       id="streamlitFrame"
       class="streamlit-embed"
-      src="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app/?embed=true"
+      data-src="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app/?embed=true"
       title="Carithm AI Car Sound Analyzer"
       loading="lazy"
       allow="microphone; clipboard-write"
@@ -728,12 +678,12 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
     <div class="iframe-brand-mask"></div>
     <div class="iframe-fallback" id="iframeFallback">
       <p>The analyzer tool couldn't load in this view.</p>
-      <a class="crosslink-btn" href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app/" target="_blank" rel="noopener">Open the Analyzer in a New Tab →</a>
+      <a class="crosslink-btn" href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app//" target="_blank" rel="noopener">Open the Analyzer in a New Tab →</a>
     </div>
   </div>
 
   <noscript>
-    <p class="note">This tool requires JavaScript to load the embedded app. <a href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app/" target="_blank" rel="noopener">Open it directly here.</a></p>
+    <p class="note">This tool requires JavaScript to load the embedded app. <a href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app//" target="_blank" rel="noopener">Open it directly here.</a></p>
   </noscript>
 </section>
 
@@ -778,7 +728,7 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
     Not all noises mean immediate danger. Brake pads, front and rear, have different wear rates based on your drivetrain (AWD, FWD, RWD) and vehicle type (SUV vs. sedan), which drastically affect brake biases. Our diagnostic AI helps determine if the squeal or clunk you hear is a component reaching the end of its designed life health, or if it is a sudden mechanical failure requiring immediate attention.
   </p>
   <p>
-    Fault categories on this page — belt squeal, bearing hum, brake grind, exhaust rattle, and the rest — are organized against the same general repair taxonomy shops use when logging a diagnosis, and every answer above is checked by our team before publishing rather than generated and posted unreviewed. See our <a href="https://carithm.vercel.app/about">data & methodology page</a> for how fault categories are defined and how confidence scores are calculated.
+    Fault categories on this page — belt squeal, bearing hum, brake grind, exhaust rattle, and the rest — are organized against the same general repair taxonomy shops use when logging a diagnosis, and every answer above is checked by our team before publishing rather than generated and posted unreviewed. See our for how fault categories are defined and how confidence scores are calculated.
   </p>
 </section>
 
@@ -818,44 +768,18 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
     <strong>Heard a noise and now have a repair quote?</strong>
     <p>Once your garage gives you an estimate, check if every line item is actually due before you approve anything — free, under 30 seconds.</p>
   </div>
-  <a href="https://carithm.vercel.app/" class="crosslink-btn">Check My Repair Quote →</a>
+  <a href="https://carithm.vercel.app/app" class="crosslink-btn">Try the Diagnostic App →</a>
 </div>
-
-<section style="margin-top: 44px;">
-  <div class="eyebrow">Also on Carithm</div>
-  <h2 style="margin-top: 8px;">Understand the repair before you pay for it</h2>
-  <p>If the sound diagnosis points to a specific issue, use these to understand costs and intervals for your exact car.</p>
-  <div class="related-grid">
-    <a class="related-card" href="https://carithm.vercel.app/">
-      <div class="rc-label">Home</div>
-      <div class="rc-title">AI Car Sound Diagnosis</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/app">
-      <div class="rc-label">Browser App</div>
-      <div class="rc-title">Engine Sound Diagnostic App</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/vision">
-      <div class="rc-label">Visual AI</div>
-      <div class="rc-title">AI Car Damage Detection App</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/about">
-      <div class="rc-label">Company</div>
-      <div class="rc-title">About Carithm &amp; Contact</div>
-    </a>
-  </div>
-</section>
 
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-links">
-      <a href="https://carithm.vercel.app/">Carithm Home</a>
-      <a href="https://carithm.vercel.app/audio">AI Car Sound Analyzer</a>
-      <a href="https://carithm.vercel.app/app">Engine Sound Diagnostic App</a>
-      <a href="https://carithm.vercel.app/vision">AI Car Damage Detector</a>
-      <a href="https://carithm.vercel.app/about">About &amp; Contact</a>
-      <a href="https://carithm.vercel.app/privacy">Privacy Policy</a>
+      <a href="https://carithm.vercel.app/">Home</a>
+      <a href="https://carithm.vercel.app/audio">AI Car Noise Identifier</a>
+      <a href="https://carithm.vercel.app/app">Diagnostic Web App</a>
+      <a href="https://carithm.vercel.app/about">About Carithm</a>
     </div>
     <div class="footer-bottom">
       © 2026 Carithm. AI Engine Sound Analyzer — decision-support tool. Not a substitute for physical inspection.
@@ -863,5 +787,60 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
   </div>
 </footer>
 
+
+<script>
+(function() {
+  const frame = document.getElementById('streamlitFrame');
+  const facade = document.getElementById('streamlitFacade');
+  const btn = document.getElementById('activateStreamlitBtn');
+  let isLoaded = false;
+
+  function activateIframe() {
+    if (isLoaded || !frame) return;
+    isLoaded = true;
+    
+    // Yield to the main thread so click interaction registers immediately (INP < 50ms)
+    requestAnimationFrame(function() {
+      setTimeout(function() {
+        if (frame.dataset.src) {
+          frame.src = frame.dataset.src;
+        }
+      }, 0);
+    });
+
+    frame.onload = function() {
+      if (facade) {
+        facade.style.opacity = '0';
+        facade.style.pointerEvents = 'none';
+        facade.style.transition = 'opacity 0.25s ease';
+        setTimeout(function() { facade.style.display = 'none'; }, 250);
+      }
+    };
+  }
+
+  if (btn) {
+    btn.addEventListener('click', activateIframe, { passive: true });
+  }
+
+  document.querySelectorAll('a[href="#try"], a.cta-btn').forEach(function(el) {
+    el.addEventListener('click', activateIframe, { passive: true });
+  });
+
+  // Wait until user has had ample time to read/interact before auto-loading in background
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(function() {
+      setTimeout(activateIframe, 4500);
+    }, { timeout: 7000 });
+  } else {
+    window.addEventListener('load', function() {
+      setTimeout(activateIframe, 4000);
+    });
+  }
+
+  if (window.location.hash === '#try') {
+    activateIframe();
+  }
+})();
+</script>
 </body>
 </html>
