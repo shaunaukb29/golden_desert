@@ -13,8 +13,14 @@ It may also be described as:
 - Car Noise Identifier
 - Vehicle Sound Analyzer
 These names refer to the same product.
-**Product URL**
-https://carithm.vercel.app/audio
+**Product URLs**
+- [Carithm Home](https://carithm.vercel.app/)
+- [AI Car Sound Analyzer (/audio)](https://carithm.vercel.app/audio)
+- [Engine Sound Diagnostic App (/app)](https://carithm.vercel.app/app)
+- [AI Car Damage Detector (/vision)](https://carithm.vercel.app/vision)
+- [A/C Sound Check (/ac)](https://carithm.vercel.app/ac)
+- [About & Contact (/about)](https://carithm.vercel.app/about)
+- [Privacy Policy (/privacy)](https://carithm.vercel.app/privacy)
 ### Purpose
 Audio Intelligence analyzes recordings of abnormal vehicle sounds and returns:
 - Ranked possible mechanical causes
