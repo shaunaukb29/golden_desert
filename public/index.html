@@ -453,6 +453,13 @@ footer.site-footer {
   }
   .footer-links { gap: 14px; }
 }
+
+/* Reserved ad spaces: fixed box so ads load INTO the space instead of pushing content down (0 CLS) */
+.ad-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:56px 0 0;padding:12px;background:var(--surface,#111113);border:1px solid var(--border,rgba(255,255,255,.07));border-radius:var(--r-sm,10px);overflow:hidden;min-height:280px;height:280px;contain:layout size}
+.ad-slot .ad-label{font-size:10px;color:var(--muted2,#71717a);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.ad-slot ins.adsbygoogle{display:block;width:100%;height:240px}
+.ad-slot ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
+.ad-slot:has(ins[data-ad-status="unfilled"]){visibility:hidden}
 </style>
 </head>
 
@@ -625,6 +632,12 @@ footer.site-footer {
   </div>
 </section>
 
+<!-- Reserved ad space (fixed height, 0 CLS) -->
+<div class="ad-slot" aria-label="Advertisement">
+<span class="ad-label">Advertisement</span>
+<ins class="adsbygoogle" data-ad-client="ca-pub-5227538935323998" data-ad-slot="6469714155" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+</div>
 <section id="workshops">
   <div class="b2b-box">
     <div>
@@ -686,6 +699,12 @@ footer.site-footer {
   </div>
 </section>
 
+<!-- Reserved ad space (fixed height, 0 CLS) -->
+<div class="ad-slot" aria-label="Advertisement">
+<span class="ad-label">Advertisement</span>
+<ins class="adsbygoogle" data-ad-client="ca-pub-5227538935323998" data-ad-slot="6469714155" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+</div>
 <section id="faq">
   <div class="section-head">
     <div class="section-kicker">FAQ</div>
