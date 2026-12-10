@@ -299,24 +299,6 @@ h2 { font-size: clamp(1.45rem, 2.8vw, 1.9rem); font-weight: 700; letter-spacing:
 .b2b-panel h3 { margin: 0 0 8px; font-size: 1.05rem; }
 .b2b-panel p { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
 
-/* Reserve a predictable footprint for this manually placed ad slot.
-   Do not force a fixed height on Google's injected iframe: ad creatives vary. */
-.ad-container {
-  box-sizing: border-box;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  margin: 56px 0 0; padding: 12px;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  min-height: 280px;
-  contain: layout;
-}
-.ad-container ins.adsbygoogle {
-  display: block;
-  width: 100%;
-  min-height: 240px;
-}
-.ad-label { font-size: 10px; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
-
 /* Diagnostic Suite Grid */
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .suite-card {
@@ -464,14 +446,6 @@ footer.site-footer {
     padding: 20px;
   }
   .b2b-panel { padding: 18px; }
-
-  /* Keep a mobile reservation for the manual ad slot without clipping creatives. */
-  .ad-container {
-    min-height: 280px;
-    margin-top: 40px;
-    padding: 10px;
-  }
-  .ad-container ins.adsbygoogle { min-height: 240px; }
 
   footer.site-footer {
     padding: 30px 18px 24px;
@@ -650,18 +624,6 @@ footer.site-footer {
     </div>
   </div>
 </section>
-
-<!-- Ad Slot: Fixed reserved height (0 CLS) -->
-<div class="ad-container">
-  <span class="ad-label">Advertisement</span>
-  <ins class="adsbygoogle"
-       style="display:block;width:100%;height:240px;"
-       data-ad-client="ca-pub-5227538935323998"
-       data-ad-slot="6469714155"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
 
 <section id="workshops">
   <div class="b2b-box">
