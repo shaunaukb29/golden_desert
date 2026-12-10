@@ -67,7 +67,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://hadi10973-nmanvbz9onaxzbwzdmnjku.streamlit.app">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=optional" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -148,6 +148,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+html { overflow-x: clip; }
 body {
   font-family: 'Inter', system-ui, sans-serif;
   margin: 0;
@@ -162,7 +163,7 @@ a { color: inherit; }
 header {
   position: sticky; top: 0; z-index: 100;
   display: flex; justify-content: space-between; align-items: center;
-  padding: 1rem 2rem;
+  height: 64px; min-height: 64px; padding: 0 2rem;
   background: rgba(9,9,11,0.75);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -170,7 +171,7 @@ header {
 .nav-logo {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 1.4rem; letter-spacing: 0.05em; color: #fff; text-decoration: none;
-}
+ line-height: 1; display: inline-flex; align-items: center; }
 .nav-logo span { color: var(--accent); }
 
 .nav { display: flex; gap: 1.75rem; align-items: center; }
@@ -196,8 +197,7 @@ main { max-width: 760px; margin: 0 auto; padding: 48px 24px 40px; }
   border-radius: var(--r-sm);
   overflow: hidden;
   min-height: 280px;
-  contain: layout paint;
-  content-visibility: auto;
+  contain: layout size;
 }
 .ad-container .ad-label {
   font-size: 10px;
@@ -245,19 +245,20 @@ li { margin-bottom: 6px; }
 
 .streamlit-embed-wrap {
   position: relative;
-  --streamlit-height: min(1200px, 90vh);
+  --streamlit-height: 760px;
   margin-top: 18px;
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   overflow: hidden;
   background: var(--surface2);
-  resize: vertical;
+  height: var(--streamlit-height);
+  contain: layout size;
 }
 .streamlit-embed {
   display: block;
   width: 100%;
   height: var(--streamlit-height);
-  min-height: 640px;
+  min-height: 560px;
   border: 0;
   background: var(--bg);
 }
@@ -279,7 +280,7 @@ li { margin-bottom: 6px; }
 .iframe-fallback p { margin-bottom: 14px; }
 .iframe-fallback a.crosslink-btn { display: inline-block; }
 
-@media (max-width: 900px) { .streamlit-embed-wrap { --streamlit-height: min(1000px, 85vh); } }
+@media (max-width: 900px) { .streamlit-embed-wrap { --streamlit-height: 700px; } }
 
 .compare-strip {
   display: grid;
@@ -348,9 +349,9 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 
 @media (max-width: 620px) {
   .streamlit-embed-wrap { 
-    --streamlit-height: min(850px, 80vh); 
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
+    --streamlit-height: 620px; 
+    width: 100%;
+    margin-left: 0;
     border-radius: 0;
     border-left: none;
     border-right: none;
