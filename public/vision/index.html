@@ -277,6 +277,14 @@
       "@type": "Answer",
       "text": "Rental companies bill you for new damage found at return unless it's covered by a damage waiver, your personal auto insurance, or credit card protection. Photographing the car yourself before you return it helps document its condition."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Are my photos stored?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Carithm doesn't save your photos. The image you upload or take is analyzed in memory and held only for the length of your session. Carithm's code doesn't write it to disk, add it to a database, or use it for training. The tool is hosted on Streamlit Community Cloud, which handles the web traffic under its own terms. If you'd rather not share them, crop out faces and license plates first. See the privacy policy for details."
+     }
     }
    ]
   }
@@ -795,7 +803,6 @@ a:focus-visible, .crosslink-btn:focus-visible { outline: 2px solid var(--accent)
 
 <section id="faq">
   <h2>Frequently asked questions</h2>
-  <!-- TODO: once a privacy policy exists, add a visible "Are my photos stored?" Q&A here AND to the FAQ list in build.py so the JSON-LD stays in sync. -->
   <h3>Is this AI car damage estimator free?</h3>
   <p>Yes. No account, no email, no catch. Upload a photo and get a free AI car damage detection estimate and rough repair range with nothing to sign up for.</p>
 
@@ -837,6 +844,9 @@ a:focus-visible, .crosslink-btn:focus-visible { outline: 2px solid var(--accent)
 
   <h3>What happens if I damage a rental car?</h3>
   <p>Rental companies bill you for new damage found at return unless it's covered by a damage waiver, your personal auto insurance, or credit card protection. Photographing the car yourself before you return it helps document its condition.</p>
+
+  <h3>Are my photos stored?</h3>
+  <p>Carithm doesn't save your photos. The image you upload or take is analyzed in memory and held only for the length of your session. Carithm's code doesn't write it to disk, add it to a database, or use it for training. The tool is hosted on Streamlit Community Cloud, which handles the web traffic under its own terms. If you'd rather not share them, crop out faces and license plates first. See the <a href="https://carithm.vercel.app/privacy">privacy policy</a> for details.</p>
 </section>
 
 <div class="crosslink-banner" aria-label="Related tool">
