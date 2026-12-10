@@ -11,6 +11,12 @@
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227538935323998" crossorigin="anonymous"></script>
+<!--
+  CLS CHECK (is auto ads causing layout shift?)
+  1. Chrome DevTools > Network > Request blocking: block *googlesyndication.com*, then run Lighthouse on this page.
+  2. If CLS drops to near 0, ads are the cause. If it stays high, something else is shifting;
+     PageSpeed's "Avoid large layout shifts" list will name the element.
+-->
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
