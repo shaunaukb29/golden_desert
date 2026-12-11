@@ -191,26 +191,37 @@ header {
 
 main { max-width: 760px; margin: 0 auto; padding: 48px 24px 40px; }
 
-.ad-container {
+/* Reserve initial space for manual responsive ads without clipping creatives.
+   Responsive ad heights can vary, so use min-height rather than a fixed height. */
+.manual-ad {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  margin: 32px 0;
-  padding: 12px;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 280px;
+  margin: 48px 0 0;
+  padding: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  overflow: hidden;
-  min-height: 280px;
-  contain: layout size;
 }
-.ad-container .ad-label {
-  font-size: 10px;
-  color: var(--muted2);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.manual-ad ins.adsbygoogle {
+  display: block;
+  width: 100%;
+  min-height: 240px;
+}
+.ad-label {
   margin-bottom: 8px;
+  color: var(--muted2);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+@media (max-width: 640px) {
+  .manual-ad { min-height: 280px; margin-top: 40px; padding: 10px; }
+  .manual-ad ins.adsbygoogle { min-height: 240px; }
 }
 
 .breadcrumb { font-size: 12.5px; color: var(--muted2); margin-bottom: 18px; }
@@ -374,8 +385,31 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   .crosslink-btn { width: 100%; text-align: center; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .footer-links a { padding: 4px 0; display: inline-block; }
 }
+
+/* ===== Phone layout: grids instead of one long stack (same approach as /) ===== */
+@media (max-width: 640px) {
+  /* Stats: stable 2x2 (matches / metrics strip), fixes double borders */
+  .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-strip > div { min-height: 76px; display: flex; flex-direction: column; justify-content: center; padding: 14px 8px; }
+  .trust-strip > div:nth-child(2n) { border-right: none; }
+  .trust-strip > div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+
+  /* "What can it detect": 2 x 3 tiles instead of a bullet list (like the chips on /) */
+  .sec-detect ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sec-detect li { margin: 0; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; line-height: 1.45; }
+  .sec-detect li strong { color: var(--text); }
+
+  /* Native app vs Carithm: stays side by side, tighter to fit a phone */
+  .compare-col { padding: 14px; }
+  .compare-col h4 { font-size: 12px; }
+  .compare-col ul { padding-left: 16px; }
+  .compare-col li { font-size: 12.5px; margin-bottom: 6px; }
+
+  /* FAQ: scannable rows like / (divider per question, tighter) */
+  .sec-faq > h3 { margin-top: 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.98rem; }
+  .sec-faq > p { font-size: 14px; margin-bottom: 14px; }
+}
 </style>
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
   <link rel="dns-prefetch" href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app">
   <link rel="preconnect" href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app" crossorigin>
 </head>
@@ -421,6 +455,18 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
     <div><div class="trust-num">iOS + Android</div><div class="trust-lbl">Same Experience</div></div>
   </div>
 </section>
+
+<!-- Manual AdSense placement 1 -->
+<div class="manual-ad" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-5227538935323998"
+       data-ad-slot="2530092155"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
 
 <section class="card tool tool-wide" id="try">
   <h2 style="margin-top:0;">Try the Engine Sound Diagnostic AI App</h2>
@@ -497,7 +543,19 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   </div>
 </section>
 
-<section>
+<!-- Manual AdSense placement 2 -->
+<div class="manual-ad" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-5227538935323998"
+       data-ad-slot="7838259150"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<section class="sec-detect">
   <h2>What Can This Engine Sound Diagnostic AI App Detect?</h2>
   <p>
     The same range of mechanical faults a dedicated diagnostic app would cover, matched against known acoustic signatures:
@@ -515,8 +573,8 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   </p>
 </section>
 
-<!-- Ad Slot: In-Content (Stable placement below fold) -->
-<div class="ad-container">
+<!-- Manual AdSense placement 3 -->
+<div class="manual-ad" aria-label="Advertisement">
   <span class="ad-label">Advertisement</span>
   <ins class="adsbygoogle"
        style="display:block"
@@ -524,12 +582,10 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
        data-ad-slot="6469714155"
        data-ad-format="auto"
        data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
-<section>
+<section class="sec-faq">
   <h2 id="faq">Frequently Asked Questions</h2>
 
   <h3>Is there a "Shazam for car sounds"?</h3>
@@ -544,6 +600,18 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <h3>Does it work on iPhone and Android?</h3>
   <p>Yes. Since it runs entirely in the browser, it works the same way on iPhone, Android, tablet, or desktop — no App Store or Play Store listing needed.</p>
 
+<!-- Manual AdSense placement 4 -->
+<div class="manual-ad" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-5227538935323998"
+       data-ad-slot="2338520469"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
   <h3>Why isn't there a native app version?</h3>
   <p>A browser-based tool means no download size, no OS-specific updates, and no app store approval delays — you get the same AI diagnosis the moment you open the page, on any device.</p>
 
@@ -555,6 +623,18 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 
   <h3>Is there a free car sound diagnosis app?</h3>
   <p>Yes — Carithm is completely free, with no signup, subscription, or hidden paywall. Upload or record your engine, brake, or suspension noise and get an instant AI-ranked diagnosis at no cost, as many times as you need.</p>
+
+<!-- Manual AdSense placement 5 -->
+<div class="manual-ad" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-5227538935323998"
+       data-ad-slot="7268906808"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
 
   <h3>Is there an AI tool that recognizes car sounds?</h3>
   <p>Yes. Carithm is built specifically to recognize car sounds — it listens to a recording, filters the mechanical noise out from background audio, and matches it against known acoustic fault patterns to identify what's likely causing it.</p>
