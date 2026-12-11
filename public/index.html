@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TCCEJ6DCM1"></script>
+<meta charset="UTF-8">
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -10,9 +10,30 @@
 </script>
 
 <!-- Google AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227538935323998" crossorigin="anonymous"></script>
 
-<meta charset="UTF-8">
+<script>
+(function () {
+  let done = false;
+  const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+  function add(src, cors) {
+    const el = document.createElement('script');
+    el.async = true;
+    if (cors) el.crossOrigin = 'anonymous';
+    el.src = src;
+    document.head.appendChild(el);
+  }
+  function load() {
+    if (done) return;
+    done = true;
+    events.forEach(e => removeEventListener(e, load));
+    add('https://www.googletagmanager.com/gtag/js?id=G-TCCEJ6DCM1');
+    add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227538935323998', true);
+  }
+  events.forEach(e => addEventListener(e, load, { passive: true }));
+  addEventListener('load', () => setTimeout(load, 4000));
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>AI Car Sound Diagnosis — Free Car Noise Analyzer | Carithm</title>
