@@ -226,6 +226,11 @@ p { color: var(--muted-foreground); font-size: 15px; line-height: 1.8; }
   .site-header .editorial-button { font-size: 12px; padding-inline: 12px; }
   .mobile-nav { position: absolute; top: 76px; inset-inline: 0; padding: 16px 22px; background: var(--background); border-bottom: 1px solid var(--border); display: grid; }
   .mobile-nav a { display: flex; justify-content: space-between; padding: 14px 0; font-size: 15px; border-bottom: 1px solid var(--border); }
+  /* Menu starts closed: author display:grid was overriding the [hidden] attribute, so the links were always visible */
+  .mobile-nav[hidden] { display: none; }
+  /* When opened: 2-column grid instead of a tall 5-row stack */
+  .mobile-nav { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .mobile-nav a:last-child { grid-column: 1 / -1; }
   .about-hero { height: 82svh; min-height: 620px; max-height: 760px; }
   .hero-inner { padding-top: 158px; }
   .hero-photo { object-position: 58% center; }
