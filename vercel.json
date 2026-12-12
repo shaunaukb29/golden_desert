@@ -16,5 +16,8 @@
   "redirects": [
     { "source": "/car-noise-identifier/:path*", "destination": "/audio", "permanent": true },
     { "source": "/car-noise-identifier", "destination": "/audio", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/gone" }
   ]
 }
