@@ -25,21 +25,6 @@
       }
     }, interval * 1000);
   })();
-
-  // Iframe PostMessage Listener: forwards Streamlit app events to GA4
-  window.addEventListener('message', function (event) {
-    var o = event.origin;
-    if (!(o === 'https://share.streamlit.io' || (o.indexOf('https://') === 0 && o.slice(-14) === '.streamlit.app' && o.indexOf('/', 8) === -1))) return;
-    var data = event.data;
-    if (!data || data.type !== 'streamlit_analytics' || !data.eventName) return;
-    if (typeof gtag !== 'function') return;
-    gtag('event', String(data.eventName).replace(/[^A-Za-z0-9_]/g, '_').slice(0, 40), {
-      'event_category': String(data.eventCategory || 'Carithm Tool').slice(0, 100),
-      'event_label': String(data.eventLabel || '').slice(0, 100),
-      'value': Number(data.eventValue) || 0,
-      'engagement_time_msec': 100
-    });
-  });
 </script>
 <!-- Auto Ads Script Retained -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227538935323998" crossorigin="anonymous"></script>
@@ -54,18 +39,18 @@
 <meta property="og:title" content="Free AI Car Damage Detection &amp; Repair Estimate | Carithm">
 <meta property="og:description" content="Free AI car damage detector. Upload a photo to spot dents, scratches, cracked bumpers and broken lights, and get a US repair cost range in seconds. No signup.">
 <meta property="og:url" content="https://carithm.vercel.app/vision">
-<meta property="og:image" content="https://carithm.vercel.app/car.jpg">
+<meta property="og:image" content="https://carithm.vercel.app/car.png">
 <meta property="og:image:alt" content="Carithm AI car damage detection: a car photo analyzed for dents and scratches">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free AI Car Damage Detection &amp; Repair Estimate | Carithm">
 <meta name="twitter:description" content="Free AI car damage detector. Upload a photo to spot dents, scratches, cracked bumpers and broken lights, and get a US repair cost range in seconds. No signup.">
-<meta name="twitter:image" content="https://carithm.vercel.app/car.jpg">
+<meta name="twitter:image" content="https://carithm.vercel.app/car.png">
 <meta name="twitter:image:alt" content="Carithm AI car damage detection: a car photo analyzed for dents and scratches">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -75,8 +60,6 @@
    "@type": "Organization",
    "@id": "https://carithm.vercel.app/#org",
    "name": "Carithm",
-   "datePublished": "2026-12-12",
-   "dateModified": "2026-12-12",
    "url": "https://carithm.vercel.app/",
    "logo": {
     "@type": "ImageObject",
@@ -106,7 +89,7 @@
    },
    "primaryImageOfPage": {
     "@type": "ImageObject",
-    "url": "https://carithm.vercel.app/car.jpg"
+    "url": "https://carithm.vercel.app/car.png"
    },
    "breadcrumb": {
     "@id": "https://carithm.vercel.app/vision#breadcrumb"
@@ -120,7 +103,7 @@
    "@id": "https://carithm.vercel.app/vision#app",
    "name": "Carithm AI Car Damage Detector",
    "url": "https://carithm.vercel.app/vision",
-   "image": "https://carithm.vercel.app/car.jpg",
+   "image": "https://carithm.vercel.app/car.png",
    "description": "Free AI car damage detector. Upload a photo of your vehicle to detect dents, scratches, cracked bumpers, broken lights, glass damage, and wheel or tire damage, and get a US repair cost estimate.",
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Any (web browser)",
@@ -289,7 +272,6 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#09090b">
 
 <style>
@@ -330,7 +312,7 @@ a { color: inherit; }
 header {
   position: sticky; top: 0; z-index: 100;
   display: flex; justify-content: space-between; align-items: center;
-  height: 64px; min-height: 64px; padding: 0 2rem;
+  padding: 1rem 2rem;
   background: rgba(9,9,11,0.75);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -338,7 +320,7 @@ header {
 .nav-logo {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 1.4rem; letter-spacing: 0.05em; color: #fff; text-decoration: none;
- line-height: 1; display: inline-flex; align-items: center; }
+}
 .nav-logo span { color: var(--accent); }
 
 .nav { display: flex; gap: 1.75rem; align-items: center; }
@@ -398,14 +380,13 @@ li { margin-bottom: 6px; }
 
 .streamlit-embed-wrap {
   position: relative;
-  --streamlit-height: 800px;
+  --streamlit-height: 90vh;
   margin-top: 24px;
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   overflow: hidden;
   background: var(--surface2);
-  height: var(--streamlit-height);
-  contain: layout size;
+  resize: vertical;
   isolation: isolate;
 }
 .streamlit-embed {
@@ -520,11 +501,13 @@ a:focus-visible, .crosslink-btn:focus-visible { outline: 2px solid var(--accent)
   <a href="https://carithm.vercel.app/" class="nav-logo">Carithm<span>AI</span></a>
   <nav class="nav" aria-label="Main navigation">
     <a href="https://carithm.vercel.app/">Home</a>
-    <a href="https://carithm.vercel.app/audio">Sound Analyzer</a>
-    <a href="https://carithm.vercel.app/app">Diagnostic App</a>
-    <a href="https://carithm.vercel.app/vision" class="active" aria-current="page">Damage Detector</a>
-    <a href="https://carithm.vercel.app/about">About &amp; Contact</a>
-    <a href="#try" class="cta-btn">Scan Damage Free</a>
+    <a href="https://carithm.vercel.app/toyota">Toyota</a>
+    <a href="https://carithm.vercel.app/bmw">BMW</a>
+    <a href="https://carithm.vercel.app/mercedes">Mercedes</a>
+    <a href="https://carithm.vercel.app/research">Research</a>
+    <a href="https://carithm.vercel.app/vision" class="active" aria-current="page">AI Damage Detection</a>
+    <a href="https://carithm.vercel.app/audio">Audio Diagnosis</a>
+    <a href="#try" class="cta-btn">Try It Free</a>
   </nav>
 </header>
 
@@ -853,21 +836,17 @@ a:focus-visible, .crosslink-btn:focus-visible { outline: 2px solid var(--accent)
   <div class="eyebrow">Also on Carithm</div>
   <h2 style="margin-top: 8px;">Understand the repair before you pay for it</h2>
   <div class="related-grid">
-    <a class="related-card" href="https://carithm.vercel.app/">
-      <div class="rc-label">Home</div>
-      <div class="rc-title">AI Car Sound Diagnosis</div>
+    <a class="related-card" href="https://carithm.vercel.app/toyota">
+      <div class="rc-label">Brand Guide</div>
+      <div class="rc-title">Toyota Repair Cost Guide</div>
     </a>
-    <a class="related-card" href="https://carithm.vercel.app/audio">
-      <div class="rc-label">Audio AI</div>
-      <div class="rc-title">AI Car Sound Analyzer</div>
+    <a class="related-card" href="https://carithm.vercel.app/bmw">
+      <div class="rc-label">Brand Guide</div>
+      <div class="rc-title">BMW Repair Cost Guide</div>
     </a>
-    <a class="related-card" href="https://carithm.vercel.app/app">
-      <div class="rc-label">Browser App</div>
-      <div class="rc-title">Engine Sound Diagnostic App</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/about">
-      <div class="rc-label">Company</div>
-      <div class="rc-title">About Carithm &amp; Contact</div>
+    <a class="related-card" href="https://carithm.vercel.app/mercedes">
+      <div class="rc-label">Brand Guide</div>
+      <div class="rc-title">Mercedes Maintenance Guide</div>
     </a>
   </div>
 </section>
@@ -877,11 +856,17 @@ a:focus-visible, .crosslink-btn:focus-visible { outline: 2px solid var(--accent)
   <div class="footer-inner">
     <div class="footer-links">
       <a href="https://carithm.vercel.app/">Carithm Home</a>
-      <a href="https://carithm.vercel.app/audio">AI Car Sound Analyzer</a>
-      <a href="https://carithm.vercel.app/app">Engine Sound Diagnostic App</a>
       <a href="https://carithm.vercel.app/vision">AI Car Damage Detection</a>
-      <a href="https://carithm.vercel.app/about">About &amp; Contact</a>
-      <a href="https://carithm.vercel.app/privacy">Privacy Policy</a>
+      <a href="https://carithm.vercel.app/audio">AI Car Sound Analyzer</a>
+      <a href="https://carithm.vercel.app/toyota">Toyota Repair Costs</a>
+      <a href="https://carithm.vercel.app/bmw">BMW Repair Costs</a>
+      <a href="https://carithm.vercel.app/research">Research</a>
+      <!-- TODO: uncomment once these pages exist (they matter for trust and for AdSense, since users upload photos):
+      <a href="https://carithm.vercel.app/about">About</a>
+      <a href="https://carithm.vercel.app/privacy">Privacy</a>
+      <a href="https://carithm.vercel.app/terms">Terms</a>
+      <a href="https://carithm.vercel.app/contact">Contact</a>
+      -->
     </div>
     <div class="footer-bottom">
       © 2026 Carithm. AI car damage detection and repair estimate tool: automated visual assessment, not a certified inspection. Page updated October 2026.

@@ -44,15 +44,9 @@
 
 <!-- Google AdSense Global Script -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227538935323998" crossorigin="anonymous"></script>
-<!--
-  CLS CHECK (is auto ads causing layout shift?)
-  1. Chrome DevTools > Network > Request blocking: block *googlesyndication.com*, then run Lighthouse on this page.
-  2. If CLS drops to near 0, ads are the cause. If it stays high, something else is shifting;
-     PageSpeed's "Avoid large layout shifts" list will name the element.
--->
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=0.88">
 
 <title>Free Engine Sound Diagnostic AI App | Carithm</title>
 <meta name="description" content="Free engine sound diagnostic AI app — no download required. Upload your recording to our engine noise analysis app and get an instant AI diagnosis on iPhone, Android, or desktop.">
@@ -63,17 +57,17 @@
 <meta property="og:title" content="Free Engine Sound Diagnostic AI App | Carithm">
 <meta property="og:description" content="Free engine sound diagnostic AI app that runs instantly in your phone or desktop browser. Upload or record your engine noise and get an instant AI diagnosis — no app store install needed.">
 <meta property="og:url" content="https://carithm.vercel.app/app">
-<meta property="og:image" content="https://carithm.vercel.app/car-noise-ai-diagnoser-social.png">
+<meta property="og:image" content="https://carithm.vercel.app/car.png">
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Engine Sound Diagnostic AI App | Carithm">
 <meta name="twitter:description" content="Upload or record your engine noise and get an instant AI diagnosis on iPhone, Android, or desktop. A free engine sound diagnostic AI app, no download required.">
-<meta name="twitter:image" content="https://carithm.vercel.app/car-noise-ai-diagnoser-social.png">
+<meta name="twitter:image" content="https://carithm.vercel.app/car.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://hadi10973-nmanvbz9onaxzbwzdmnjku.streamlit.app">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -88,7 +82,7 @@
  "url":"https://carithm.vercel.app/app",
  "author":{ "@type":"Organization", "name":"Carithm" },
  "publisher":{ "@type":"Organization", "name":"Carithm" },
- "dateModified":"2026-12-12"
+ "dateModified":"2026-09-17"
 }
 </script>
 <script type="application/ld+json">
@@ -154,7 +148,6 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { overflow-x: clip; }
 body {
   font-family: 'Inter', system-ui, sans-serif;
   margin: 0;
@@ -169,7 +162,7 @@ a { color: inherit; }
 header {
   position: sticky; top: 0; z-index: 100;
   display: flex; justify-content: space-between; align-items: center;
-  height: 64px; min-height: 64px; padding: 0 2rem;
+  padding: 1rem 2rem;
   background: rgba(9,9,11,0.75);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -177,7 +170,7 @@ header {
 .nav-logo {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 1.4rem; letter-spacing: 0.05em; color: #fff; text-decoration: none;
- line-height: 1; display: inline-flex; align-items: center; }
+}
 .nav-logo span { color: var(--accent); }
 
 .nav { display: flex; gap: 1.75rem; align-items: center; }
@@ -191,37 +184,25 @@ header {
 
 main { max-width: 760px; margin: 0 auto; padding: 48px 24px 40px; }
 
-/* Reserve initial space for manual responsive ads without clipping creatives.
-   Responsive ad heights can vary, so use min-height rather than a fixed height. */
-.manual-ad {
-  box-sizing: border-box;
+.ad-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  min-height: 280px;
-  margin: 48px 0 0;
-  padding: 10px;
+  justify-content: center;
+  margin: 32px 0;
+  padding: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
+  overflow: hidden;
+  min-height: 100px;
 }
-.manual-ad ins.adsbygoogle {
-  display: block;
-  width: 100%;
-  min-height: 240px;
-}
-.ad-label {
-  margin-bottom: 8px;
-  color: var(--muted2);
+.ad-container .ad-label {
   font-size: 10px;
-  letter-spacing: 0.05em;
+  color: var(--muted2);
   text-transform: uppercase;
-}
-@media (max-width: 640px) {
-  .manual-ad { min-height: 280px; margin-top: 40px; padding: 10px; }
-  .manual-ad ins.adsbygoogle { min-height: 240px; }
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
 }
 
 .breadcrumb { font-size: 12.5px; color: var(--muted2); margin-bottom: 18px; }
@@ -262,20 +243,19 @@ li { margin-bottom: 6px; }
 
 .streamlit-embed-wrap {
   position: relative;
-  --streamlit-height: 760px;
+  --streamlit-height: min(1200px, 90vh);
   margin-top: 18px;
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   overflow: hidden;
   background: var(--surface2);
-  height: var(--streamlit-height);
-  contain: layout size;
+  resize: vertical;
 }
 .streamlit-embed {
   display: block;
   width: 100%;
   height: var(--streamlit-height);
-  min-height: 560px;
+  min-height: 640px;
   border: 0;
   background: var(--bg);
 }
@@ -297,7 +277,21 @@ li { margin-bottom: 6px; }
 .iframe-fallback p { margin-bottom: 14px; }
 .iframe-fallback a.crosslink-btn { display: inline-block; }
 
-@media (max-width: 900px) { .streamlit-embed-wrap { --streamlit-height: 700px; } }
+@media (max-width: 900px) { .streamlit-embed-wrap { --streamlit-height: min(1000px, 85vh); } }
+@media (max-width: 620px) {
+  .streamlit-embed-wrap { 
+    --streamlit-height: min(850px, 80vh); 
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  .streamlit-embed { min-height: 560px; }
+  main { padding: 40px 24px 32px; } /* Increase side padding for narrower text on mobile */
+}
+  .streamlit-embed { min-height: 560px; }
+}
 
 .compare-strip {
   display: grid;
@@ -316,6 +310,18 @@ li { margin-bottom: 6px; }
 .compare-col.win h4 { color: var(--green); }
 .compare-col ul { padding-left: 18px; margin: 0; }
 .compare-col li { font-size: 13.5px; margin-bottom: 8px; }
+@media (max-width: 620px) {
+  .streamlit-embed-wrap { 
+    --streamlit-height: min(850px, 80vh); 
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  .streamlit-embed { min-height: 560px; }
+  main { padding: 40px 24px 32px; } /* Increase side padding for narrower text on mobile */
+} }
 
 .crosslink-banner {
   background: linear-gradient(135deg, rgba(47,129,247,0.08), rgba(47,129,247,0.03));
@@ -356,6 +362,18 @@ li { margin-bottom: 6px; }
 .related-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .related-card .rc-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted2); margin-bottom: 4px; }
 .related-card .rc-title { font-size: 13px; font-weight: 600; color: var(--text); }
+@media (max-width: 620px) {
+  .streamlit-embed-wrap { 
+    --streamlit-height: min(850px, 80vh); 
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  .streamlit-embed { min-height: 560px; }
+  main { padding: 40px 24px 32px; } /* Increase side padding for narrower text on mobile */
+} }
 
 footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24px; margin-top: 60px; background: var(--surface); }
 .footer-inner { max-width: 760px; margin: 0 auto; }
@@ -366,18 +384,20 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 
 @media (max-width: 620px) {
   .streamlit-embed-wrap { 
-    --streamlit-height: 620px; 
-    width: 100%;
-    margin-left: 0;
+    --streamlit-height: min(850px, 80vh); 
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
     border-radius: 0;
     border-left: none;
     border-right: none;
   }
   .streamlit-embed { min-height: 560px; }
-  main { padding: 32px 16px 32px; }
-  .nav a:not(.cta-btn):not(.about-link) { display: none; }
+  main { padding: 40px 24px 32px; } /* Increase side padding for narrower text on mobile */
+}
+  .nav a:not(.cta-btn) { display: none; }
   .nav .cta-btn { padding: 0.65rem 1.1rem; min-height: 44px; display: flex; align-items: center; }
   .trust-strip { grid-template-columns: 1fr 1fr; }
+  main { padding: 32px 16px 32px; }
   h1 { line-height: 1.18; }
   h2 { margin-top: 34px; }
   .card { padding: 20px; }
@@ -385,33 +405,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   .crosslink-btn { width: 100%; text-align: center; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .footer-links a { padding: 4px 0; display: inline-block; }
 }
-
-/* ===== Phone layout: grids instead of one long stack (same approach as /) ===== */
-@media (max-width: 640px) {
-  /* Stats: stable 2x2 (matches / metrics strip), fixes double borders */
-  .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .trust-strip > div { min-height: 76px; display: flex; flex-direction: column; justify-content: center; padding: 14px 8px; }
-  .trust-strip > div:nth-child(2n) { border-right: none; }
-  .trust-strip > div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
-
-  /* "What can it detect": 2 x 3 tiles instead of a bullet list (like the chips on /) */
-  .sec-detect ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .sec-detect li { margin: 0; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; line-height: 1.45; }
-  .sec-detect li strong { color: var(--text); }
-
-  /* Native app vs Carithm: stays side by side, tighter to fit a phone */
-  .compare-col { padding: 14px; }
-  .compare-col h4 { font-size: 12px; }
-  .compare-col ul { padding-left: 16px; }
-  .compare-col li { font-size: 12.5px; margin-bottom: 6px; }
-
-  /* FAQ: scannable rows like / (divider per question, tighter) */
-  .sec-faq > h3 { margin-top: 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.98rem; }
-  .sec-faq > p { font-size: 14px; margin-bottom: 14px; }
-}
 </style>
-  <link rel="dns-prefetch" href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app">
-  <link rel="preconnect" href="https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app" crossorigin>
 </head>
 
 <body>
@@ -420,6 +414,10 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <a href="https://carithm.vercel.app/" class="nav-logo">Carithm<span>AI</span></a>
   <nav class="nav" aria-label="Main navigation">
     <a href="https://carithm.vercel.app/">Home</a>
+    <a href="https://carithm.vercel.app/toyota">Toyota</a>
+    <a href="https://carithm.vercel.app/bmw">BMW</a>
+    <a href="https://carithm.vercel.app/mercedes">Mercedes</a>
+    <a href="https://carithm.vercel.app/research">Research</a>
     <a href="https://carithm.vercel.app/audio">Audio Diagnosis</a>
     <a href="#try" class="cta-btn">Try It Free</a>
   </nav>
@@ -434,6 +432,20 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <span class="sep">/</span>
   <span class="current">Engine Sound Diagnostic AI Web App</span>
 </nav>
+
+<!-- Ad Slot 1: Top Leaderboard -->
+<div class="ad-container">
+  <span class="ad-label">Advertisement</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-5227538935323998"
+       data-ad-slot="6469714155"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</div>
 
 <section>
   <div class="eyebrow">Carithm Audio Intelligence</div>
@@ -456,18 +468,6 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   </div>
 </section>
 
-<!-- Manual AdSense placement 1 -->
-<div class="manual-ad" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-5227538935323998"
-       data-ad-slot="2530092155"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-
 <section class="card tool tool-wide" id="try">
   <h2 style="margin-top:0;">Try the Engine Sound Diagnostic AI App</h2>
   <p>
@@ -475,23 +475,11 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   </p>
 
   <div class="streamlit-embed-wrap" id="streamlitEmbedWrap">
-    <div class="streamlit-facade" id="streamlitFacade" style="position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg, #18181b 0%, #111113 100%); border-radius: var(--r-sm); padding: 32px 20px; text-align: center;">
-      <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(47,129,247,0.12); border: 1px solid rgba(47,129,247,0.4); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--accent);">
-        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg>
-      </div>
-      <h3 style="font-size: 1.2rem; font-weight: 700; color: #fff; margin: 0 0 6px; letter-spacing: -0.01em;">Free Engine Sound Diagnostic AI App</h3>
-      <p style="color: var(--muted); font-size: 0.9rem; max-width: 440px; margin: 0 0 18px; line-height: 1.45;">Upload or record audio directly in browser for instant AI acoustic diagnosis.</p>
-      <button id="activateStreamlitBtn" type="button" style="background: var(--accent); color: #000; font-weight: 700; font-size: 0.95rem; padding: 12px 26px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(47,129,247,0.35); touch-action: manipulation;">
-        <span>Launch Audio Diagnoser</span>
-        <span aria-hidden="true">→</span>
-      </button>
-      <div style="margin-top: 12px; font-size: 11px; color: var(--muted2);">Universal coverage &bull; 100% Free in Browser &bull; No App Install</div>
-    </div>
     <iframe
       id="streamlitFrame"
       class="streamlit-embed"
-      data-src="https://hadi10973-nmanvbz9onaxzbwzdmnjku.streamlit.app/?embed=true"
-      title="Free Engine Sound Diagnostic AI App"
+      src="https://hadi10973-nmanvbz9onaxzbwzdmnjku.streamlit.app/?embed=true"
+      title="Carithm Engine Sound Diagnostic AI App"
       loading="lazy"
       allow="microphone; clipboard-write"
       onerror="document.getElementById('streamlitFrame').style.display='none'; document.getElementById('iframeFallback').style.display='block';"
@@ -543,19 +531,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   </div>
 </section>
 
-<!-- Manual AdSense placement 2 -->
-<div class="manual-ad" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-5227538935323998"
-       data-ad-slot="7838259150"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-
-<section class="sec-detect">
+<section>
   <h2>What Can This Engine Sound Diagnostic AI App Detect?</h2>
   <p>
     The same range of mechanical faults a dedicated diagnostic app would cover, matched against known acoustic signatures:
@@ -573,19 +549,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   </p>
 </section>
 
-<!-- Manual AdSense placement 3 -->
-<div class="manual-ad" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-5227538935323998"
-       data-ad-slot="6469714155"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-
-<section class="sec-faq">
+<section>
   <h2 id="faq">Frequently Asked Questions</h2>
 
   <h3>Is there a "Shazam for car sounds"?</h3>
@@ -600,18 +564,6 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <h3>Does it work on iPhone and Android?</h3>
   <p>Yes. Since it runs entirely in the browser, it works the same way on iPhone, Android, tablet, or desktop — no App Store or Play Store listing needed.</p>
 
-<!-- Manual AdSense placement 4 -->
-<div class="manual-ad" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-5227538935323998"
-       data-ad-slot="2338520469"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-
   <h3>Why isn't there a native app version?</h3>
   <p>A browser-based tool means no download size, no OS-specific updates, and no app store approval delays — you get the same AI diagnosis the moment you open the page, on any device.</p>
 
@@ -623,18 +575,6 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 
   <h3>Is there a free car sound diagnosis app?</h3>
   <p>Yes — Carithm is completely free, with no signup, subscription, or hidden paywall. Upload or record your engine, brake, or suspension noise and get an instant AI-ranked diagnosis at no cost, as many times as you need.</p>
-
-<!-- Manual AdSense placement 5 -->
-<div class="manual-ad" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-5227538935323998"
-       data-ad-slot="7268906808"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
 
   <h3>Is there an AI tool that recognizes car sounds?</h3>
   <p>Yes. Carithm is built specifically to recognize car sounds — it listens to a recording, filters the mechanical noise out from background audio, and matches it against known acoustic fault patterns to identify what's likely causing it.</p>
@@ -654,15 +594,49 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <a href="https://carithm.vercel.app/audio" class="crosslink-btn">Open Full Sound Analyzer →</a>
 </div>
 
+<section style="margin-top: 44px;">
+  <div class="eyebrow">Also on Carithm</div>
+  <h2 style="margin-top: 8px;">Diagnose a Specific Noise</h2>
+  <p>Match your exact sound to a dedicated breakdown of likely causes.</p>
+  <div class="related-grid">
+    <a class="related-card" href="https://carithm.vercel.app/audio/rattling-noise">
+      <div class="rc-label">Noise Type</div>
+      <div class="rc-title">Rattling Noise</div>
+    </a>
+    <a class="related-card" href="https://carithm.vercel.app/audio/whining-noise">
+      <div class="rc-label">Noise Type</div>
+      <div class="rc-title">Whining Noise</div>
+    </a>
+    <a class="related-card" href="https://carithm.vercel.app/audio/knocking-noise">
+      <div class="rc-label">Noise Type</div>
+      <div class="rc-title">Knocking Noise</div>
+    </a>
+    <a class="related-card" href="https://carithm.vercel.app/audio/grinding-noise">
+      <div class="rc-label">Noise Type</div>
+      <div class="rc-title">Grinding Noise</div>
+    </a>
+    <a class="related-card" href="https://carithm.vercel.app/audio/squealing-noise">
+      <div class="rc-label">Noise Type</div>
+      <div class="rc-title">Squealing Noise</div>
+    </a>
+    <a class="related-card" href="https://carithm.vercel.app/audio/clicking-noise">
+      <div class="rc-label">Noise Type</div>
+      <div class="rc-title">Clicking Noise</div>
+    </a>
+  </div>
+</section>
+
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-links">
-      <a href="https://carithm.vercel.app/">Home</a>
-      <a href="https://carithm.vercel.app/audio">AI Car Noise Identifier</a>
-      <a href="https://carithm.vercel.app/app">Diagnostic Web App</a>
-      <a href="https://carithm.vercel.app/about">About Carithm</a>
+      <a href="https://carithm.vercel.app/">Carithm Home</a>
+      <a href="https://carithm.vercel.app/audio">AI Car Sound Analyzer</a>
+      <a href="https://carithm.vercel.app/toyota">Toyota Repair Cost Guide</a>
+      <a href="https://carithm.vercel.app/bmw">BMW Repair Cost Guide</a>
+      <a href="https://carithm.vercel.app/mercedes">Mercedes Maintenance Guide</a>
+      <a href="https://carithm.vercel.app/research">Research & Methodology</a>
     </div>
     <div class="footer-bottom">
       © 2026 Carithm. Engine Sound Diagnostic AI App — decision-support tool. Not a substitute for physical inspection.
@@ -670,60 +644,5 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   </div>
 </footer>
 
-
-<script>
-(function() {
-  const frame = document.getElementById('streamlitFrame');
-  const facade = document.getElementById('streamlitFacade');
-  const btn = document.getElementById('activateStreamlitBtn');
-  let isLoaded = false;
-
-  function activateIframe() {
-    if (isLoaded || !frame) return;
-    isLoaded = true;
-
-    // Yield to the main thread so click interaction registers immediately (INP < 50ms)
-    requestAnimationFrame(function() {
-      setTimeout(function() {
-        if (frame.dataset.src) {
-          frame.src = frame.dataset.src;
-        }
-      }, 0);
-    });
-
-    frame.onload = function() {
-      if (facade) {
-        facade.style.opacity = '0';
-        facade.style.pointerEvents = 'none';
-        facade.style.transition = 'opacity 0.25s ease';
-        setTimeout(function() { facade.style.display = 'none'; }, 250);
-      }
-    };
-  }
-
-  if (btn) {
-    btn.addEventListener('click', activateIframe, { passive: true });
-  }
-
-  document.querySelectorAll('a[href="#try"], a.cta-btn').forEach(function(el) {
-    el.addEventListener('click', activateIframe, { passive: true });
-  });
-
-  // Wait until user has had ample time to read/interact before auto-loading in background
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(function() {
-      setTimeout(activateIframe, 4500);
-    }, { timeout: 7000 });
-  } else {
-    window.addEventListener('load', function() {
-      setTimeout(activateIframe, 4000);
-    });
-  }
-
-  if (window.location.hash === '#try') {
-    activateIframe();
-  }
-})();
-</script>
 </body>
 </html>
