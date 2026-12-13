@@ -18,6 +18,10 @@
     { "source": "/car-noise-identifier", "destination": "/audio", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/audio", "has": [{ "type": "query", "key": "make" }], "destination": "/api/gone" },
+    { "source": "/audio", "has": [{ "type": "query", "key": "symptom" }], "destination": "/api/gone" },
+    { "source": "/audio", "has": [{ "type": "query", "key": "ref" }], "destination": "/api/gone" },
+    { "source": "/audio", "has": [{ "type": "query", "key": "src" }], "destination": "/api/gone" },
     { "source": "/(.*)", "destination": "/api/gone" }
   ]
 }
