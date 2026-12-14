@@ -405,6 +405,11 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   .crosslink-btn { width: 100%; text-align: center; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .footer-links a { padding: 4px 0; display: inline-block; }
 }
+@media (max-width: 768px) {
+  .streamlit-embed-wrap { --streamlit-height: 680px; }
+  .cards, .features, .grid, .steps { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+  .card, .feature, .step { padding: 12px !important; }
+}
 </style>
 </head>
 
