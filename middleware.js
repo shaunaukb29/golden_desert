@@ -1,5 +1,5 @@
 export const config = {
-  matcher: ['/', '/audio', '/app'],
+  matcher: ['/', '/sound', '/app'],
 };
 
 export default function middleware(request) {
