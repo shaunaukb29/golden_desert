@@ -22,18 +22,6 @@
       ]
     }
   ],
-  "redirects": [
-    {
-      "source": "/car-noise-identifier/:path*",
-      "destination": "/sound",
-      "permanent": true
-    },
-    {
-      "source": "/car-noise-identifier",
-      "destination": "/sound",
-      "permanent": true
-    }
-  ],
   "rewrites": [
     {
       "source": "/sound",
