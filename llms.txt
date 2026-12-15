@@ -14,7 +14,7 @@ It may also be described as:
 - Vehicle Sound Analyzer
 These names refer to the same product.
 **Product URL**
-https://carithm.vercel.app/audio
+https://carithm.vercel.app/sound
 ### Purpose
 Audio Intelligence analyzes recordings of abnormal vehicle sounds and returns:
 - Ranked possible mechanical causes

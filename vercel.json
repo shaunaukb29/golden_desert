@@ -6,7 +6,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/audio",
+      "source": "/sound",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "source": "/audio/",
+      "source": "/sound/",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -39,8 +39,18 @@
   ],
   "redirects": [
     {
+      "source": "/audio",
+      "destination": "/sound",
+      "permanent": true
+    },
+    {
+      "source": "/audio/",
+      "destination": "/sound",
+      "permanent": true
+    },
+    {
       "source": "/car-noise-identifier(.*)",
-      "destination": "/audio",
+      "destination": "/sound",
       "permanent": true
     },
     {
@@ -58,11 +68,11 @@
   ],
   "rewrites": [
     {
-      "source": "/audio",
+      "source": "/sound",
       "destination": "/audio/src/cardiag/web/static/app"
     },
     {
-      "source": "/audio/",
+      "source": "/sound/",
       "destination": "/audio/src/cardiag/web/static/app"
     },
     {
