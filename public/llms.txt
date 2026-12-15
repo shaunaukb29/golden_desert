@@ -15,7 +15,7 @@ It may also be described as:
 These names refer to the same product.
 **Product URLs**
 - [Carithm Home](https://carithm.vercel.app/)
-- [AI Car Sound Analyzer (/audio)](https://carithm.vercel.app/audio)
+- [AI Car Sound Analyzer (/sound)](https://carithm.vercel.app/sound)
 - [Engine Sound Diagnostic App (/app)](https://carithm.vercel.app/app)
 - [AI Car Damage Detector (/vision)](https://carithm.vercel.app/vision)
 - [About & Contact (/about)](https://carithm.vercel.app/about)
