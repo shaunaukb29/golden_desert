@@ -24,11 +24,6 @@
   ],
   "redirects": [
     {
-      "source": "/audio",
-      "destination": "/sound",
-      "permanent": true
-    },
-    {
       "source": "/car-noise-identifier/:path*",
       "destination": "/sound",
       "permanent": true
