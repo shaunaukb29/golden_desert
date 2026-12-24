@@ -8,27 +8,11 @@
   gtag('js', new Date());
   gtag('config', 'G-TCCEJ6DCM1');
 
-  // Dwell Time Tracker
-  (function() {
-    let activeSeconds = 0;
-    const interval = 10;
-    setInterval(() => {
-      if (!document.hidden) {
-        activeSeconds += interval;
-        if (typeof gtag === 'function') {
-          gtag('event', 'true_dwell_time', {
-            'event_category': 'Engagement',
-            'event_label': activeSeconds + 's_active',
-            'value': activeSeconds
-          });
-        }
-      }
-    }, interval * 1000);
-  })();
+  
 
   // Iframe PostMessage Listener
   window.addEventListener('message', function(event) {
-    if (event.origin !== 'https://hadi10973-nmanvbz9onaxzbwzdmnjku.streamlit.app/') return;
+    if (event.origin !== 'https://hadi10973-nmanvbz9onaxzbwzdmnjku.streamlit.app') return;
     const data = event.data;
     if (data && data.type === 'streamlit_analytics') {
       if (typeof gtag === 'function') {
@@ -82,7 +66,7 @@
  "url":"https://carithm.vercel.app/app",
  "author":{ "@type":"Organization", "name":"Carithm" },
  "publisher":{ "@type":"Organization", "name":"Carithm" },
- "dateModified":"2026-12-14"
+ "dateModified":"2026-12-24"
 }
 </script>
 <script type="application/ld+json">
@@ -91,7 +75,7 @@
  "@type":"BreadcrumbList",
  "itemListElement":[
    {"@type":"ListItem","position":1,"name":"Home","item":"https://carithm.vercel.app/"},
-   {"@type":"ListItem","position":2,"name":"AI Car Sound Analyzer","item":"https://carithm.vercel.app/sound"},
+   {"@type":"ListItem","position":2,"name":"AI Car Sound Analyzer","item":"https://carithm.vercel.app/audio"},
    {"@type":"ListItem","position":3,"name":"Engine Sound Diagnostic AI Web App","item":"https://carithm.vercel.app/app"}
  ]
 }
@@ -99,20 +83,82 @@
 
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"FAQPage",
- "mainEntity":[
-  {"@type":"Question","name":"Is there an engine sound diagnostic AI app I can download?","acceptedAnswer":{"@type":"Answer","text":"There's nothing to download from an app store. Carithm works as a browser-based engine sound diagnostic AI app — open it on your phone or desktop, upload or record a noise, and get an instant diagnosis. No install, no update prompts, no storage used."}},
-  {"@type":"Question","name":"Is this the same as an audio diagnosis app or engine noise analysis app?","acceptedAnswer":{"@type":"Answer","text":"Yes. Carithm functions as an audio diagnosis app and engine noise analysis app in one — it listens to your recording, filters out background noise, and reports likely mechanical fault areas with a confidence score, the same way a native app would, without needing to be one."}},
-  {"@type":"Question","name":"Does it work on iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes. Since it runs entirely in the browser, it works the same way on iPhone, Android, tablet, or desktop — no App Store or Play Store listing needed."}},
-  {"@type":"Question","name":"Why isn't there a native app version?","acceptedAnswer":{"@type":"Answer","text":"A browser-based tool means no download size, no OS-specific updates, and no app store approval delays — you get the same AI diagnosis the moment you open the page, on any device."}},
-  {"@type":"Question","name":"Is the engine sound diagnosis app free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There's no signup, subscription, or in-app purchase. Upload or record the sound and get an instant AI-ranked diagnosis at no cost."}},
-  {"@type":"Question","name":"What can the AI diagnose from an engine sound recording?","acceptedAnswer":{"@type":"Answer","text":"Common engine acoustic faults including ticking, knocking, rattling, whining, and squealing, along with likely component-level causes and a confidence score. Recording quality affects accuracy, and the system flags uncertainty rather than guessing."}},
-  {"@type":"Question","name":"Is there a free car sound diagnosis app?","acceptedAnswer":{"@type":"Answer","text":"Yes — Carithm is completely free, with no signup, subscription, or hidden paywall. Upload or record your engine, brake, or suspension noise and get an instant AI-ranked diagnosis at no cost, as many times as you need."}},
-  {"@type":"Question","name":"Is there an AI tool that recognizes car sounds?","acceptedAnswer":{"@type":"Answer","text":"Yes. Carithm is built specifically to recognize car sounds — it listens to a recording, filters the mechanical noise out from background audio, and matches it against known acoustic fault patterns to identify what's likely causing it."}},
-  {"@type":"Question","name":"What's the best engine sound diagnostic AI app to use?","acceptedAnswer":{"@type":"Answer","text":"That depends on what you need, but Carithm is built specifically for this task: it's free, runs instantly with no download, and returns a confidence-scored diagnosis rather than a single guess, so you can see how certain the AI actually is."}},
-  {"@type":"Question","name":"Can I use it on iPhone without downloading anything?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open Carithm in Safari (or any browser) on your iPhone, allow microphone access if you want to record live audio, and it works the same as it does on Android or desktop — nothing to download from the App Store."}}
- ]
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there an engine sound diagnostic AI app I can download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There's nothing to download from an app store. Carithm works as a browser-based engine sound diagnostic AI app — open it on your phone or desktop, upload or record a noise, and get an instant diagnosis. No app installation is required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on iPhone and Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since it runs entirely in the browser, it works the same way on iPhone, Android, tablet, or desktop — no App Store or Play Store listing needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why isn't there a native app version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A browser-based tool means no download size, no OS-specific updates, and no app store approval delays — you get the same AI diagnosis the moment you open the page, on any device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the engine sound diagnosis app free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There's no signup, subscription, or in-app purchase. Upload or record the sound and get an instant AI-ranked diagnosis at no cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can the AI diagnose from an engine sound recording?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Common engine acoustic faults including ticking, knocking, rattling, whining, and squealing, along with likely component-level causes and a confidence score. Recording quality affects accuracy, and the system flags uncertainty rather than guessing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free car sound diagnosis app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — Carithm is completely free, with no signup, subscription, or hidden paywall. Upload or record your engine, brake, or suspension noise and get an instant AI-ranked diagnosis at no cost, as many times as you need."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an AI tool that recognizes car sounds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Carithm is built specifically to recognize car sounds — it listens to a recording, filters the mechanical noise out from background audio, and matches it against known acoustic fault patterns to identify what's likely causing it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the best engine sound diagnostic AI app to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends on what you need, but Carithm is built specifically for this task: it's free, runs instantly with no download, and returns a confidence-scored diagnosis rather than a single guess, so you can see how certain the AI actually is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it on iPhone without downloading anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open Carithm in Safari (or any browser) on your iPhone, allow microphone access if you want to record live audio, and it works the same as it does on Android or desktop — nothing to download from the App Store."
+      }
+    }
+  ]
 }
 </script>
 
@@ -419,11 +465,9 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <a href="https://carithm.vercel.app/" class="nav-logo">Carithm<span>AI</span></a>
   <nav class="nav" aria-label="Main navigation">
     <a href="https://carithm.vercel.app/">Home</a>
-    <a href="https://carithm.vercel.app/toyota">Toyota</a>
-    <a href="https://carithm.vercel.app/bmw">BMW</a>
-    <a href="https://carithm.vercel.app/mercedes">Mercedes</a>
-    <a href="https://carithm.vercel.app/research">Research</a>
-    <a href="https://carithm.vercel.app/sound">Audio Diagnosis</a>
+    <a href="https://carithm.vercel.app/audio">Audio Diagnosis</a>
+    <a href="https://carithm.vercel.app/app" class="active" aria-current="page">Engine Sound App</a>
+    <a href="https://carithm.vercel.app/repair-cost">Repair Cost Estimator</a>
     <a href="#try" class="cta-btn">Try It Free</a>
   </nav>
 </header>
@@ -433,7 +477,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <a href="https://carithm.vercel.app/">Home</a>
   <span class="sep">/</span>
-  <a href="https://carithm.vercel.app/sound">AI Car Sound Analyzer</a>
+  <a href="https://carithm.vercel.app/audio">AI Car Sound Analyzer</a>
   <span class="sep">/</span>
   <span class="current">Engine Sound Diagnostic AI Web App</span>
 </nav>
@@ -458,7 +502,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <h1>Free Engine Sound Diagnostic AI App: Diagnose Car Noises Instantly, No Download</h1>
 
   <p>
-    Searching for an <strong>engine sound diagnostic AI app</strong>? You don't need to find one in the App Store or Google Play. Carithm is a completely free <strong>car sound analyzer app</strong>—trusted for <strong>10,000+ monthly diagnoses worldwide</strong>—that runs entirely in your phone or desktop browser. Open the page, upload or record the noise, and get an instant AI diagnosis with nothing to install or sign up for.
+    Searching for an <strong>engine sound diagnostic AI app</strong>? You don't need to find one in the App Store or Google Play. Carithm is a completely free <strong>car sound analyzer app</strong>—designed to help drivers understand unusual noises—that runs entirely in your phone or desktop browser. Open the page, upload or record the noise, and get an instant AI diagnosis with nothing to install or sign up for.
   </p>
 
   <p>
@@ -504,7 +548,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 <section>
   <div class="card" style="margin-bottom: 32px; background: #fdfdfd; border-left: 4px solid var(--primary);">
     <h3>Advanced Engine Sound Diagnostic AI App</h3>
-    <p>Carithm is the ultimate <strong>engine sound diagnostic AI app</strong>. No app store downloads required—just hit record in your browser. Whether it's a clicking sound on startup or a loud rattle at highway speeds, our <strong>AI engine sound diagnosis</strong> acts like a digital ASE-certified mechanic in your pocket, giving you the confidence to talk dollars and cents at the dealership.</p>
+    <p>Carithm is a browser-based tool for recording or uploading unusual engine sounds. It offers an AI-assisted starting point for understanding possible fault areas and preparing clearer questions for a mechanic; it does not confirm a diagnosis.</p>
   </div>
 </section>
 
@@ -550,7 +594,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
     <li><strong>Grinding</strong> — worn brake pads or transmission synchronizer issues</li>
   </ul>
   <p>
-    Not sure which one you're hearing? The full <a href="https://carithm.vercel.app/sound" style="color:var(--accent);font-weight:600;">AI Car Sound Analyzer</a> covers all of these with dedicated breakdowns for each.
+    Not sure which one you're hearing? The full <a href="https://carithm.vercel.app/audio" style="color:var(--accent);font-weight:600;">AI Car Sound Analyzer</a> covers all of these with dedicated breakdowns for each.
   </p>
 </section>
 
@@ -558,7 +602,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <h2 id="faq">Frequently Asked Questions</h2>
 
   <h3>Is there a "Shazam for car sounds"?</h3>
-  <p>Yes. Many US drivers consider Carithm to be the "Shazam for car sounds". Instead of matching music, our free tool compares your audio recording against thousands of verified mechanical fault patterns to identify exactly what is wrong with your engine.</p>
+  <p>Yes. Many US drivers consider Carithm to be the "Shazam for car sounds". Instead of matching music, our free tool compares your audio recording against learned acoustic patterns associated with common mechanical faults to identify exactly what is wrong with your engine.</p>
 
   <h3>Is there an engine sound diagnostic AI app I can download?</h3>
   <p>There's nothing to download from an app store. Carithm works as a browser-based engine sound diagnostic AI app — open it on your phone or desktop, upload or record a noise, and get an instant diagnosis. No install, no update prompts, no storage used.</p>
@@ -596,7 +640,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
     <strong>Not sure which noise you're hearing?</strong>
     <p>The full sound analyzer breaks down every noise type with dedicated diagnostic pages — ticking, rattling, humming, and more.</p>
   </div>
-  <a href="https://carithm.vercel.app/sound" class="crosslink-btn">Open Full Sound Analyzer →</a>
+  <a href="https://carithm.vercel.app/audio" class="crosslink-btn">Open Full Sound Analyzer →</a>
 </div>
 
 
@@ -605,12 +649,13 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-links">
-      <a href="https://carithm.vercel.app/">Carithm Home</a>
-      <a href="https://carithm.vercel.app/sound">AI Car Sound Analyzer</a>
-      <a href="https://carithm.vercel.app/toyota">Toyota Repair Cost Guide</a>
-      <a href="https://carithm.vercel.app/bmw">BMW Repair Cost Guide</a>
-      <a href="https://carithm.vercel.app/mercedes">Mercedes Maintenance Guide</a>
-      <a href="https://carithm.vercel.app/research">Research & Methodology</a>
+      <a href="https://carithm.vercel.app/">Home</a>
+      <a href="https://carithm.vercel.app/audio">AI Car Sound Analyzer</a>
+      <a href="https://carithm.vercel.app/app">Engine Sound Diagnostic App</a>
+      <a href="https://carithm.vercel.app/repair-cost">AI Repair Cost Estimator</a>
+      <a href="https://carithm.vercel.app/privacy">Privacy</a>
+      <a href="https://carithm.vercel.app/terms">Terms</a>
+      <a href="https://carithm.vercel.app/contact">Contact</a>
     </div>
     <div class="footer-bottom">
       © 2026 Carithm. Engine Sound Diagnostic AI App — decision-support tool. Not a substitute for physical inspection.

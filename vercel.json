@@ -67,5 +67,32 @@
       "source": "/(.*)",
       "destination": "/api/gone"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/sound",
+      "destination": "/audio",
+      "permanent": true
+    },
+    {
+      "source": "/vision",
+      "destination": "/repair-cost",
+      "permanent": true
+    },
+    {
+      "source": "/cost-calculator",
+      "destination": "/repair-cost",
+      "permanent": true
+    },
+    {
+      "source": "/damage",
+      "destination": "/repair-cost",
+      "permanent": true
+    },
+    {
+      "source": "/car-noise-identifier",
+      "destination": "/audio",
+      "permanent": true
+    }
   ]
 }

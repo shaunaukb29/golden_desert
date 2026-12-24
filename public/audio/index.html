@@ -8,27 +8,11 @@
   gtag('js', new Date());
   gtag('config', 'G-TCCEJ6DCM1');
 
-  // 1. Existing Dwell Time Tracker
-  (function() {
-    let activeSeconds = 0;
-    const interval = 10;
-    setInterval(() => {
-      if (!document.hidden) {
-        activeSeconds += interval;
-        if (typeof gtag === 'function') {
-          gtag('event', 'true_dwell_time', {
-            'event_category': 'Engagement',
-            'event_label': activeSeconds + 's_active',
-            'value': activeSeconds
-          });
-        }
-      }
-    }, interval * 1000);
-  })();
+  
 
   // 2. NEW: Iframe PostMessage Listener
   window.addEventListener('message', function(event) {
-    if (event.origin !== 'https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app/') return;
+    if (event.origin !== 'https://heidi23982-5vovybvpxghzdhuduaairo.streamlit.app') return;
 
     const data = event.data;
 
@@ -56,21 +40,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Free AI Car Diagnoser — Car Sound Diagnosis App Free | Car Noise Identifier Online</title>
-<meta name="description" content="Free engine sound diagnostic AI app & car noise identifier online. Upload your recording to check engine sound. Works on all brands as a universal audio diagnosis app (Stellantis, Ford, Toyota). No download.">
+<title>Free AI Car Sound Analyzer | Carithm</title>
+<meta name="description" content="Upload or record an unusual vehicle noise for an AI-assisted assessment of likely fault areas and inspection priorities. Free and browser-based; results should be confirmed by a mechanic.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://carithm.vercel.app/sound">
+<link rel="canonical" href="https://carithm.vercel.app/audio">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free AI Car Diagnoser — Car Sound Diagnosis App Free | Car Noise Identifier Online">
-<meta property="og:description" content="Identify car noises instantly with this free car sound diagnosis app. Upload a recording and our AI car noise identifier diagnoses engine, brake, and suspension faults — no download needed.">
-<meta property="og:url" content="https://carithm.vercel.app/sound">
+<meta property="og:title" content="Free AI Car Sound Analyzer | Carithm">
+<meta property="og:description" content="Upload or record a vehicle noise and get AI-assisted guidance on likely fault areas. Free, browser-based, and not a substitute for inspection.">
+<meta property="og:url" content="https://carithm.vercel.app/audio">
 <meta property="og:image" content="https://carithm.vercel.app/car-noise-ai-diagnoser-social.png">
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free AI Car Diagnoser — Car Sound Diagnosis App Free | Car Noise Identifier">
-<meta name="twitter:description" content="Use this free car noise identifier online to diagnose car problems by sound. Our car sound diagnosis app identifies engine, brake, and transmission faults in seconds.">
+<meta name="twitter:title" content="Free AI Car Sound Analyzer | Carithm">
+<meta name="twitter:description" content="Upload or record a vehicle noise for AI-assisted inspection guidance. Free and browser-based.">
 <meta name="twitter:image" content="https://carithm.vercel.app/car-noise-ai-diagnoser-social.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
@@ -86,13 +70,12 @@
  "operatingSystem":"Web",
  "offers":{ "@type":"Offer", "price":"0", "priceCurrency":"USD" },
  "description":"Free AI car sound diagnostic app. Record or upload a car noise and get instant AI diagnosis for engine, brake, suspension, transmission, exhaust, and other mechanical faults.",
- "url":"https://carithm.vercel.app/sound",
+ "url":"https://carithm.vercel.app/audio",
  "inLanguage":"en-US",
  "author":{ "@type":"Organization", "name":"Carithm", "url":"https://carithm.vercel.app/" },
  "publisher":{ "@type":"Organization", "name":"Carithm" },
- "reviewedBy":{ "@type":"Organization", "name":"Carithm Automotive Data Team" },
  "datePublished":"2026-12-14",
- "dateModified":"2026-12-14"
+ "dateModified":"2026-12-24"
 }
 </script>
 <script type="application/ld+json">
@@ -101,39 +84,41 @@
  "@type":"BreadcrumbList",
  "itemListElement":[
    {"@type":"ListItem","position":1,"name":"Home","item":"https://carithm.vercel.app/"},
-   {"@type":"ListItem","position":2,"name":"AI Car Sound Analyzer","item":"https://carithm.vercel.app/sound"}
+   {"@type":"ListItem","position":2,"name":"AI Car Sound Analyzer","item":"https://carithm.vercel.app/audio"}
  ]
 }
 </script>
 
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"FAQPage",
- "mainEntity":[
-  {"@type":"Question","name":"What is this sound my car is making?","acceptedAnswer":{"@type":"Answer","text":"If you are wondering what sound your car is making, record 5 to 10 seconds of the noise and upload it to Carithm. The AI analyzes acoustic frequency patterns to identify whether it is an engine knock, belt squeal, exhaust rattle, wheel bearing hum, or transmission whine, and provides a ranked diagnosis."}},
-  {"@type":"Question","name":"What is this sound in my car?","acceptedAnswer":{"@type":"Answer","text":"If you're asking 'what is this sound in my car?' — record 5–10 seconds of the noise from inside or outside the car, upload the clip, and Carithm returns a ranked list of likely causes with urgency levels. Common results include worn brake pads, loose heat shields, failing serpentine belts, low oil valve tick, or failing wheel bearings."}},
-  {"@type":"Question","name":"How do I know what is this car noise?","acceptedAnswer":{"@type":"Answer","text":"If you are wondering 'what is this car noise?', the best way to find out without immediately going to a mechanic is to use a car noise identifier online. By recording the sound and uploading it, our AI separates background noise from mechanical frequencies to give you a ranked list of likely causes."}},
-  {"@type":"Question","name":"Is Carithm free without downloading an app or signing up?","acceptedAnswer":{"@type":"Answer","text":"Yes. Carithm is 100% free with no sign-up, no account creation, and no app store download required. It operates entirely within your web browser on iPhone (iOS), Android, tablet, or desktop."}},
-  {"@type":"Question","name":"Is there a Stellantis audio diagnosis app?","acceptedAnswer":{"@type":"Answer","text":"Stellantis has an internal audio diagnosis system used by dealership service technicians, but it is not available to the public. Carithm provides a free, universal browser-based alternative that diagnoses sounds across all Stellantis vehicles (Jeep, Ram, Dodge, Chrysler, Fiat) and all other major brands."}},
-  {"@type":"Question","name":"Can AI diagnose engine problems?","acceptedAnswer":{"@type":"Answer","text":"AI can recognize abnormal acoustic patterns associated with common mechanical faults — including engine knock, bearing noise, and belt squeal — and estimate likely inspection areas. It should be used as decision support alongside professional inspection, not as a replacement."}},
-  {"@type":"Question","name":"Could this noise be a recall issue?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. A handful of recurring noise complaints — certain belt squeals, timing chain rattles, and power steering whines — turn out to be open manufacturer recalls rather than wear and tear. US drivers can cross-check their VIN on the NHTSA recall lookup (nhtsa.gov/recalls) alongside their Carithm result before paying for diagnosis at a shop."}},
-  {"@type":"Question","name":"Is this free?","acceptedAnswer":{"@type":"Answer","text":"Yes — Carithm's AI Car Sound Analyzer is free with no signup required. Upload any unusual car noise recording and get an instant AI analysis identifying likely fault areas."}},
-  {"@type":"Question","name":"Is there an app to download, or does it work in the browser?","acceptedAnswer":{"@type":"Answer","text":"There's nothing to install. Carithm's car sound diagnostic tool runs directly in your browser on phone or desktop, so you get an AI diagnosis the moment you upload a recording."}},
-  {"@type":"Question","name":"Can the system detect engine knocking?","acceptedAnswer":{"@type":"Answer","text":"Yes. Engine knock, detonation, ticking, rattling, squealing, and many other abnormal mechanical sounds can often be identified depending on recording quality."}},
-  {"@type":"Question","name":"How do I diagnose a car noise myself?","acceptedAnswer":{"@type":"Answer","text":"To diagnose a car by sound, follow these 3 steps: 1. Record the unusual noise using your smartphone near the source (engine bay, wheel, or exhaust). 2. Upload the audio file to our free car noise identifier online. 3. Review the instant AI diagnostic report to see which components require inspection."}},
-  {"@type":"Question","name":"Can I record engine audio using my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Most smartphone recordings are sufficient. Hold the phone close to the noise source, reduce cabin and wind noise where possible, and the analyzer will handle the rest."}},
-  {"@type":"Question","name":"Does background noise affect accuracy?","acceptedAnswer":{"@type":"Answer","text":"The system automatically reduces background noise and flags when interference is too high for a reliable result — it never invents a diagnosis when the recording is unclear."}},
-  {"@type":"Question","name":"How long does the analysis take?","acceptedAnswer":{"@type":"Answer","text":"Most recordings are processed within a few seconds after upload."}},
-  {"@type":"Question","name":"Does the AI always make a prediction?","acceptedAnswer":{"@type":"Answer","text":"No. When evidence is insufficient, the platform reports uncertainty rather than generating unsupported conclusions."}},
-  {"@type":"Question","name":"Is there an engine sound diagnostic AI app to download?","acceptedAnswer":{"@type":"Answer","text":"Carithm works as a browser-based engine sound diagnostic AI app — there's nothing to install from an app store. Open it on your phone or desktop, upload or record a noise, and get an instant audio diagnosis."}},
-  {"@type":"Question","name":"Is this the same as an audio diagnosis app or engine noise analysis app?","acceptedAnswer":{"@type":"Answer","text":"Yes. Carithm functions as an audio diagnosis app and engine noise analysis app in one — it listens to your recording, filters out background noise, and reports likely mechanical fault areas with a confidence score."}},
-  {"@type":"Question","name":"Is there a 'Shazam for car sounds'?","acceptedAnswer":{"@type":"Answer","text":"Carithm works like a Shazam for car sounds, but instead of matching a song it matches your recording against known mechanical fault patterns. Upload or record the noise and it returns a confidence-scored diagnosis instead of a song title."}},
-  {"@type":"Question","name":"How do I check engine sound for problems?","acceptedAnswer":{"@type":"Answer","text":"To check engine sound for problems, record it close to the engine bay with your phone, then upload the clip to an engine sound diagnostic AI app like Carithm. It screens for knocking, ticking, belt squeal, and other abnormal patterns and flags which areas may need inspection."}},
-  {"@type":"Question","name":"Is Carithm the same as EngineEar AI or My Auto Sound?","acceptedAnswer":{"@type":"Answer","text":"No — Carithm is an independent car sound diagnostic tool and isn't affiliated with EngineEar AI or My Auto Sound. All three serve a similar purpose (turning a recorded car noise into a likely fault area), but Carithm is free, runs entirely in the browser with no signup, and shows a confidence score alongside every result."}},
-  {"@type":"Question","name":"Why is my car making a rattling noise from underneath or the front end?","acceptedAnswer":{"@type":"Answer","text":"A metal rattling noise from underneath usually means a loose heat shield or exhaust hanger vibrating against the body. A rattle isolated to the front end, especially over bumps or when turning, more often points to a sway bar link, strut mount, or a loose splash shield. Uploading a recording helps separate the two."}},
-  {"@type":"Question","name":"Why does my car make a whining noise when accelerating?","acceptedAnswer":{"@type":"Answer","text":"A whining noise that gets louder specifically as you accelerate — rather than just running with engine RPM at idle — usually points to the transmission, differential, or a wheel bearing under load. If it's present even in neutral, suspect the power steering pump or alternator instead."}}
- ]
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is this sound in my car?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you're asking 'what is this sound in my car?' — record 5–10 seconds of the noise from inside or outside the car, upload the clip, and Carithm returns a ranked list of likely causes with urgency levels. Common results include worn brake pads, loose heat shields, failing serpentine belts, low oil valve tick, or failing wheel bearings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know what is this car noise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you are wondering 'what is this car noise?', the best way to find out without immediately going to a mechanic is to use a car noise identifier online. By recording the sound and uploading it, our AI separates background noise from mechanical frequencies to give you a ranked list of likely causes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a Stellantis audio diagnosis app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Carithm is not an official Stellantis diagnostic tool. It accepts vehicle-noise recordings and provides AI-assisted guidance; manufacturer or qualified workshop diagnostics should be used to confirm any fault."
+      }
+    }
+  ]
 }
 </script>
 
@@ -146,7 +131,7 @@
  "operatingSystem":"Web",
  "browserRequirements":"Requires JavaScript. Microphone access optional for in-browser recording.",
  "offers":{ "@type":"Offer", "price":"0", "priceCurrency":"USD" },
- "url":"https://carithm.vercel.app/sound",
+ "url":"https://carithm.vercel.app/audio",
  "inLanguage":"en-US",
  "description":"Free AI car sound diagnosis app. Record or upload a car noise and get instant AI diagnosis for engine, brake, suspension, transmission, exhaust, and other mechanical faults.",
  "featureList":[
@@ -579,8 +564,9 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <a href="https://carithm.vercel.app/" class="nav-logo">Carithm<span>AI</span></a>
   <nav class="nav" aria-label="Main navigation">
     <a href="https://carithm.vercel.app/">Home</a>
-    <a href="https://carithm.vercel.app/sound" class="active" aria-current="page">Audio Diagnosis</a>
-    <a href="https://carithm.vercel.app/about" class="about-link">About us</a>
+    <a href="https://carithm.vercel.app/audio" class="active" aria-current="page">Audio Diagnosis</a>
+    <a href="https://carithm.vercel.app/app">Engine Sound App</a>
+    <a href="https://carithm.vercel.app/repair-cost">Repair Cost Estimator</a>
     <a href="#try" class="cta-btn">Try It Free</a>
   </nav>
 </header>
@@ -596,15 +582,13 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 <section>
   <div class="eyebrow">Carithm Audio Intelligence</div>
 
-  <h1>Free AI Car Diagnoser — Car Sound Diagnosis App Free Online</h1>
+  <h1>Free AI Car Sound Analyzer</h1>
 
   <p>
 Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <strong>Free AI Car Diagnoser</strong> is a web-based <strong>car noise detector app</strong> that works as a <strong>car noise identifier online</strong>. Upload or record any unusual vehicle sound and this tool will perform a <strong>car noise diagnosis from recording</strong> to tell you what's likely causing it. Whether it's a squeal from the engine bay or a rattle underneath, our AI analyzes the audio profile to highlight which components need inspection.
 </p>
 
-  <p>
-    Need to run an <strong>engine sound check</strong> or <strong>diagnose car problems by sound</strong> before visiting a mechanic? Think of it as a <strong>Shazam for car sounds</strong> — instead of identifying a song, it identifies your car fault. Unlike forum guesswork, this <strong>car sound diagnosis app free</strong> tool evaluates acoustic frequency patterns against thousands of verified mechanic cases, giving you an objective, data-backed report you can trust.
-  </p>
+  <p>The result is an AI-assisted assessment of likely fault areas. Recording quality affects reliability, and a qualified mechanic should confirm any suspected issue.</p>
 
   <div class="trust-strip">
     <div><div class="trust-num">No App</div><div class="trust-lbl">Needed</div></div>
@@ -613,14 +597,7 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
     <div><div class="trust-num">Phone</div><div class="trust-lbl">Compatible</div></div>
   </div>
 
-  <div class="byline">
-    <div class="byline-avatar" aria-hidden="true">CA</div>
-    <div class="byline-text">
-      <span class="byline-name">Reviewed by the Carithm Automotive Data Team</span>
-      <span class="byline-meta">Fault-pattern data cross-checked against ASE-style repair categories · Last updated <time datetime="2026-08-12">August 12, 2026</time> ·</span>
-    </div>
-  </div>
-</section>
+  </section>
 <!-- Manual AdSense placement 1 -->
 <div class="manual-ad" aria-label="Advertisement">
   <span class="ad-label">Advertisement</span>
@@ -636,8 +613,8 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
 
 <section>
   <div class="card" style="margin-bottom: 32px; background: #fdfdfd; border-left: 4px solid var(--primary);">
-    <h3>Dealership-Level Diagnostics From a Recording</h3>
-    <p>Whether your check engine light just came on, or you're hearing a strange noise at highway speeds, our <strong>car noise diagnosis from recording</strong> works across all major American and imported brands—including <strong>Stellantis</strong>, Ford, GM, Toyota, and more. Don't walk into a dealership blind; run a diagnostic audio check first to get ASE-certified level insights and avoid paying hundreds of dollars for unnecessary teardowns.</p>
+    <h3>A Starting Point Before Visiting a Mechanic</h3>
+    <p>Whether a warning light has appeared or you hear an unfamiliar noise, the tool analyzes the recording and suggests areas a mechanic may want to inspect. Use the result to describe the symptom more clearly; it cannot rule out faults or determine whether a repair is necessary.</p>
   </div>
 </section>
 <!-- Manual AdSense placement 2 -->
@@ -715,7 +692,7 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
 </div>
 
   <h3>Decoding Heavy Knocks and Clunks</h3>
-  <p>Low-frequency knocking sounds require immediate attention. An engine knock that increases with RPM can signal dangerous detonation or worn internal bearings. On the other hand, if a clunk only happens when you hit a pothole, the diagnoser will likely point to your suspension system, such as a worn strut mount or control arm bushing.</p>
+  <p>A deep or sudden knock can indicate a serious problem. An engine knock that increases with RPM can signal dangerous detonation or worn internal bearings. On the other hand, if a clunk only happens when you hit a pothole, the diagnoser will likely point to your suspension system, such as a worn strut mount or control arm bushing.</p>
 
   <h3>Identifying Whines and Hums</h3>
   <p>A steady hum that grows louder as you accelerate often points to a wheel bearing approaching failure. If the sound is more of a high-pitched whine that changes with engine speed (even in park), the AI will usually flag power steering pumps, alternators, or a stressed transmission.</p>
@@ -768,11 +745,11 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
   <h2>Why Use a Car Sound Diagnosis App Instead of Googling?</h2>
   <p>Searching for "my car is making a popping noise" yields thousands of forum posts with conflicting answers. When you use an actual <strong>car sound diagnosis app</strong> to <strong>diagnose car problems by sound</strong>, you bypass subjective descriptions and analyze the actual acoustic data from your specific vehicle.</p>
   
-  <h3>Accurate, Unbiased Car Noise Identification</h3>
-  <p>Our <strong>car noise identifier</strong> doesn't upsell you on repairs. It provides an objective evaluation of the audio clip you provide. If the sound clearly indicates a failing AC compressor clutch rather than a more expensive engine issue, that is exactly what the report will say.</p>
+  <h3>What the Result Can and Cannot Tell You</h3>
+  <p>The tool may suggest a likely inspection area, but it cannot confirm which component has failed or determine whether a repair is necessary.</p>
   
   <h3>Peace of Mind for Daily Drivers</h3>
-  <p>Hearing a new noise on your morning commute can be stressful. This <strong>car noise identifier online free</strong> tool gives you a quick, confidence-scored assessment right from your driveway — helping you decide whether it's safe to drive to work or if you need to call a tow truck immediately.</p>
+  <p>A new noise can be stressful. Use the assessment to describe what you heard when speaking with a mechanic. It cannot determine whether a vehicle is safe to drive; if the noise is severe or accompanied by warning lights, seek qualified help promptly.</p>
 </section>
 
 <!-- Manual AdSense placement 6 -->
@@ -826,11 +803,9 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
   
   <h3>Understanding Designed Life vs. Mechanical Failure</h3>
   <p>
-    Not all noises mean immediate danger. Brake pads, front and rear, have different wear rates based on your drivetrain (AWD, FWD, RWD) and vehicle type (SUV vs. sedan), which drastically affect brake biases. Our diagnostic AI helps determine if the squeal or clunk you hear is a component reaching the end of its designed life health, or if it is a sudden mechanical failure requiring immediate attention.
-  </p>
+    Not all noises indicate the same level of risk. The tool can suggest possible inspection areas, but it cannot assess the vehicle's physical condition or decide whether it is safe to drive. A qualified mechanic should verify any suspected fault.</p>
   <p>
-    Fault categories on this page — belt squeal, bearing hum, brake grind, exhaust rattle, and the rest — are organized against the same general repair taxonomy shops use when logging a diagnosis, and every answer above is checked by our team before publishing rather than generated and posted unreviewed. See our for how fault categories are defined and how confidence scores are calculated.
-  </p>
+    The examples on this page are general guidance. Individual results are generated from the recording and should be verified by a qualified mechanic.</p>
 </section>
 
 <!-- Manual AdSense placement 8 -->
@@ -849,7 +824,7 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
   <h2>Car Sound Diagnosis App — Features and FAQ</h2>
 
   <h3>Is there a Shazam for car noises?</h3>
-  <p>Yes, many users describe Carithm as a Shazam for car noises or a Shazam for car engine sounds. Instead of identifying a song, you upload an audio clip of your vehicle, and the AI compares it to known mechanical fault signatures to tell you exactly what the issue might be.</p>
+  <p>The phrase “Shazam for car noises” is a simple way to describe this type of tool: upload a vehicle recording and receive an AI-assisted list of possible causes. The result is not a confirmed diagnosis.</p>
 
   <h3>How do I know what is this car noise?</h3>
   <p>If you are wondering "what is this car noise?", the best way to find out without immediately going to a mechanic is to use a car noise identifier online. By recording the sound and uploading it, our AI can separate background noise from mechanical frequencies to give you a ranked list of likely causes.</p>
@@ -864,40 +839,25 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
   <p>Our audio processing engine includes advanced noise-cancellation algorithms. It filters out wind noise, traffic sounds, and generic background hums to isolate the specific mechanical frequency of your vehicle.</p>
 
   <h3>Will it guarantee a correct fix?</h3>
-  <p>While the AI provides a highly accurate starting point and narrows down the possibilities significantly, you should always have a certified mechanic physically verify the issue before purchasing replacement parts.</p>
+  <p>The AI provides a preliminary assessment, not a guaranteed fix. Have a qualified mechanic inspect the vehicle and confirm the cause before purchasing replacement parts.</p>
 
   <h3>What is this sound in my car?</h3>
   <p>If you're asking "what is this sound in my car?" — that's exactly what Carithm is built for. Record 5–10 seconds of the noise from inside or outside the car, upload the clip, and the AI will return a ranked list of likely causes with urgency levels. Common results include worn brake pads, a loose heat shield, a failing serpentine belt, low oil causing a valve tick, or a wheel bearing starting to fail.</p>
 
   <h3>Is Carithm the same as MyAutoSound or EngineEar AI?</h3>
-  <p>No — Carithm, MyAutoSound, and EngineEar AI are separate tools. Carithm is a free, browser-based engine sound diagnostic AI app that runs on any device with no download or signup required. Unlike some alternatives, it doesn't require an OBD2 dongle and works purely from an audio recording, making it the most accessible option for a quick car noise diagnosis from recording.</p>
+  <p>Carithm is a free, browser-based tool that accepts audio recordings. It does not require an OBD-II dongle or direct vehicle connection, and its suggestions should be confirmed through physical inspection.</p>
 
   <h3>Is there a Stellantis audio diagnosis app?</h3>
-  <p>Stellantis has an internal audio diagnosis tool used by dealership technicians, but it isn't publicly available. Carithm is the closest free consumer alternative — it accepts any audio recording from any vehicle make and model, including Stellantis brands like Jeep, Ram, Dodge, Chrysler, Fiat, and Alfa Romeo, and returns a diagnosis within seconds.</p>
+  <p>Carithm is not an official Stellantis diagnostic tool. It accepts vehicle-noise recordings and provides AI-assisted guidance; manufacturer or qualified workshop diagnostics should be used to confirm any fault.</p>
 </section>
 
 <div class="crosslink-banner" aria-label="Related tool">
   <div>
-    <strong>Heard a noise and now have a repair quote?</strong>
-    <p>Once your garage gives you an estimate, check if every line item is actually due before you approve anything — free, under 30 seconds.</p>
+    <strong>Need a focused engine-sound workflow?</strong>
+    <p>Open the engine sound diagnostic app for a streamlined recording and analysis experience.</p>
   </div>
-  <a href="https://carithm.vercel.app/app" class="crosslink-btn">Try the Diagnostic App →</a>
+  <a href="https://carithm.vercel.app/app" class="crosslink-btn">Open Engine Sound App →</a>
 </div>
-
-</main>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-links">
-      <a href="https://carithm.vercel.app/">Home</a>
-      <a href="https://carithm.vercel.app/sound">AI Car Noise Identifier</a>
-      <a href="https://carithm.vercel.app/app">Diagnostic Web App</a>
-      <a href="https://carithm.vercel.app/about">About Carithm</a>
-    </div>
-    <div class="footer-bottom">
-      © 2026 Carithm. AI Engine Sound Analyzer — decision-support tool. Not a substitute for physical inspection.
-    </div>
-  </div>
 </footer>
 
 
@@ -955,5 +915,19 @@ Asking yourself, "<strong>what is this sound in my car?</strong>" Carithm's <str
   }
 })();
 </script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="https://carithm.vercel.app/">Home</a>
+      <a href="https://carithm.vercel.app/audio">AI Car Sound Analyzer</a>
+      <a href="https://carithm.vercel.app/app">Engine Sound Diagnostic App</a>
+      <a href="https://carithm.vercel.app/repair-cost">AI Repair Cost Estimator</a>
+      <a href="https://carithm.vercel.app/privacy">Privacy</a>
+      <a href="https://carithm.vercel.app/terms">Terms</a>
+      <a href="https://carithm.vercel.app/contact">Contact</a>
+    </div>
+    <div class="footer-bottom">© 2026 Carithm. AI-assisted decision-support tools. Not a substitute for professional inspection.</div>
+  </div>
+</footer>
 </body>
 </html>

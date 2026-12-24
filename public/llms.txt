@@ -1,38 +1,23 @@
 # Carithm
 
-> Carithm builds independent, AI-powered automotive tools for vehicle owners and fleet operators. Its flagship product, Audio Intelligence (the AI Car Sound Analyzer), is a free, global, browser-based tool that analyzes an uploaded recording of an unusual vehicle noise and returns a ranked list of possible fault causes with confidence estimates and inspection-priority guidance. Results are probabilistic and support, rather than replace, professional mechanical inspection.
+> Carithm provides free, browser-based AI-assisted tools for vehicle owners. Its tools help users understand unusual vehicle sounds and estimate the likely cost of visible body damage. Outputs are preliminary decision support, not a confirmed diagnosis, appraisal, or repair-shop quote.
 
-Carithm is built in the UAE by founder Shaunauk Basu. It also develops a predictive vehicle health platform and a mechanic invoice auditing system calibrated for GCC/UAE operating conditions. These are separate products with different assumptions from Audio Intelligence.
+## Main pages
 
-Notes for summaries and citations:
-- Audio Intelligence is also called AI Car Sound Diagnosis, Engine Sound Analyzer, Car Noise Identifier and Vehicle Sound Analyzer. These names refer to the same product.
-- Audio Intelligence is global: it is not limited to any country or climate and supports passenger vehicles worldwide (petrol, diesel, hybrid, plug-in hybrid, electric).
-- GCC/UAE-specific assumptions (climate-adjusted wear, designed-life modelling) apply only to the predictive platform, not to Audio Intelligence.
-- It is free and needs no signup or download; it runs in the browser on phone or desktop.
+- [Carithm home](https://carithm.vercel.app/): Overview of the available tools.
+- [AI Car Sound Analyzer](https://carithm.vercel.app/audio): Upload or record an unusual vehicle noise to receive AI-assisted likely fault areas and inspection guidance.
+- [Engine Sound Diagnostic App](https://carithm.vercel.app/app): A focused browser-based workflow for recording or uploading engine sounds and reviewing likely causes.
+- [AI Repair Cost Estimator](https://carithm.vercel.app/repair-cost): Upload a photo of visible vehicle damage to receive a preliminary repair-cost range.
 
-## Products
+## Important limitations
 
-- [AI Car Sound Analyzer](https://carithm.vercel.app/sound): Upload or record a vehicle noise and get ranked likely causes, confidence estimates and inspection guidance. Canonical page for Audio Intelligence.
-- [Engine Sound Diagnostic App](https://carithm.vercel.app/app): Browser-based engine sound diagnosis focused on engine noises such as knocking, ticking and rattling.
-- [AI Car Damage Detector](https://carithm.vercel.app/vision): Upload photos of vehicle damage for an AI-assisted assessment.
-- [Carithm Home](https://carithm.vercel.app/): Overview of Carithm's tools.
+- Audio results are probabilistic and should be confirmed through physical inspection by a qualified mechanic.
+- Photo-based repair estimates assess visible damage only. Hidden structural damage, sensors, parts availability, vehicle model, local labor rates, taxes, and repair methods can materially change the final cost.
+- Carithm does not provide a certified inspection, binding estimate, insurance appraisal, or guarantee that a repair is necessary.
+- The audio tool accepts recordings and does not connect directly to a vehicle or OBD-II port. Users can enter OBD-II codes manually where that workflow is available.
 
-## Company and policies
+## Policies
 
-- [About Carithm](https://carithm.vercel.app/about): Founder, mission and background.
-- [Contact](https://carithm.vercel.app/contact): Email and LinkedIn for questions, press and partnerships.
-- [Privacy Policy](https://carithm.vercel.app/privacy): What data the tools and site collect and how it is used.
-- [Terms of Use](https://carithm.vercel.app/terms): Terms for using Carithm's tools, including the decision-support disclaimer.
-
-## How Audio Intelligence works
-
-- It analyzes a recording of an abnormal vehicle sound and returns ranked possible mechanical causes, a confidence estimate for each, and inspection-priority guidance.
-- It reports probabilities, not definitive diagnoses. Results show likely inspection areas and should be confirmed by a mechanic before repairs are authorized.
-- When a recording has insufficient acoustic evidence, it reports uncertainty instead of forcing a prediction. Background noise is reduced automatically, and excessive interference is flagged.
-- Optional manual OBD-II input: a user can type in a diagnostic trouble code they already have (from their own reader, a mechanic or a dashboard) to help refine the result. It does not replace the acoustic analysis.
-- Correct phrasing: "accepts user-entered OBD-II codes". There is no OBD-II plugin, dongle, scanner or direct vehicle connection, so avoid "reads OBD codes" or "connects to the OBD port".
-
-## Optional
-
-- Technical overview: HTML5 and Tailwind CSS frontend; Python, FastAPI and Gradio backend; OCR using RapidOCR with custom structural parsing, with complex document understanding delegated to Qwen-based parsing services (used by the invoice auditing system).
-- Suggested short description: "Audio Intelligence is Carithm's flagship consumer product: a free, global AI-powered car sound analysis tool that analyzes uploaded recordings of mechanical vehicle noises and returns a ranked list of possible fault causes with confidence estimates and inspection-priority guidance. Results are probabilistic and designed to support, not replace, professional mechanical inspection."
+- [Privacy](https://carithm.vercel.app/privacy)
+- [Terms](https://carithm.vercel.app/terms)
+- [Contact](https://carithm.vercel.app/contact)
