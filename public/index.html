@@ -8,23 +8,7 @@
   gtag('js', new Date());
   gtag('config', 'G-TCCEJ6DCM1');
 
-  // 1. Existing Dwell Time Tracker
-  (function() {
-    let activeSeconds = 0;
-    const interval = 10;
-    setInterval(() => {
-      if (!document.hidden) {
-        activeSeconds += interval;
-        if (typeof gtag === 'function') {
-          gtag('event', 'true_dwell_time', {
-            'event_category': 'Engagement',
-            'event_label': activeSeconds + 's_active',
-            'value': activeSeconds
-          });
-        }
-      }
-    }, interval * 1000);
-  })();
+  
 
   // 2. NEW: Iframe PostMessage Listener
   window.addEventListener('message', function(event) {
@@ -50,8 +34,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Free AI Car Sound Diagnosis App | Engine Noise Identifier</title>
-<meta name="description" content="The ultimate AI tool that recognizes car sounds. Wondering what sound your car is making? Upload a recording for a free engine scan AI check and instant audio diagnosis. No download.">
+<title>Carithm | Free AI Car Sound & Repair Cost Tools</title>
+<meta name="description" content="Free browser-based AI tools to understand unusual car sounds and estimate visible body-damage repair costs. Results are preliminary and support, not replace, professional inspection.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://carithm.vercel.app/">
 
@@ -469,13 +453,10 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 <header>
   <a href="https://carithm.vercel.app/" class="nav-logo">Carithm<span>AI</span></a>
   <nav class="nav" aria-label="Main navigation">
-    <a href="https://carithm.vercel.app/">Home</a>
-    <a href="https://carithm.vercel.app/toyota">Toyota</a>
-    <a href="https://carithm.vercel.app/bmw">BMW</a>
-    <a href="https://carithm.vercel.app/mercedes">Mercedes</a>
-    <a href="https://carithm.vercel.app/research">Research</a>
-    <a href="https://carithm.vercel.app/" class="active" aria-current="page">Audio Diagnosis</a>
-    <a href="https://carithm.vercel.app/about" class="about-link">About us</a>
+    <a href="https://carithm.vercel.app/" class="active" aria-current="page">Home</a>
+    <a href="https://carithm.vercel.app/audio">Audio Diagnosis</a>
+    <a href="https://carithm.vercel.app/app">Engine Sound App</a>
+    <a href="https://carithm.vercel.app/repair-cost">Repair Cost Estimator</a>
     <a href="#try" class="cta-btn">Try It Free</a>
   </nav>
 </header>
@@ -485,7 +466,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <a href="https://carithm.vercel.app/">Home</a>
   <span class="sep">/</span>
-  <span class="current">AI Car Sound Analyzer</span>
+  <span class="current">Carithm</span>
 </nav>
 
 <section>
@@ -494,7 +475,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 40px 24px 24p
   <h1>Free AI Car Sound Diagnosis App: Analyze Engine & Mechanic Noises</h1>
 
   <p>
-Wondering "<strong>what sound is my car making</strong>?" Upload a recording and Carithm's <strong>AI car noise diagnosis</strong> tool analyzes it instantly — identifying likely fault areas across your engine, brakes, suspension, and transmission before you visit a mechanic. Trusted for <strong>10,000+ monthly acoustic diagnoses worldwide</strong>, this free <strong>engine noise analysis app</strong> gives you a real answer instead of forum guesswork.
+Wondering "<strong>what sound is my car making</strong>?" Upload a recording and Carithm's <strong>AI car noise diagnosis</strong> tool analyzes it instantly — identifying likely fault areas across your engine, brakes, suspension, and transmission before you visit a mechanic. This free <strong>engine noise analysis app</strong> gives you a real answer instead of forum guesswork.
 </p>
 
   <p>
@@ -512,7 +493,7 @@ Wondering "<strong>what sound is my car making</strong>?" Upload a recording and
 <section>
   <div class="card" style="margin-bottom: 32px; background: #fdfdfd; border-left: 4px solid var(--primary);">
     <h3>The Smart Mechanic Quote Analyzer</h3>
-    <p>If you've been searching for an <strong>AI tool that recognizes car sounds</strong>, you've found the most advanced <strong>engine scan AI</strong> available online. Use Carithm as a free <strong>mechanic quote analyzer</strong> before you visit a repair shop. When your check engine light is on, knowing exactly what that noise means can save you thousands of dollars at the dealership.</p>
+    <p>If you've been searching for an <strong>AI tool that recognizes car sounds</strong>, you've found Carithm analyzes recordings to suggest likely areas for inspection. It is a starting point, not a confirmed diagnosis or a repair-quote review. When your check engine light is on, knowing exactly what that noise means can save you thousands of dollars at the dealership.</p>
   </div>
 </section>
 
@@ -711,62 +692,27 @@ Wondering "<strong>what sound is my car making</strong>?" Upload a recording and
 
 <div class="crosslink-banner" aria-label="Related tool">
   <div>
-    <strong>Heard a noise and now have a repair quote?</strong>
-    <p>Once your garage gives you an estimate, check if every line item is actually due before you approve anything — free, under 30 seconds.</p>
+    <strong>Have visible body damage?</strong>
+    <p>Upload a photo to get a preliminary repair-cost range for dents, scratches, cracked glass, and other visible damage.</p>
   </div>
-  <a href="https://carithm.vercel.app/" class="crosslink-btn">Check My Repair Quote →</a>
+  <a href="https://carithm.vercel.app/repair-cost" class="crosslink-btn">Estimate Repair Cost →</a>
 </div>
 
 
-<section style="margin-top: 44px;">
-  <div class="eyebrow">Also on Carithm</div>
-  <h2 style="margin-top: 8px;">Understand the repair before you pay for it</h2>
-  <p>If the sound diagnosis points to a specific issue, use these to understand costs and intervals for your exact car.</p>
-  <div class="related-grid">
-    <a class="related-card" href="https://carithm.vercel.app/toyota">
-      <div class="rc-label">Brand Guide</div>
-      <div class="rc-title">Toyota Repair Cost Guide</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/bmw">
-      <div class="rc-label">Brand Guide</div>
-      <div class="rc-title">BMW Repair Cost Guide</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/mercedes">
-      <div class="rc-label">Brand Guide</div>
-      <div class="rc-title">Mercedes Maintenance Guide</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/repairs/engine.html">
-      <div class="rc-label">Repair Type</div>
-      <div class="rc-title">Engine Repair Cost Guide</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/repairs/brakes.html">
-      <div class="rc-label">Repair Type</div>
-      <div class="rc-title">Brake Repair Cost Guide</div>
-    </a>
-    <a class="related-card" href="https://carithm.vercel.app/research">
-      <div class="rc-label">Research</div>
-      <div class="rc-title">Car Maintenance Data & Methodology</div>
-    </a>
-   <a class="related-card" href="https://carithm.vercel.app/sound-meter">
-      <div class="rc-label">Sound Meter</div>
-      <div class="rc-title">Sound Level Measurement</div>
-    </a>
-   
-  </div>
-</section>
+
 
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-links">
-      <a href="https://carithm.vercel.app/">Carithm Home — Repair Quote Checker</a>
-      <a href="https://carithm.vercel.app/">AI Car Sound Analyzer</a>
-      <a href="https://carithm.vercel.app/toyota">Toyota Repair Cost Guide</a>
-      <a href="https://carithm.vercel.app/bmw">BMW Repair Cost Guide</a>
-      <a href="https://carithm.vercel.app/mercedes">Mercedes Maintenance Guide</a>
-      <a href="https://carithm.vercel.app/research">Research & Methodology</a>
-      <a href="https://carithm.vercel.app/sound-meter">Sound Level Measurement</a>
+      <a href="https://carithm.vercel.app/">Home</a>
+      <a href="https://carithm.vercel.app/audio">AI Car Sound Analyzer</a>
+      <a href="https://carithm.vercel.app/app">Engine Sound Diagnostic App</a>
+      <a href="https://carithm.vercel.app/repair-cost">AI Repair Cost Estimator</a>
+      <a href="https://carithm.vercel.app/privacy">Privacy</a>
+      <a href="https://carithm.vercel.app/terms">Terms</a>
+      <a href="https://carithm.vercel.app/contact">Contact</a>
     </div>
     <div class="footer-bottom">
       © 2026 Carithm. AI Engine Sound Analyzer — decision-support tool. Not a substitute for physical inspection.
