@@ -9,22 +9,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-TCCEJ6DCM1');
-  (function() {
-    let activeSeconds = 0;
-    const interval = 10;
-    setInterval(() => {
-      if (!document.hidden) {
-        activeSeconds += interval;
-        if (typeof gtag === 'function') {
-          gtag('event', 'true_dwell_time', {
-            'event_category': 'Engagement',
-            'event_label': activeSeconds + 's_active',
-            'value': activeSeconds
-          });
-        }
-      }
-    }, interval * 1000);
-  })();
+  
 </script>
 <!-- Auto Ads Script Retained -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227538935323998" crossorigin="anonymous"></script>
