@@ -8,9 +8,7 @@ export default function middleware(request) {
   if (
     params.has('make') ||
     params.has('model') ||
-    params.has('symptom') ||
-    params.has('ref') ||
-    params.has('src')
+    params.has('symptom')
   ) {
     return new Response(
       '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>410 Gone</title></head><body><h1>410 Gone</h1><p>This page has been permanently removed.</p></body></html>',
