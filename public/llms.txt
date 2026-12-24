@@ -14,7 +14,7 @@
 - Audio results are probabilistic and should be confirmed through physical inspection by a qualified mechanic.
 - Photo-based repair estimates assess visible damage only. Hidden structural damage, sensors, parts availability, vehicle model, local labor rates, taxes, and repair methods can materially change the final cost.
 - Carithm does not provide a certified inspection, binding estimate, insurance appraisal, or guarantee that a repair is necessary.
-- The audio tool accepts recordings; it does not directly connect to a vehicle or OBD-II port. If OBD-II information is supported, users enter codes manually.
+- The audio tool accepts recordings and does not connect directly to a vehicle or OBD-II port. Users can enter OBD-II codes manually where that workflow is available.
 
 ## Policies
 
