@@ -31,5 +31,12 @@
       "source": "/audio/",
       "destination": "/audio/src/cardiag/web/static/app"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/brake-noise",
+      "destination": "/brake",
+      "permanent": true
+    }
   ]
 }
