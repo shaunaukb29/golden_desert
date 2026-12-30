@@ -17,7 +17,7 @@
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227538935323998" crossorigin="anonymous"></script>
 
-  <title>Carithm — What's Wrong With Your Car? Free AI Diagnosis</title>
+  <title>About Carithm | AI-Assisted Car Sound Analysis</title>
   <meta name="title" content="Carithm — What's Wrong With Your Car? Free AI Diagnosis">
   <meta name="description" content="Describe or upload the noise, smell, or vibration your car is making. Get a plain-English explanation of what's likely wrong, whether it's safe to drive, and what fixing it involves. Free, no signup.">
 
@@ -31,23 +31,6 @@
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:title" content="Carithm — What's Wrong With Your Car?">
   <meta property="twitter:description" content="Free AI tool that turns your car's noise or symptom into a plain-English explanation of what's going on.">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Carithm",
-    "url": "https://carithm.vercel.app/about",
-    "description": "Describe or upload a car noise, smell, or vibration and get a plain-English explanation of the likely cause, whether it's safe to drive, and what the fix involves.",
-    "applicationCategory": "UtilityApplication",
-    "operatingSystem": "Web Browser",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -97,6 +80,23 @@
       .streamlit-embed { min-height: 560px; }
     }
   </style>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About Carithm",
+    "url": "https://carithm.vercel.app/about",
+    "description": "Learn what Carithm's vehicle sound-analysis tool is designed to do, the product-development experience behind it, and why its results need mechanical verification.",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Carithm",
+      "url": "https://carithm.vercel.app/",
+      "logo": "https://carithm.vercel.app/carithm-logo.png"
+    }
+  }
+]
+</script>
 </head>
 
 <body class="min-h-screen">
@@ -109,140 +109,52 @@
 
         <nav class="flex gap-4 md:gap-8 items-center text-[13px] font-semibold w-full md:w-auto overflow-x-auto no-scrollbar pb-1 md:pb-0">
             <a href="https://carithm.vercel.app/" class="whitespace-nowrap text-slate-400 hover:text-white transition">Home</a>
-            <a href="https://carithm.vercel.app/blog/" class="whitespace-nowrap text-slate-400 hover:text-white transition">Blog</a>
-            <a href="https://carithm.vercel.app/about" class="whitespace-nowrap text-white border-b-2 border-blue-500 pb-1">Diagnoser</a>
-            <a href="https://wa.me/9715XXXXXXXX" target="_blank" class="whitespace-nowrap hidden lg:flex items-center gap-2 text-xs bg-blue-600/10 hover:bg-blue-600/20 text-blue-400 px-5 py-2 rounded-full border border-blue-500/30 transition shadow-lg shadow-blue-500/10">
-                <span class="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></span>
-                Service Center Partnerships
-            </a>
+            <a href="/audio" class="whitespace-nowrap text-slate-400 hover:text-white transition">Sound Analysis</a>
+            <a href="/app" class="whitespace-nowrap text-slate-400 hover:text-white transition">Browser App</a>
+            <a href="/research" class="whitespace-nowrap hidden lg:flex items-center gap-2 text-xs text-blue-400 px-5 py-2 rounded-full border border-blue-500/30 transition">Research &amp; Methodology</a>
         </nav>
     </div>
 </header>
 
 <main class="max-w-6xl mx-auto px-6 py-12">
-    <div class="text-center mb-16 space-y-4">
-      <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight text-white">What's That Noise Your Car <span class="accent-glow">Is Making?</span></h1>
-      <p class="text-lg text-slate-300 max-w-2xl mx-auto">
-        Tell us what you're hearing, smelling, or feeling — or upload a short recording — and we'll walk you through what's likely going on, whether it's safe to keep driving, and roughly what a fix involves. Runs right in your browser. No app, no signup.
-      </p>
-    </div>
-
-    <section class="mb-16">
-      <div class="flex flex-wrap gap-4 mb-8 justify-center">
-        <div class="flex items-center gap-2 px-4 py-2 rounded-full glass border-blue-500/20 shadow-lg shadow-blue-500/10">
-            <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
-            <span class="text-[10px] font-bold uppercase tracking-widest text-blue-400">Free to use, no account needed</span>
-        </div>
-      </div>
-
-      <div class="streamlit-embed-wrap" id="streamlitEmbedWrap">
-        <iframe
-          id="streamlitFrame"
-          class="streamlit-embed"
-          src="https://jhandy-api-fivnlxktdycfxjt8rehjpo.streamlit.app/?embed=true"
-          title="Carithm AI Car Diagnostic Interface"
-          loading="lazy"
-          allow="microphone; clipboard-write"
-        ></iframe>
-        <div class="iframe-brand-mask"></div>
-      </div>
-      <noscript>
-        <p class="text-slate-500 text-sm text-center mt-4">This tool requires JavaScript to load. <a class="text-blue-400 underline" href="https://jhandy-api-fivnlxktdycfxjt8rehjpo.streamlit.app/" target="_blank" rel="noopener">Open it directly here.</a></p>
-      </noscript>
+  <div class="max-w-4xl mx-auto">
+    <section class="mb-16 space-y-6">
+      <p class="text-sm font-bold tracking-widest uppercase text-blue-400">ABOUT CARITHM</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white">Building practical tools for understanding car noises.</h1>
+      <p class="text-xl text-slate-300 leading-relaxed">Carithm is a free, browser-based vehicle sound-analysis product. It helps drivers turn an unfamiliar noise into a clearer set of possible causes and useful questions to take to a repair professional.</p>
     </section>
-
-    <div class="mb-20 text-center">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5227538935323998" data-ad-slot="YOUR_AD_SLOT_1" data-ad-format="auto"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
-
-    <section class="mb-24 py-12 border-y border-white/5 bg-slate-900/30 rounded-3xl">
-        <h2 class="text-2xl font-bold text-white mb-3 text-center uppercase tracking-widest">Not Sure How to Describe It?</h2>
-        <p class="text-center text-slate-500 text-sm mb-8">Tap the one closest to what you're dealing with and we'll take it from there.</p>
-        <div class="flex flex-wrap justify-center gap-3 px-4">
-            <a href="#streamlitEmbedWrap" class="symptom-pill">Why is my car shaking?</a>
-            <a href="#streamlitEmbedWrap" class="symptom-pill">Squeaking brakes at low speed</a>
-            <a href="#streamlitEmbedWrap" class="symptom-pill">AC blowing hot air</a>
-            <a href="#streamlitEmbedWrap" class="symptom-pill">Clicking sound when turning</a>
-            <a href="#streamlitEmbedWrap" class="symptom-pill">Jerking between 1st and 2nd gear</a>
-            <a href="#streamlitEmbedWrap" class="symptom-pill">Burning oil smell</a>
-            <a href="#streamlitEmbedWrap" class="symptom-pill">White smoke from the exhaust</a>
-            <a href="#streamlitEmbedWrap" class="symptom-pill">Grinding when I brake</a>
-        </div>
+    <section class="glass rounded-2xl p-8 mb-10">
+      <h2 class="text-2xl font-bold text-white mb-4">Why Carithm exists</h2>
+      <p class="body-text mb-4">A new sound can be hard to describe and even harder to search for. Different components can make similar noises, and the conditions around the sound—such as startup, engine speed, braking, steering or road surface—often matter.</p>
+      <p class="body-text">Carithm is designed to make the first step more useful: provide an audio recording, review the possible areas identified by the software, and use that information to have a more informed conversation about what should be checked next.</p>
     </section>
-
-    <div class="grid md:grid-cols-2 gap-16 mb-20">
-      <div class="space-y-6">
-        <h2 class="text-3xl font-bold text-white">How It Works</h2>
-        <p class="body-text">We don't just spit out a generic fault code. The tool walks through the actual mechanical reasoning, so you understand why it's suggesting what it's suggesting — not just what to Google next.</p>
-        <div class="space-y-6">
-            <div class="flex gap-4">
-                <div class="text-blue-500 font-black text-2xl">01.</div>
-                <div>
-                    <h4 class="text-white font-semibold">Describe it your way</h4>
-                    <p class="text-sm text-slate-500">Record the sound, upload a clip, or just type it out — "high-pitched whistle when I accelerate" is enough to get started.</p>
-                </div>
-            </div>
-            <div class="flex gap-4">
-                <div class="text-blue-500 font-black text-2xl">02.</div>
-                <div>
-                    <h4 class="text-white font-semibold">Find out what's likely causing it</h4>
-                    <p class="text-sm text-slate-500">We narrow it down to the probable component — a caliper, a control arm, a turbo — and explain why that's the likely culprit.</p>
-                </div>
-            </div>
-            <div class="flex gap-4">
-                <div class="text-blue-500 font-black text-2xl">03.</div>
-                <div>
-                    <h4 class="text-white font-semibold">Is it safe to drive?</h4>
-                    <p class="text-sm text-slate-500">You'll get a straight answer on whether it can wait, plus any workaround that'll get you to a garage safely.</p>
-                </div>
-            </div>
-        </div>
-      </div>
-
-      <div class="glass p-10 rounded-3xl space-y-6 border-blue-500/10 shadow-2xl">
-        <h3 class="text-2xl font-bold text-white">Why no OBD-II scanner?</h3>
-        <p class="body-text text-sm mb-4">
-            Most diagnostic tools need you to plug in a scanner first. Ours works from what you can already observe — the sound, the smell, when it happens — because most of what tells you something's wrong shows up before any fault code does.
-        </p>
-        <p class="body-text text-sm mb-4">
-            We also factor in how components actually wear over time, not just whether they're broken yet. Brake pads, for instance, wear at different rates front-to-rear depending on your drivetrain and vehicle type, which shifts when a "normal" squeak becomes a real warning sign.
-        </p>
-        <p class="body-text text-sm">
-            Climate matters too — a car that's spent years in extreme heat wears differently than one that hasn't, and that's factored into what we tell you.
-        </p>
-        <div class="pt-6">
-            <a href="mailto:carithmai29@gmail.com" class="text-blue-400 font-bold border-b border-blue-500 pb-1 hover:text-blue-300 transition uppercase text-xs tracking-widest">Contact Engineering Support →</a>
-        </div>
-      </div>
-    </div>
-
-    <section class="mb-24">
-      <h2 class="text-2xl font-bold text-white mb-8 text-center uppercase tracking-widest">Common Questions</h2>
-      <div class="max-w-3xl mx-auto grid sm:grid-cols-2 gap-8">
-        <div class="glass p-6 rounded-2xl border-white/5">
-          <h4 class="text-white font-semibold mb-2 text-sm">Is it actually free?</h4>
-          <p class="body-text text-sm">Yes — no signup, no trial, no catch. It runs in your browser and you can use it as many times as you need.</p>
-        </div>
-        <div class="glass p-6 rounded-2xl border-white/5">
-          <h4 class="text-white font-semibold mb-2 text-sm">Do I need to know car terminology?</h4>
-          <p class="body-text text-sm">No. Describe it however comes naturally — "a clunk when I turn the wheel" works just as well as the technical term for it.</p>
-        </div>
-        <div class="glass p-6 rounded-2xl border-white/5">
-          <h4 class="text-white font-semibold mb-2 text-sm">Can I trust it completely?</h4>
-          <p class="body-text text-sm">Treat it as a strong starting point, not a replacement for a mechanic. For anything safety-related — brakes, steering, suspension — always get it confirmed in person.</p>
-        </div>
-        <div class="glass p-6 rounded-2xl border-white/5">
-          <h4 class="text-white font-semibold mb-2 text-sm">What if I can't record the sound?</h4>
-          <p class="body-text text-sm">That's fine — a written description works. A recording just helps narrow things down faster.</p>
-        </div>
-      </div>
+    <section class="glass rounded-2xl p-8 mb-10">
+      <h2 class="text-2xl font-bold text-white mb-4">The product-development background</h2>
+      <p class="body-text mb-4">Carithm's development is informed by prior work building car sound-diagnostic products and automotive maintenance software that went through pilot programmes. That background is in product design and diagnostic software development.</p>
+      <p class="body-text">It is not a claim that Carithm is a vehicle repair workshop, that its builders hold automotive technician certifications, or that every software-generated suggestion has been independently validated. We keep those distinctions clear because a useful tool should be honest about what its evidence can support.</p>
     </section>
-
-    <div class="mb-16 text-center">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5227538935323998" data-ad-slot="YOUR_AD_SLOT_2" data-ad-format="auto"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+    <section class="glass rounded-2xl p-8 mb-10">
+      <h2 class="text-2xl font-bold text-white mb-4">How we expect the tool to be used</h2>
+      <ul class="body-text list-disc pl-6 space-y-3">
+        <li>Start with a clear recording made from a safe position.</li>
+        <li>Add context about when and how the sound occurs, where the tool requests it.</li>
+        <li>Read suggested causes as possibilities to investigate, not as instructions to replace a part.</li>
+        <li>Confirm safety-related or costly repairs with an in-person inspection and appropriate tests.</li>
+      </ul>
+    </section>
+    <section class="glass rounded-2xl p-8 mb-10">
+      <h2 class="text-2xl font-bold text-white mb-4">What audio analysis cannot establish</h2>
+      <p class="body-text mb-4">A recording cannot measure brake-pad thickness, check for looseness, inspect a bearing, read diagnostic trouble codes or confirm the condition of a component. Background noise, microphone placement and the way a vehicle is operated can also change what is captured.</p>
+      <p class="body-text">Carithm is a starting point for investigation—not a safety assessment, a repair authorisation or a substitute for professional diagnosis. If a noise appears with braking or steering changes, warning lights, overheating, smoke, fluid loss or severe vibration, stop in a safe place and seek professional help.</p>
+    </section>
+    <section class="text-center py-8">
+      <h2 class="text-2xl font-bold text-white mb-4">Try the sound-analysis tool</h2>
+      <p class="body-text mb-6">Use the online noise identifier or open the browser-based engine sound app.</p>
+      <a class="symptom-pill" href="/audio">Open car noise identifier</a>
+      <a class="symptom-pill ml-2" href="/app">Open browser app</a>
+      <a class="symptom-pill ml-2" href="/research">Read research &amp; methodology</a>
+    </section>
+  </div>
 </main>
 
 <section id="research" class="py-20 px-6 border-t border-white/5 relative overflow-hidden">
