@@ -30,12 +30,21 @@
     {
       "source": "/audio/",
       "destination": "/audio/src/cardiag/web/static/app"
+    },
+    {
+      "source": "/is-my-car-safe-to-drive",
+      "destination": "/online-mechanic/is-my-car-safe-to-drive.html"
     }
   ],
   "redirects": [
     {
       "source": "/brake-noise",
       "destination": "/brake",
+      "permanent": true
+    },
+    {
+      "source": "/online-mechanic/is-my-car-safe-to-drive",
+      "destination": "/is-my-car-safe-to-drive",
       "permanent": true
     }
   ]
