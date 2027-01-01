@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>https://carithm.vercel.app/sitemap_v4.xml</loc>
-    <lastmod>2027-01-01</lastmod>
-  </sitemap>
+  <sitemap><loc>https://carithm.vercel.app/sitemap_v4.xml</loc><lastmod>2027-01-01</lastmod></sitemap>
+  <sitemap><loc>https://carithm.vercel.app/sitemap-guides.xml</loc><lastmod>2027-01-01</lastmod></sitemap>
+  <sitemap><loc>https://carithm.vercel.app/sitemap-blog.xml</loc><lastmod>2027-01-01</lastmod></sitemap>
+  <sitemap><loc>https://carithm.vercel.app/sitemap-research.xml</loc><lastmod>2027-01-01</lastmod></sitemap>
+  <sitemap><loc>https://carithm.vercel.app/sitemap-local.xml</loc><lastmod>2027-01-01</lastmod></sitemap>
 </sitemapindex>
