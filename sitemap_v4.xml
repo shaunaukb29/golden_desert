@@ -4,7 +4,7 @@
   
   <url>
     <loc>https://carithm.vercel.app/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://carithm.vercel.app/sound-meter</loc>
@@ -38,6 +38,15 @@
     <loc>https://carithm.vercel.app/audio</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
+<url>
+    <loc>https://carithm.vercel.app/brake</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+<url>
+    <loc>https://carithm.vercel.app/is-my-car-safe-to-drive</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+
 <url>
     <loc>https://carithm.vercel.app/blog</loc>
     <lastmod>2026-07-11</lastmod>
