@@ -13,15 +13,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>The Engine Noise Spectrum: Diagnosing Ticking, Knocking & Whining by Frequency | Carithm</title>
-    <meta name="description" content="A field-level engineering breakdown of how to diagnose engine ticking, rod knock, belt whine, and mechanical failure using acoustic frequency analysis, Hz math, and AI sound models.">
+    <title>Engine Noise Frequencies: RPM &amp; Engine Orders | Carithm</title>
+    <meta name="description" content="Understand crankshaft, camshaft and firing-event rates, how engine orders relate to RPM, and why a sound-frequency peak alone cannot confirm a mechanical fault.">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <link rel="canonical" href="https://carithm.vercel.app/research/acoustic">
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="article">
-    <meta property="og:title" content="The Engine Noise Spectrum: Diagnosing Ticking, Knocking & Whining by Frequency">
-    <meta property="og:description" content="Stop guessing what that car noise is. Learn how acoustic AI maps exact frequencies to specific mechanical failures.">
+    <meta property="og:title" content="Engine Noise Frequencies: RPM &amp; Engine Orders">
+    <meta property="og:description" content="Learn how crankshaft and camshaft speed relate to engine orders, firing-event rates and the limits of interpreting sound-frequency peaks.">
     <meta property="og:url" content="https://carithm.vercel.app/research/acoustic">
     <meta property="og:image" content="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1200&auto=format&fit=crop">
 
@@ -683,22 +683,22 @@
 
     <div class="eyebrow">Field Notes — Acoustic Diagnostics</div>
 
-    <h1>The Engine Noise Spectrum: Diagnosing Ticking, Knocking &amp; Whining by Frequency</h1>
+    <h1>Engine Noise Frequencies: What RPM and Sound Patterns Can Tell You</h1>
 
     <p style="font-size: 1.28rem; color: #ffffff; font-weight: 400; line-height: 1.6;">
-        Human ears are bad at diagnosing engines. What sounds like a vague "clicky tap" to a driver might be a harmless fuel injector pulse — or the opening notes of a rod bearing failure. The fix isn't a better ear. It's math: every noise a healthy or failing engine makes traces back to a rotating part and a frequency in Hz. Here's how to read that spectrum.
+        Engine speed provides useful reference rates for interpreting vibration and sound, but a frequency peak is not a component label. This guide explains crankshaft and camshaft rotation, the combined firing-event rate in a four-cylinder four-stroke engine, and the limits of using those figures to investigate ticking, knocking and whine.
     </p>
 
     <div class="metadata">
         <span>AUTHOR: <strong>Shaunauk Basu</strong></span>
         <span>READ TIME: <strong>14 MIN</strong></span>
         <span>TOPIC: <strong>Acoustic Diagnostics &amp; Telemetry</strong></span>
-        <span>UPDATED: <strong>July 2026</strong></span>
+        <span>UPDATED: <strong>January 2027</strong></span>
     </div>
 
     <div class="hero-wave">
         <svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="waveTitle">
-            <title id="waveTitle">Stylized waveform showing three annotated engine frequencies: 8.33 Hz camshaft, 16.66 Hz crankshaft, and 33.33 Hz firing pulse</title>
+            <title id="waveTitle">Illustrative reference rates at 1,000 crankshaft RPM for a conventional four-cylinder four-stroke engine: 8.33 Hz camshaft rotation, 16.67 Hz crankshaft rotation and 33.33 combined firing events per second. This is not a measured audio spectrum.</title>
             <defs>
                 <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
                     <feGaussianBlur stdDeviation="2.6" result="blur"/>
@@ -721,8 +721,7 @@
                 <line x1="610" y1="20" x2="610" y2="230" stroke-dasharray="3 5"/>
             </g>
 
-            <polyline points="0.0,131.2 1.8,132.6 3.6,132.1 5.4,133.3 7.3,133.5 9.1,129.7 10.9,126.0 12.7,126.7 14.5,128.6 16.3,128.4 18.1,128.9 20.0,132.3 21.8,134.1 23.6,132.3 25.4,131.0 27.2,131.4 29.0,129.5 30.8,125.1 32.6,124.5 34.5,128.5 36.3,131.9 38.1,132.8 39.9,134.0 41.7,134.2 43.5,130.4 45.3,126.2 47.2,127.0 49.0,130.1 50.8,129.8 52.6,127.5 54.4,128.2 56.2,130.8 58.0,132.3 59.9,134.0 61.7,135.8 63.5,132.7 65.3,124.5 67.1,120.0 68.9,124.6 70.7,132.2 72.6,136.1 74.4,135.9 76.2,132.8 78.0,127.3 79.8,124.2 81.6,128.7 83.4,135.7 85.3,134.9 87.1,126.4 88.9,120.6 90.7,123.2 92.5,131.3 94.3,139.7 96.1,143.3 97.9,136.5 99.8,121.7 101.6,113.1 103.4,120.3 105.2,135.2 107.0,142.7 108.8,138.5 110.6,128.4 112.5,120.2 114.3,120.9 116.1,132.5 117.9,144.4 119.7,141.8 121.5,124.8 123.3,111.3 125.2,114.7 127.0,130.8 128.8,146.2 130.6,150.1 132.4,138.4 134.2,118.3 136.0,108.1 137.9,118.7 139.7,139.0 141.5,147.7 143.3,138.5 145.1,122.9 146.9,114.9 148.7,120.6 150.5,136.8 152.4,149.7 154.2,144.5 156.0,123.4 157.8,107.2 159.6,111.9 161.4,131.3 163.2,147.5 165.1,149.4 166.9,136.9 168.7,119.2 170.5,111.4 172.3,121.7 174.1,139.3 175.9,144.9 177.8,134.1 179.6,120.5 181.4,117.0 183.2,124.9 185.0,138.1 186.8,146.7 188.6,141.2 190.5,124.2 192.3,112.0 194.1,116.3 195.9,130.9 197.7,141.3 199.5,141.6 201.3,134.4 203.2,125.0 205.0,120.9 206.8,126.7 208.6,135.7 210.4,136.7 212.2,129.0 214.0,122.4 215.8,123.2 217.7,129.0 219.5,136.1 221.3,140.3 223.1,136.6 224.9,126.8 226.7,120.5 228.5,123.0 230.4,128.9 232.2,132.5 234.0,134.1 235.8,133.5 237.6,130.0 239.4,128.0 241.2,131.1 243.1,133.6 244.9,129.8 246.7,125.4 248.5,126.2 250.3,128.1 252.1,128.3 253.9,132.2 255.8,138.1 257.6,135.6 259.4,127.1 261.2,125.8 263.0,130.1 264.8,127.9 266.6,123.8 268.4,129.5 270.3,136.4 272.1,131.5 273.9,126.6 275.7,134.2 277.5,138.3 279.3,126.7 281.1,120.0 283.0,130.1 284.8,134.2 286.6,123.5 288.4,124.2 290.2,140.6 292.0,140.9 293.8,123.4 295.7,123.6 297.5,139.2 299.3,132.9 301.1,114.1 302.9,122.9 304.7,143.8 306.5,134.7 308.4,117.0 310.2,132.1 312.0,150.0 313.8,129.6 315.6,109.6 317.4,130.2 319.2,146.1 321.1,121.5 322.9,109.6 324.7,141.1 326.5,153.4 328.3,121.0 330.1,112.5 331.9,145.8 333.7,146.9 335.6,107.9 337.4,109.4 339.2,149.7 341.0,145.1 342.8,107.2 344.6,120.6 346.4,160.7 348.3,141.8 350.1,100.5 351.9,121.6 353.7,157.9 355.5,129.2 357.3,95.7 359.1,131.6 361.0,165.1 362.8,127.8 364.6,100.4 366.4,141.7 368.2,161.9 370.0,113.8 371.8,95.9 373.7,144.6 375.5,156.9 377.3,108.9 379.1,106.2 380.9,158.2 382.7,156.3 384.5,104.2 386.3,109.9 388.2,157.3 390.0,142.3 391.8,95.6 393.6,116.6 395.4,162.9 397.2,140.2 399.0,100.8 400.9,129.5 402.7,163.8 404.5,128.8 406.3,96.0 408.1,130.8 409.9,157.0 411.7,120.9 413.6,102.7 415.4,143.5 417.2,159.2 419.0,119.5 420.8,108.2 422.6,144.7 424.4,147.4 426.3,109.2 428.1,109.9 429.9,147.3 431.7,145.1 433.5,113.7 435.3,122.4 437.1,152.1 438.9,139.2 440.8,109.9 442.6,121.7 444.4,144.9 446.2,130.2 448.0,111.6 449.8,130.5 451.6,149.2 453.5,132.3 455.3,117.9 457.1,133.5 458.9,142.0 460.7,123.0 462.5,114.9 464.3,132.3 466.2,139.4 468.0,125.9 469.8,124.4 471.6,139.6 473.4,139.4 475.2,124.8 477.0,122.5 478.9,133.2 480.7,130.8 482.5,121.9 484.3,126.1 486.1,137.0 487.9,136.0 489.7,127.8 491.6,131.5 493.4,133.9 495.2,130.4 497.0,121.6 498.8,127.0 500.6,130.5 502.4,130.3 504.2,129.1 506.1,132.2 507.9,137.7 509.7,129.6 511.5,131.1 513.3,124.6 515.1,132.2 516.9,123.2 518.8,128.9 520.6,128.7 522.4,133.2 524.2,135.5 526.0,127.9 527.8,138.3 529.6,123.0 531.5,137.2 533.3,116.0 535.1,135.5 536.9,121.9 538.7,134.9 540.5,130.4 542.3,129.5 544.2,142.7 546.0,119.2 547.8,145.3 549.6,108.1 551.4,148.1 553.2,107.6 555.0,143.3 556.8,119.4 558.7,137.6 560.5,137.7 562.3,118.8 564.1,153.2 565.9,102.3 567.7,160.6 569.5,89.9 571.4,161.3 573.2,100.6 575.0,151.1 576.8,121.2 578.6,131.6 580.4,150.2 582.2,102.0 584.1,167.4 585.9,81.7 587.7,177.5 589.5,77.3 591.3,170.2 593.1,100.1 594.9,151.5 596.8,130.3 598.6,117.4 600.4,163.3 602.2,85.6 604.0,178.9 605.8,68.7 607.6,185.1 609.5,78.9 611.3,168.6 613.1,108.6 614.9,142.4 616.7,142.5 618.5,103.3 620.3,169.0 622.1,79.3 624.0,179.8 625.8,72.6 627.6,177.9 629.4,94.2 631.2,157.6 633.0,121.4 634.8,129.8 636.7,149.4 638.5,98.4 640.3,163.1 642.1,86.7 643.9,169.2 645.7,90.6 647.5,161.4 649.4,113.2 651.2,144.7 653.0,130.6 654.8,121.2 656.6,146.9 658.4,104.3 660.2,150.5 662.1,102.0 663.9,154.7 665.7,111.7 667.5,146.0 669.3,125.9 671.1,135.7 672.9,133.1 674.7,119.0 676.6,138.8 678.4,114.9 680.2,139.9 682.0,116.6 683.8,143.3 685.6,126.5 687.4,136.8 689.3,129.6 691.1,130.6 692.9,131.5 694.7,120.8 696.5,131.6 698.3,124.0 700.1,135.3 702.0,126.3 703.8,136.6 705.6,132.7 707.4,132.8 709.2,128.4 711.0,127.3 712.8,129.5 714.7,124.5 716.5,128.6 718.3,129.2 720.1,135.0 721.9,131.4 723.7,132.8 725.5,132.4 727.4,130.8 729.2,126.7 731.0,125.3 732.8,128.5 734.6,128.6 736.4,129.6 738.2,131.4 740.0,135.2 741.9,133.3 743.7,130.2 745.5,129.1 747.3,128.9 749.1,126.7 750.9,125.3 752.7,128.8 754.6,132.1 756.4,132.4 758.2,132.0 760.0,133.6"
-                fill="none" stroke="var(--accent)" stroke-width="2" filter="url(#glow)" stroke-linejoin="round"/>
+            <path d="M 24,130 H 736" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
 
             <!-- markers -->
             <g font-family="var(--mono)" font-size="12">
@@ -732,124 +731,133 @@
 
                 <circle cx="380" cy="20" r="3" fill="var(--accent-2)"/>
                 <text x="380" y="245" fill="var(--text-muted)" text-anchor="middle">CRANKSHAFT</text>
-                <text x="380" y="260" fill="var(--accent-2)" text-anchor="middle" font-weight="600">16.66 Hz</text>
+                <text x="380" y="260" fill="var(--accent-2)" text-anchor="middle" font-weight="600">16.67 Hz</text>
 
                 <circle cx="610" cy="20" r="3" fill="var(--accent-2)"/>
-                <text x="610" y="245" fill="var(--text-muted)" text-anchor="middle">FIRING PULSE</text>
-                <text x="610" y="260" fill="var(--accent-2)" text-anchor="middle" font-weight="600">33.33 Hz</text>
+                <text x="610" y="245" fill="var(--text-muted)" text-anchor="middle">4-CYL FIRING EVENTS</text>
+                <text x="610" y="260" fill="var(--accent-2)" text-anchor="middle" font-weight="600">33.33 / sec</text>
             </g>
         </svg>
     </div>
     <div class="hero-caption">
-        <span>FIG 1.0 — Stylized trace, 4-cyl engine at 1,000 RPM idle</span>
-        <span>SOURCE: CARITHM ACOUSTIC MODEL</span>
+        <span>FIG 1.0 — Calculated reference rates for a conventional four-cylinder, four-stroke engine at 1,000 crankshaft RPM.</span>
+        <span>These labels are kinematic calculations, not peaks measured from an audio recording.</span>
     </div>
 
     <div class="tldr-box reveal">
         <div class="eyebrow-mini">TL;DR</div>
         <ul>
-            <li>Every rotating part in the engine has a frequency in Hz: RPM ÷ 60, halved again for anything that turns at half crank speed.</li>
-            <li>A tick that pulses at <strong>half</strong> that frequency is the valvetrain — usually a moderate issue.</li>
-            <li>A knock locked <strong>1:1</strong> with that frequency is a rod bearing — stop driving and get it inspected.</li>
-            <li>A continuous whine that shifts with the steering wheel or an electrical load is a belt or accessory bearing, not a discrete mechanical strike.</li>
+            <li>Crankshaft rotation rate in hertz is engine RPM divided by 60; a conventional four-stroke camshaft rotates at half crankshaft speed.</li>
+            <li>In an evenly firing four-cylinder, four-stroke engine, the combined firing-event rate averages two events per crankshaft revolution.</li>
+            <li>These are reference rates and engine orders, not unique acoustic signatures for lifter, bearing or injector faults.</li>
+            <li>Sound interpretation also depends on engine design, load, speed, measurement position, harmonics and structural resonance.</li>
         </ul>
     </div>
 
     <nav class="toc-box reveal" aria-label="Table of contents">
         <div class="eyebrow-mini">Jump to a section</div>
         <ol class="toc-list">
-            <li><a href="#diagnosis-crisis"><span class="num">01</span>The Diagnosis Crisis</a></li>
-            <li><a href="#math-of-frequencies"><span class="num">02</span>The Math of Engine Frequencies</a></li>
-            <li><a href="#frequency-map"><span class="num">03</span>The Core Frequency Map</a></li>
-            <li><a href="#lifter-tick"><span class="num">04</span>Valvetrain / Lifter Tick</a></li>
-            <li><a href="#rod-knock"><span class="num">05</span>Rod Knock</a></li>
-            <li><a href="#accessory-whine"><span class="num">06</span>Accessory Whine</a></li>
-            <li><a href="#quick-reference"><span class="num">07</span>RPM to Hz Reference</a></li>
-            <li><a href="#acoustic-ai"><span class="num">08</span>How the Acoustic AI Works</a></li>
+            <li><a href="#diagnosis-crisis"><span class="num">01</span>Why Frequency Is a Clue</a></li>
+            <li><a href="#math-of-frequencies"><span class="num">02</span>Engine Reference Rates</a></li>
+            <li><a href="#frequency-map"><span class="num">03</span>Reference Rates vs Fault Signatures</a></li>
+            <li><a href="#lifter-tick"><span class="num">04</span>Valvetrain Noise</a></li>
+            <li><a href="#rod-knock"><span class="num">05</span>Possible Bottom-End Knock</a></li>
+            <li><a href="#accessory-whine"><span class="num">06</span>Accessory-Drive Whine</a></li>
+            <li><a href="#quick-reference"><span class="num">07</span>RPM Reference Table</a></li>
+            <li><a href="#acoustic-ai"><span class="num">08</span>Audio Analysis and Triage</a></li>
             <li><a href="#faq"><span class="num">09</span>FAQ</a></li>
         </ol>
     </nav>
 
-    <h2 id="diagnosis-crisis" class="reveal">The Diagnosis Crisis: Why Mechanics Guess</h2>
+    <h2 id="diagnosis-crisis" class="reveal">Why Frequency Is a Clue, Not a Verdict</h2>
     <p>
-        For decades, mechanics have relied on a screwdriver pressed to the ear, or a stethoscope at best, to isolate engine noises. Drivers fare worse — they show up describing a <em>squeak</em>, a <em>rattle</em>, or a <em>groan</em>, and the repair shop has to reverse-engineer a diagnosis from a word choice. That subjective communication loop is exactly why exploratory teardowns are so common, and so expensive.
+        Engine noise is produced by several interacting systems: combustion and gas exchange, rotating and reciprocating parts, accessory drives, exhaust flow, mounts and surrounding body structures. A sound recorded outside the engine is the result of those sources travelling through mechanical and acoustic paths before reaching the microphone. The loudest peak in a recording therefore does not automatically identify the part that generated it.
     </p>
     <p>
-        Objective acoustic forensics fixes this by removing the ear from the loop entirely. Measure the sound wave, isolate its frequency content in Hz, and match that frequency to a rotating or reciprocating part, and a mechanical diagnosis follows without a single bolt being turned.
+        Frequency analysis is useful for describing repeating activity. In order analysis, a component is expressed as a multiple or fraction of a rotating reference speed. That can help an engineer compare a signal as engine speed changes, but interpretation still depends on a reliable speed reference, operating condition, measurement location and the machine being studied. A frequency match by itself is not a mechanical diagnosis.
     </p>
 
-    <h2 id="math-of-frequencies" class="reveal">The Mathematics of Engine Frequencies</h2>
+    <h2 id="math-of-frequencies" class="reveal">The Mathematics of Engine Reference Rates</h2>
     <p>
-        Every moving part inside an internal combustion engine produces a sound tied directly to how fast it spins. Once you know the engine's RPM, the frequency of any healthy — or failing — component is just arithmetic.
+        Rotational frequency is calculated by converting revolutions per minute into revolutions per second. For the crankshaft, divide RPM by 60. In a conventional four-stroke engine, the camshaft completes one revolution for every two crankshaft revolutions, so its rotational rate is half the crankshaft rate.
     </p>
     <p>
-        Take a standard 4-cylinder engine idling at <strong>1,000 RPM</strong> (revolutions per minute):
+        In a conventional four-cylinder, four-stroke engine, each cylinder has one firing event during a 720-degree crankshaft cycle. Across four evenly phased cylinders, that is four firing events over two crankshaft revolutions: an average of two combined firing events per crankshaft revolution.
     </p>
     <ul>
-        <li><strong>Crankshaft frequency:</strong> 1,000 RPM ÷ 60 seconds = <strong>16.66 Hz</strong>.</li>
-        <li><strong>Camshaft frequency:</strong> the valvetrain turns at half crank speed, so it lands at <strong>8.33 Hz</strong>.</li>
-        <li><strong>Firing frequency:</strong> each cylinder fires once every two revolutions; combined across four cylinders that works out to <strong>33.33 Hz</strong>.</li>
+        <li><strong>Crankshaft rotation:</strong> 1,000 RPM ÷ 60 = <strong>16.67 revolutions per second (Hz)</strong>.</li>
+        <li><strong>Camshaft rotation:</strong> half the crankshaft rate = <strong>8.33 revolutions per second (Hz)</strong>.</li>
+        <li><strong>Combined firing-event rate:</strong> 2 × crankshaft rate = <strong>33.33 events per second</strong> for this four-cylinder, four-stroke example.</li>
     </ul>
+    <p>
+        The last value is an average event rate for the stated engine configuration. It is not a claim that a microphone will record one clean 33.33 Hz tone. Combustion forces, engine balance, accessories, structural response and other sources can contribute energy at several orders and harmonics.
+    </p>
 
-    <p class="code-label">rpm_to_hz.py</p>
-<pre><code>def rpm_to_hz(rpm, half_speed=False):
-    # Every rotating part in the engine has a frequency in Hz.
-    # A camshaft just turns at half the crankshaft's speed.
-    crank_hz = rpm / 60
-    return crank_hz / 2 if half_speed else crank_hz
+    <p class="code-label">reference_rates.py — illustrative calculation</p>
+<pre><code>def four_cylinder_four_stroke_reference_rates(rpm):
+    crankshaft_hz = rpm / 60.0
+    camshaft_hz = crankshaft_hz / 2.0
+    combined_firing_events_hz = crankshaft_hz * 2.0
 
-# A 4-cylinder engine idling at 1000 RPM
-print(rpm_to_hz(1000))               # 16.66 Hz -> crankshaft
-print(rpm_to_hz(1000, half_speed=True))  # 8.33 Hz  -> camshaft
+    return {
+        "crankshaft_rotation_hz": crankshaft_hz,
+        "camshaft_rotation_hz": camshaft_hz,
+        "combined_firing_events_per_second": combined_firing_events_hz,
+    }
+
+rates = four_cylinder_four_stroke_reference_rates(1000)
+# 16.67 crankshaft revolutions/s
+#  8.33 camshaft revolutions/s
+# 33.33 combined firing events/s
 </code></pre>
 
     <blockquote>
-        <p>If an anomaly shows up at 8.33 Hz during a 1,000 RPM idle, the math points straight to the upper valvetrain. If it shows up at 16.66 Hz, it's the lower reciprocating assembly — the crank and its bearings.</p>
+        <p>At 1,000 RPM, these calculations establish useful reference rates. They do not mean that a measured peak at 8.33 Hz identifies a lifter, or that a peak at 16.67 Hz identifies a rod bearing. A measured signal has to be interpreted against engine speed, operating conditions, measurement position and other possible sources.</p>
     </blockquote>
 
-    <h2 id="frequency-map" class="reveal">The Core Frequency Map</h2>
+    <h2 id="frequency-map" class="reveal">Reference Rates Are Not Fault Signatures</h2>
     <p>
-        Not all ticking is bad, and not all whining is expensive. Comparing a sound's frequency and cadence against engine RPM lets you sort a noise into one of four wear zones before you ever open the hood.
+        The table separates calculated engine reference rates from possible sound sources. A matching number can help frame a question for further investigation; it cannot, on its own, identify a worn or failed component.
     </p>
 
     <table class="data-table reveal">
         <tr>
-            <th>Sound profile</th>
-            <th>Acoustic signature</th>
-            <th>Mechanical cause</th>
-            <th>Severity</th>
+            <th>Reference</th>
+            <th>Calculation / order</th>
+            <th>What it describes</th>
+            <th>What it does not prove</th>
         </tr>
         <tr>
-            <td><strong>Fuel injector pulse</strong></td>
-            <td class="mono">10–15 Hz, light ticking</td>
-            <td>Normal solenoid operation firing fuel into the cylinders.</td>
-            <td><span class="tag normal">Normal</span></td>
+            <td><strong>Crankshaft rotation</strong></td>
+            <td class="mono">1 × crank speed; 16.67 Hz at 1,000 RPM</td>
+            <td>One crankshaft revolution per rotation cycle.</td>
+            <td>A peak at 1× does not identify a rod bearing or any single component.</td>
         </tr>
         <tr>
-            <td><strong>Valvetrain / lifter tick</strong></td>
-            <td class="mono">½ × crank Hz, sharp tap</td>
-            <td>Low oil pressure or excess clearance in the cylinder head.</td>
-            <td><span class="tag moderate">Moderate</span></td>
+            <td><strong>Camshaft rotation</strong></td>
+            <td class="mono">0.5 × crank speed; 8.33 Hz at 1,000 RPM</td>
+            <td>Camshaft speed in a conventional four-stroke engine.</td>
+            <td>A peak at 0.5× does not uniquely identify a lifter or valvetrain fault.</td>
         </tr>
         <tr>
-            <td><strong>Accessory belt / bearing whine</strong></td>
-            <td class="mono">Non-integer × crank Hz, continuous tone</td>
-            <td>Worn belt, glazed pulley, or a failing accessory bearing.</td>
-            <td><span class="tag moderate">Moderate</span></td>
+            <td><strong>Four-cylinder firing events</strong></td>
+            <td class="mono">2 × crank speed; 33.33 events/s at 1,000 RPM</td>
+            <td>Average combined firing-event rate for an evenly firing four-cylinder, four-stroke engine.</td>
+            <td>It is not a universal injector-pulse rate or a guaranteed dominant acoustic peak.</td>
         </tr>
         <tr>
-            <td><strong>Rod knock</strong></td>
-            <td class="mono">1 × crank Hz, deep hammering</td>
-            <td>Spun bearing — metal-on-metal contact at the crankshaft.</td>
-            <td><span class="tag severe">Catastrophic</span></td>
+            <td><strong>Accessory drive</strong></td>
+            <td class="mono">Depends on pulley ratio and operating speed</td>
+            <td>Accessory rotational speed can differ from crankshaft speed.</td>
+            <td>A rising whine does not by itself distinguish a belt, pulley, bearing or driven accessory.</td>
         </tr>
     </table>
 
-    <p>Before reaching for a wrench — or a mic — most of that table collapses into one question: where in the engine is the sound actually loudest?</p>
+    <p>Location and operating conditions help organize an inspection, but sound transmission through the engine, mounts and body can make the apparent loudest location misleading.</p>
 
     <div class="diagram-card reveal">
         <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flowTitle">
-            <title id="flowTitle">Decision flowchart: locate where the noise is loudest, then match it to a diagnosis</title>
+            <title id="flowTitle">Inspection prompts based on where and when an engine noise is heard; these prompts do not identify a failed component.</title>
             <defs>
                 <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M0,0 L10,5 L0,10 z" fill="var(--text-muted)"/>
@@ -872,93 +880,88 @@ print(rpm_to_hz(1000, half_speed=True))  # 8.33 Hz  -> camshaft
 
             <!-- root question -->
             <rect x="210" y="20" width="280" height="60" rx="10" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.5"/>
-            <text x="350" y="55" text-anchor="middle" fill="var(--text-main)" font-family="var(--mono)" font-size="15" font-weight="600">Where is the noise loudest?</text>
+            <text x="350" y="55" text-anchor="middle" fill="var(--text-main)" font-family="var(--mono)" font-size="15" font-weight="600">Where and when is it heard?</text>
 
             <!-- zone boxes -->
             <g font-family="var(--mono)">
                 <rect x="10" y="150" width="200" height="70" rx="10" fill="var(--surface-elevated)" stroke="var(--border)"/>
-                <text x="110" y="180" text-anchor="middle" fill="var(--text-main)" font-size="13.5">Top of engine</text>
-                <text x="110" y="200" text-anchor="middle" fill="var(--text-muted)" font-size="12">(valve cover)</text>
+                <text x="110" y="180" text-anchor="middle" fill="var(--text-main)" font-size="13.5">Upper engine</text>
+                <text x="110" y="200" text-anchor="middle" fill="var(--text-muted)" font-size="12">(valve-cover area)</text>
 
                 <rect x="250" y="150" width="200" height="70" rx="10" fill="var(--surface-elevated)" stroke="var(--border)"/>
-                <text x="350" y="180" text-anchor="middle" fill="var(--text-main)" font-size="13.5">Front of engine</text>
-                <text x="350" y="200" text-anchor="middle" fill="var(--text-muted)" font-size="12">(belt area)</text>
+                <text x="350" y="180" text-anchor="middle" fill="var(--text-main)" font-size="13.5">Accessory drive</text>
+                <text x="350" y="200" text-anchor="middle" fill="var(--text-muted)" font-size="12">(belt / pulley area)</text>
 
                 <rect x="490" y="150" width="200" height="70" rx="10" fill="var(--surface-elevated)" stroke="var(--border)"/>
-                <text x="590" y="180" text-anchor="middle" fill="var(--text-main)" font-size="13.5">Bottom of engine</text>
-                <text x="590" y="200" text-anchor="middle" fill="var(--text-muted)" font-size="12">(oil pan)</text>
+                <text x="590" y="180" text-anchor="middle" fill="var(--text-main)" font-size="13.5">Lower engine</text>
+                <text x="590" y="200" text-anchor="middle" fill="var(--text-muted)" font-size="12">(block / sump area)</text>
             </g>
 
             <!-- outcome boxes -->
             <g font-family="var(--mono)">
                 <rect x="10" y="280" width="200" height="86" rx="10" fill="var(--surface-elevated)" stroke="var(--accent-2)" stroke-width="2"/>
-                <text x="110" y="308" text-anchor="middle" fill="var(--text-main)" font-size="14" font-weight="600">Lifter tick</text>
-                <text x="110" y="328" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">pulses at ½ RPM</text>
-                <text x="110" y="352" text-anchor="middle" fill="var(--accent-2)" font-size="11" letter-spacing="1">MODERATE</text>
+                <text x="110" y="308" text-anchor="middle" fill="var(--text-main)" font-size="13" font-weight="600">Check valve gear</text>
+                <text x="110" y="328" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">oil / service history</text>
+                <text x="110" y="352" text-anchor="middle" fill="var(--accent-2)" font-size="10" letter-spacing="1">INSPECTION PROMPT</text>
 
                 <rect x="250" y="280" width="200" height="86" rx="10" fill="var(--surface-elevated)" stroke="var(--accent-2)" stroke-width="2"/>
-                <text x="350" y="308" text-anchor="middle" fill="var(--text-main)" font-size="14" font-weight="600">Belt whine</text>
-                <text x="350" y="328" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">continuous tone</text>
-                <text x="350" y="352" text-anchor="middle" fill="var(--accent-2)" font-size="11" letter-spacing="1">MODERATE</text>
+                <text x="350" y="308" text-anchor="middle" fill="var(--text-main)" font-size="13" font-weight="600">Check drive system</text>
+                <text x="350" y="328" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">belt / pulley / load</text>
+                <text x="350" y="352" text-anchor="middle" fill="var(--accent-2)" font-size="10" letter-spacing="1">INSPECTION PROMPT</text>
 
                 <rect x="490" y="280" width="200" height="86" rx="10" fill="var(--surface-elevated)" stroke="var(--danger)" stroke-width="2"/>
-                <text x="590" y="308" text-anchor="middle" fill="var(--text-main)" font-size="14" font-weight="600">Rod knock</text>
-                <text x="590" y="328" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">locked 1:1 with RPM</text>
-                <text x="590" y="352" text-anchor="middle" fill="var(--danger)" font-size="11" letter-spacing="1">STOP DRIVING</text>
+                <text x="590" y="308" text-anchor="middle" fill="var(--text-main)" font-size="13" font-weight="600">Assess urgent knock</text>
+                <text x="590" y="328" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">stop if new / deep</text>
+                <text x="590" y="352" text-anchor="middle" fill="var(--danger)" font-size="10" letter-spacing="1">PROFESSIONAL CHECK</text>
             </g>
         </svg>
     </div>
-    <div class="diagram-caption">FIG 1.5 — A 30-second self-diagnosis, before you ever open the hood.</div>
+    <div class="diagram-caption">FIG 1.5 — Inspection prompts only: location and operating conditions help guide further checks but do not identify a failed part.</div>
 
     <!-- CONSUMER WIDGET -->
     <div class="widget-card reveal">
-        <h3>Hear a weird noise? Stop guessing.</h3>
-        <p>Don't wait for a breakdown to find out what it was. Upload a 5-second clip of the ticking, knocking, or whining, and Carithm's acoustic model will map the frequency and tell you what's actually failing.</p>
+        <h3>Use a recording as one piece of context</h3>
+        <p>A short recording can help describe the sound and when it occurs, but a phone microphone cannot reliably localize every source or confirm a failed component. Record only from a safe position, never near moving belts or fans, and use the result as triage context alongside vehicle symptoms and inspection.</p>
         <a href="https://carithm.vercel.app/audio" class="btn">Launch Audio Diagnoser</a>
     </div>
 
-    <h2 id="lifter-tick" class="reveal">Diagnosing Valvetrain Noise (Lifter Tick)</h2>
+    <h2 id="lifter-tick" class="reveal">Investigating Valvetrain Noise and Lifter Tick</h2>
     <p>
-        Lifter tick is a light, rhythmic tapping from the very top of the engine. Hydraulic lifters rely on pressurized oil to hold precise clearance between the camshaft and the valves. When a lifter fails to "pump up" — from oil starvation, contaminated oil passages, or plain wear — a small gap opens in the valvetrain.
+        On engines fitted with hydraulic lifters, the valve train uses engine oil pressure to maintain the intended operating clearance. Wear, contamination, oil-supply problems or a sticking component can contribute to ticking or tapping. Other designs use different valve-actuation arrangements, so the exact components and expected sounds vary by engine.
     </p>
     <p>
-        Because the camshaft turns at half crank speed, <strong>a genuine lifter tick always pulses at exactly half the engine's RPM.</strong> At 2,000 RPM, a collapsed lifter taps 1,000 times a minute — not once more, not once less.
+        In a conventional four-stroke engine, the camshaft rotates at half crankshaft speed. That is a useful mechanical reference for cam-driven valve events, but it does not mean a microphone recording will contain one clean peak at half engine speed. Valve-train impacts can produce harmonics, and similar sound patterns can come from injectors, exhaust leaks, accessories or other sources. A ticking sound should be assessed with engine-specific information, oil level and warning indicators, operating conditions and inspection.
     </p>
 
-    <h2 id="rod-knock" class="reveal">Diagnosing Bottom-End Failure (Rod Knock)</h2>
+    <h2 id="rod-knock" class="reveal">Investigating a Possible Bottom-End Knock</h2>
     <p>
-        Where lifter tick is annoying, rod knock is a death sentence. It comes from deep inside the block or oil pan, caused by catastrophic wear in the connecting rod bearings — the parts that link the pistons to the crankshaft.
+        Connecting-rod bearing wear is one possible source of a deep metallic engine knock, but the sound description alone does not confirm it. Other mechanical faults can create knocks or impacts, and the sound heard at the microphone may include vibration transmitted through the block, mounts, exhaust and body.
     </p>
     <p>
-        Acoustically, rod knock is deep, heavy, and forceful. Unlike a lifter tick, it's <strong>synchronous with the crankshaft</strong> — a 1:1 match with engine RPM — and it typically grows louder and more violent under load. Severe amplitude spikes right at the crankshaft frequency are as close to a certain diagnosis as sound alone gets.
+        A component-related vibration may contain energy at crankshaft orders, including 1×, but a 1× peak is not unique to rod-bearing damage. The signal must be considered with engine speed, load, phase, location and other measurements. A new or pronounced metallic knock, especially with an oil-pressure warning, should be treated as urgent: stop the engine when safe and arrange professional inspection rather than revving the vehicle to reproduce the noise.
     </p>
 
     <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1200&auto=format&fit=crop" alt="Mechanic examining an engine block" class="article-image reveal">
-    <div class="caption">FIG 2.0 — Locating a failure means isolating the sound to either the cylinder head (valvetrain) or the block (crankshaft).</div>
+    <div class="caption">FIG 2.0 — A visual reminder of possible inspection areas; sound location is affected by vibration transmission and does not identify a failed component.</div>
 
-    <h2 id="accessory-whine" class="reveal">Diagnosing Accessory Whine (Belts &amp; Bearings)</h2>
+    <h2 id="accessory-whine" class="reveal">Investigating Accessory-Drive Whine</h2>
     <p>
-        Whine is the odd one out on this list, because it usually doesn't lock to a simple fraction of crank speed the way a tick or a knock does. Belt-driven accessories — the alternator, power steering pump, water pump, AC compressor — each spin at their own ratio, set by the size of their pulley relative to the crank pulley. An alternator pulley is often smaller than the crank pulley, so it can spin two to three times faster than the engine itself.
+        Accessories driven by belts can rotate faster or slower than the crankshaft depending on pulley diameters and drive arrangement. Their running speeds can therefore appear at different engine orders. Belt slip, pulley misalignment, bearing wear, compressor load and other conditions may produce whine, chirp or squeal; none has one universal frequency signature.
     </p>
     <p>
-        The acoustic tell isn't a discrete "tick" at all — it's a continuous, friction-driven tone that rises and falls smoothly with RPM, because it comes from a belt slipping or a bearing skating rather than a part physically striking metal. Three quick field checks narrow it down fast:
+        A technician may compare how the sound changes with engine speed, electrical demand, air-conditioning load or steering assistance, where fitted. Those changes help choose what to inspect; they do not prove which accessory has failed. Do not reach into the engine bay or approach moving belts, pulleys or cooling fans to locate a sound. Any physical inspection should be carried out with the engine off and according to the vehicle manufacturer's safety instructions.
     </p>
-    <ul>
-        <li><strong>Turn the steering wheel</strong> while the whine is present — if it changes, suspect the power steering pump.</li>
-        <li><strong>Add an electrical load</strong> (headlights, blower fan) — a whine that shifts with load points at the alternator.</li>
-        <li><strong>Watch it under cold, damp starts</strong> — a whine that appears only briefly at start-up is often just a glazed or slightly loose serpentine belt, not a bearing.</li>
-    </ul>
 
-    <h2 id="quick-reference" class="reveal">Quick Reference: RPM to Hz at Idle</h2>
+    <h2 id="quick-reference" class="reveal">Calculated Reference Rates at Common Engine Speeds</h2>
     <p>
-        Since almost every diagnosis in this article starts with "what's the crank frequency at this RPM," here's the conversion for common idle speeds on a 4-cylinder engine.
+        The following values are calculated reference rates for a conventional four-cylinder, four-stroke engine. "Firing events" is the average combined event rate, not a claim about the dominant peak in a recorded sound spectrum.
     </p>
     <table class="data-table reveal">
         <tr>
-            <th>Idle RPM</th>
-            <th>Crankshaft Hz</th>
-            <th>Camshaft Hz</th>
-            <th>Firing Hz (4-cyl)</th>
+            <th>Crankshaft RPM</th>
+            <th>Crankshaft rotations/s</th>
+            <th>Camshaft rotations/s</th>
+            <th>Combined firing events/s</th>
         </tr>
         <tr><td class="mono">700</td><td class="mono">11.67</td><td class="mono">5.83</td><td class="mono">23.33</td></tr>
         <tr><td class="mono">800</td><td class="mono">13.33</td><td class="mono">6.67</td><td class="mono">26.67</td></tr>
@@ -967,17 +970,17 @@ print(rpm_to_hz(1000, half_speed=True))  # 8.33 Hz  -> camshaft
         <tr><td class="mono">1,200</td><td class="mono">20.00</td><td class="mono">10.00</td><td class="mono">40.00</td></tr>
     </table>
 
-    <h2 id="acoustic-ai" class="reveal">The Logic Behind Acoustic AI (How It Works)</h2>
+    <h2 id="acoustic-ai" class="reveal">How Audio Analysis Can Support Triage</h2>
     <p>
-        Building a sound-matching diagnostic tool takes more than pattern-matching a waveform. It means bridging raw acoustic telemetry with deterministic vehicle data. Here's the conceptual core of how a modern AI car-diagnostic tool actually works.
+        Audio-analysis systems can summarize sound patterns and compare them with patterns represented in their training or reference data. The workflow below is illustrative: it describes common concepts, not a claim that a particular code sample is Carithm's production implementation or that a spectrogram isolates a failed component. Any model's usefulness depends on representative training data, validation against known cases and the conditions in which recordings are made.
     </p>
 
-    <h3>1. Feature extraction: turning sound into a picture</h3>
+    <h3>1. Feature extraction: describing sound over time</h3>
     <p>
-        A neural network doesn't "listen" to audio the way a person does. A library like <code>librosa</code> converts the raw sound wave into a spectrogram — a picture of frequency against time and loudness. That picture is what lets a model filter out background noise, like wind or road hum, and lock onto the mechanical frequencies underneath.
+        Some audio workflows use a spectrogram to show how signal energy is distributed across frequency and time. This can help describe changing tonal or impulsive patterns, but it does not automatically remove wind, road noise or overlapping sources, and it does not label the physical component that produced a sound. A library such as <code>librosa</code> can be used to calculate these features.
     </p>
 
-    <p class="code-label">extract_features.py</p>
+    <p class="code-label">Illustrative example only — not production source code</p>
 <pre><code>import librosa
 import numpy as np
 
@@ -992,35 +995,36 @@ def extract_engine_features(audio_path):
     return librosa.power_to_db(spectrogram, ref=np.max)
 </code></pre>
 
-    <h3>2. Fusing audio with OBD-II codes</h3>
+    <h3>2. Adding OBD-II information as context</h3>
     <p>
-        Sound alone has blind spots. A failing alternator bearing and a failing tensioner pulley can sound almost identical. To tell them apart, the acoustic probability gets combined with a physical diagnostic trouble code from the car's OBD-II port.
+        Diagnostic trouble codes describe conditions detected by vehicle control systems; they do not ordinarily identify every failed component. For example, <code>P0562</code> indicates a low system-voltage condition. Possible causes can include a weak battery, poor connections, charging-system faults, wiring problems or drive-system issues. It is not, by itself, evidence of an alternator-bearing failure.
     </p>
     <p>
-        If the model flags the "accessory zone" as noisy, and the driver also has a <code>P0562</code> (system voltage low) code, the two independent signals together point to a high-confidence diagnosis: a failing alternator.
+        A sound description and an OBD-II code can be useful together because they provide different kinds of context. They should be treated as clues to verify with the manufacturer's diagnostic procedure and appropriate electrical or mechanical tests, not combined into an automatic component verdict.
     </p>
 
-    <p class="code-label">fuse_diagnosis.py</p>
-<pre><code>def diagnose(audio_findings, trouble_codes):
-    # Was the noise coming from the belt / pulley area?
-    belt_area_score = audio_findings.get("accessory_zone", 0)
+    <p class="code-label">Illustrative triage logic — not production source code</p>
+<pre><code>def triage(audio_findings, trouble_codes):
+    accessory_sound = audio_findings.get("possible_accessory_noise", False)
 
-    if belt_area_score > 0.85 and "P0562" in trouble_codes:
-        # Low voltage + a noisy accessory zone = likely alternator
-        return "Alternator bearing failure (high confidence)"
+    if accessory_sound and "P0562" in trouble_codes:
+        return (
+            "Investigate the charging system and accessory drive; "
+            "verify with electrical measurements and inspection."
+        )
 
-    return "Needs more listening — isolate the noise zone first"
+    return "Gather operating context and continue diagnosis."
 </code></pre>
 
-    <h3>3. Dynamic follow-up</h3>
+    <h3>3. Gathering operating context</h3>
     <p>
-        By keeping session state, the tool can ask the driver simple follow-up questions — "is the check engine light flashing?" — and fold each answer back into the confidence score without re-running the heavy audio model. That's the same logical flowchart a good mechanic runs in their head, just made explicit.
+        Useful follow-up details include whether the sound occurs at cold start or warm idle, whether it changes with engine speed or vehicle speed, whether it appears under load, and whether warning lights are present. These details help organize the next checks, but they do not independently validate a fault or replace the vehicle manufacturer's diagnostic procedure.
     </p>
 
     <!-- BUSINESS/WORKSHOP WIDGET -->
     <div class="widget-card business reveal">
         <h3>Get matched with a local workshop <span class="tag moderate" style="margin-left:8px; vertical-align:middle;">In testing</span></h3>
-        <p>Once your report flags what's wrong, we recommend a local workshop that actually handles that repair — no separate search required. We're onboarding garages for this right now: if you run one and want to be the workshop drivers get pointed to, email us your name and location and we'll get you set up.</p>
+        <p>We're exploring a workshop-matching service for drivers who want help finding a garage for a particular repair. This feature is still in testing and is not yet a live recommendation service. If you run a workshop and would like to discuss a possible listing, contact us with your workshop name and location.</p>
         <div class="btn-group">
             <a href="mailto:carithmai29@gmail.com?subject=Workshop%20Partner%20Interest&body=Workshop%20name%3A%0ALocation%3A%0AContact%20details%3A%0A" class="btn btn-amber">Register Your Workshop</a>
             <a href="https://carithm.vercel.app" class="btn btn-outline">Find a Workshop</a>
@@ -1031,30 +1035,42 @@ def extract_engine_features(audio_path):
 
     <div class="faq-item">
         <h3>What's the actual difference between a tick and a knock?</h3>
-        <p>Frequency and depth. A tick is a light, high-pitched sound from the top of the engine, usually at half crank speed (the camshaft). A knock is deep, heavy, and locked 1:1 to crank speed — it's coming from the reciprocating assembly at the bottom of the engine, which is the more serious location.</p>
+        <p>"Tick" and "knock" are descriptions, not standardized diagnoses. A tick is often perceived as a lighter, sharper sound and a knock as a heavier impact, but pitch, location and repetition do not uniquely identify a component. Note when each sound occurs and have concerning or persistent noises inspected.</p>
     </div>
     <div class="faq-item">
-        <h3>Can I diagnose engine noise without expensive tools?</h3>
-        <p>Yes, to a point. A phone voice memo and a tachometer reading (or the dashboard RPM gauge) are enough to compare a noise's cadence against the crank and camshaft frequencies from the table above. What you can't easily do by ear is separate two mechanically different sounds that happen to land at a similar pitch — that's where a frequency-based model helps.</p>
+        <h3>Can I investigate engine noise without expensive tools?</h3>
+        <p>You can record a sound from a safe position and note whether it occurs at cold start, idle, acceleration or a particular road speed. A dashboard RPM reading adds useful context. A phone recording is not a calibrated vibration measurement, and matching its pitch to a calculated crank or camshaft rate does not identify the failed part. Do not place a phone or your hands near moving engine components.</p>
     </div>
     <div class="faq-item">
-        <h3>Is it safe to keep driving with a ticking noise?</h3>
-        <p>A light valvetrain tick usually isn't an emergency, but it should be checked soon, since low oil pressure can escalate. A deep knock that's synchronous with engine RPM is a different situation — treat it as a reason to stop driving and have the vehicle inspected before the bearing damage spreads.</p>
+        <h3>Is it safe to keep driving with a ticking or knocking noise?</h3>
+        <p>There is no reliable rule based only on the word used to describe a noise. If the oil-pressure warning is on, the engine is overheating, a new loud metallic knock appears, or the vehicle loses power, stop in a safe place, switch the engine off when safe and arrange professional assistance. For other persistent or worsening noises, consult the vehicle manufacturer guidance and have the cause checked promptly.</p>
     </div>
     <div class="faq-item">
         <h3>How accurate is AI acoustic diagnosis compared to a mechanic?</h3>
-        <p>It's best treated as a triage step, not a replacement. The model is very good at narrowing a noise down to a frequency zone and a short list of likely causes, especially when combined with OBD-II codes. Confirming the exact part and the repair still calls for a mechanic's hands-on inspection.</p>
+        <p>Accuracy depends on the model, the examples used to develop and validate it, the recording quality and the vehicle's operating conditions. We do not provide a verified accuracy figure on this page. Treat an automated result as a shortlist of possibilities to investigate, not confirmation of a failed part or a substitute for a qualified inspection.</p>
     </div>
 
+
+    <h2 id="technical-references" class="reveal">Technical References and Further Reading</h2>
+    <p>
+        These sources explain engine-cycle timing, engine orders and the use of signal analysis. They support the general relationships described above; they do not validate a diagnosis of a particular vehicle from a phone recording.
+    </p>
+    <ul>
+        <li><a href="https://www.diva-portal.org/smash/get/diva2:766425/FULLTEXT01.pdf" target="_blank" rel="noopener">Linköping University — <em>System Identification of an Engine-load Setup Using Grey-box Model</em> (2015), including four-stroke engine excitation and engine orders.</a></li>
+        <li><a href="https://www.mdpi.com/1996-1073/12/8/1420" target="_blank" rel="noopener">Becciani et al., <em>Innovative Control Strategies for the Diagnosis of Injector Performance in an Internal Combustion Engine via Turbocharger Speed</em>, Energies (2019).</a></li>
+        <li><a href="https://novibration.com/wp-content/uploads/2019/07/useofisolators.pdf" target="_blank" rel="noopener">Racca, <em>The Use of Isolators for Attenuating Dynamic Disturbances Generated by Small Internal Combustion Engines</em>, on firing-frequency and engine-order disturbances.</a></li>
+        <li><a href="https://www.sciencedirect.com/science/article/pii/S2590123026033918" target="_blank" rel="noopener">Kibrete et al., <em>Vibration-based condition monitoring and fault diagnosis of rotating machinery</em>, Results in Engineering (December 2026), on order tracking and practical signal-analysis limitations.</a></li>
+    </ul>
+
     <p class="disclaimer">
-        This article is an engineering explainer, not a repair manual. Acoustic frequency alone can narrow down a cause, but it can't replace a hands-on inspection — always confirm a diagnosis with a qualified mechanic before major engine work.
+        This article is an engineering explainer, not a repair manual. Calculated engine reference rates and recorded sound patterns can help frame questions for an inspection, but they do not establish a fault. Follow the vehicle manufacturer's safety guidance and have concerning engine noises assessed by a qualified technician.
     </p>
 
     <div class="author-block reveal">
         <div class="author-avatar">SB</div>
         <div>
             <h4>Shaunauk Basu</h4>
-            <p>Founder of Carithm AI. Writes about acoustic diagnostics and predictive maintenance, and builds the models behind them.</p>
+            <p>Founder of Carithm AI. Writes about automotive sound diagnostics, signal analysis and predictive maintenance.</p>
             <p class="contact-line">Run a workshop, spot an error, or just want to talk shop? Reach me at <a href="mailto:carithmai29@gmail.com">carithmai29@gmail.com</a>.</p>
         </div>
     </div>
@@ -1064,8 +1080,8 @@ def extract_engine_features(audio_path):
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
-      "headline": "The Engine Noise Spectrum: Diagnosing Ticking, Knocking & Whining by Frequency",
-      "description": "A field-level engineering breakdown of how to diagnose engine ticking, rod knock, belt whine, and mechanical failure using acoustic frequency analysis, Hz math, and AI sound models.",
+      "headline": "Engine Noise Frequencies: What RPM and Sound Patterns Can Tell You",
+      "description": "Understand crankshaft, camshaft and firing-event rates, how engine orders relate to RPM, and why a sound-frequency peak alone cannot confirm a mechanical fault.",
       "author": {
         "@type": "Person",
         "name": "Shaunauk Basu"
@@ -1079,7 +1095,7 @@ def extract_engine_features(audio_path):
         }
       },
       "datePublished": "2026-07-25",
-      "dateModified": "2026-07-25",
+      "dateModified": "2027-01-01",
       "mainEntityOfPage": "https://carithm.vercel.app/research/acoustic"
     }
     </script>
@@ -1092,7 +1108,7 @@ def extract_engine_features(audio_path):
       "url": "https://carithm.vercel.app/audio",
       "applicationCategory": "Diagnostic Tool",
       "operatingSystem": "All",
-      "description": "Upload a 5-second audio clip of your engine to diagnose mechanical faults using our acoustic classification model."
+      "description": "Analyze a vehicle-noise recording to explore possible causes. Results provide preliminary triage context and do not confirm a failed component."
     }
     </script>
 
@@ -1106,23 +1122,23 @@ def extract_engine_features(audio_path):
           "name": "What's the actual difference between a tick and a knock?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A tick is a light, high-pitched sound from the top of the engine, usually at half crank speed (the camshaft). A knock is deep and locked 1:1 to crank speed, coming from the reciprocating assembly at the bottom of the engine."
+            "text": "\"Tick\" and \"knock\" are descriptions, not standardized diagnoses. Pitch, location and repetition do not uniquely identify a component; note when the sound occurs and have concerning noises inspected."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I diagnose engine noise without expensive tools?",
+          "name": "Can I investigate engine noise without expensive tools?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A phone voice memo and a tachometer or dashboard RPM reading are enough to compare a noise's cadence against crank and camshaft frequencies. Separating sounds that land at a similar pitch is harder by ear alone."
+            "text": "A phone recording and dashboard RPM reading can provide context, but a phone is not a calibrated vibration measurement and matching its pitch to an engine reference rate does not identify a failed part."
           }
         },
         {
           "@type": "Question",
-          "name": "Is it safe to keep driving with a ticking noise?",
+          "name": "Is it safe to keep driving with a ticking or knocking noise?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A light valvetrain tick usually isn't an emergency but should be checked soon. A deep knock synchronous with engine RPM should be treated as a reason to stop driving and get the vehicle inspected."
+            "text": "There is no reliable safety rule based only on a noise description. Stop safely and seek professional assistance if the oil-pressure warning appears, the engine overheats, a new loud metallic knock occurs or the vehicle loses power."
           }
         },
         {
@@ -1130,7 +1146,7 @@ def extract_engine_features(audio_path):
           "name": "How accurate is AI acoustic diagnosis compared to a mechanic?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It works best as a triage step that narrows a noise down to a frequency zone and likely causes, especially combined with OBD-II codes. Confirming the exact part still requires a mechanic's hands-on inspection."
+            "text": "Accuracy depends on the model, validation data, recording quality and operating conditions. Treat an automated result as possibilities to investigate, not confirmation of a failed part or a substitute for a qualified inspection."
           }
         }
       ]
