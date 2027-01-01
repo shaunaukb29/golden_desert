@@ -34,6 +34,11 @@
   ],
   "redirects": [
     {
+      "source": "/audio/rattling-noise",
+      "destination": "/audio",
+      "permanent": true
+    },
+    {
       "source": "/brake-noise",
       "destination": "/brake",
       "permanent": true
